@@ -313,21 +313,18 @@
         }
 
         .hero-actions-row-top .btn-download {
-            flex: 1.2;
+            flex: 1;
             text-align: center;
         }
 
-        .hero-actions-row-top .btn-zip {
-            flex: 0.8;
-            text-align: center;
-        }
-
+        .hero-actions-row-zips,
         .hero-actions-row-bottom {
             display: flex;
             gap: 12px;
             width: 100%;
         }
 
+        .hero-actions-row-zips .btn,
         .hero-actions-row-bottom .btn {
             flex: 1;
             text-align: center;
@@ -349,11 +346,12 @@
 
         @media (max-width: 560px) {
             .hero-actions-row-top,
+            .hero-actions-row-zips,
             .hero-actions-row-bottom {
                 flex-direction: column;
             }
             .hero-actions-row-top .btn-download,
-            .hero-actions-row-top .btn-zip,
+            .hero-actions-row-zips .btn,
             .hero-actions-row-bottom .btn {
                 flex: 1;
                 width: 100%;
@@ -1378,7 +1376,7 @@
                     <a href="#support" data-i18n="navSupport">Apoiar</a>
                     <a href="#contact" data-action="open-contact" data-i18n="navContact">Contato</a>
                     <a href="https://github.com/Cerberus-BR/FightcadePlus" target="_blank">GitHub</a>
-                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/2.1.0/Setup-FightcadePlus-2.1.0.exe" class="btn-header" data-i18n="downloadBtn">Download</a>
+                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/Setup-FightcadePlus-3.0.0.exe" class="btn-header" data-i18n="downloadBtn">Download</a>
                 </nav>
                 <div class="lang-selector">
                     <button class="lang-btn active" data-lang="pt" title="Português" aria-label="Português">🇧🇷</button>
@@ -1392,7 +1390,7 @@
     <!-- Hero Section -->
     <section class="container hero">
         <div class="hero-content">
-            <span class="hero-tag" data-i18n="heroTag">v2.1.0: Novo Update</span>
+            <span class="hero-tag" data-i18n="heroTag">v3.0.0: Novo Update</span>
             <h1 data-i18n="heroTitle">Melhore sua experiência no Fightcade</h1>
             <p data-i18n="heroDesc">
                 O Fightcade Plus é um mod modular completo que adiciona melhorias de estabilidade, 
@@ -1400,8 +1398,11 @@
             </p>
             <div class="hero-actions">
                 <div class="hero-actions-row-top">
-                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/2.1.0/Setup-FightcadePlus-2.1.0.exe" class="btn btn-download" data-i18n="heroDownload">Download Setup v2.1.0 (.exe)</a>
-                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/2.1.0/FightcadePlus-2.1.0.zip" class="btn btn-zip" data-i18n="heroDownloadZip">Portátil (.zip)</a>
+                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/Setup-FightcadePlus-3.0.0.exe" class="btn btn-download" data-i18n="heroDownload">Download Setup v3.0.0 (.exe)</a>
+                </div>
+                <div class="hero-actions-row-zips">
+                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip" class="btn btn-zip" data-i18n="heroDownloadZip">Portátil (.zip)</a>
+                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip" class="btn btn-zip" data-i18n="heroDownloadZipLite">Portátil Lite (.zip)</a>
                 </div>
                 <div class="hero-actions-row-bottom">
                     <a href="https://www.paypal.com/donate/?hosted_button_id=BEPD37AB7XYL4" target="_blank" class="btn btn-paypal" data-i18n="heroPaypal">Donate via PayPal</a>
@@ -1568,7 +1569,7 @@
                 <div class="smartscreen-why-icon">🛡️</div>
                 <div class="smartscreen-why-content">
                     <h4 data-i18n="smartscreenWhyTitle">O Fightcade Plus é seguro? Sim, 100% de código aberto!</h4>
-                    <p data-i18n="smartscreenWhyText">O aviso do Windows SmartScreen ("O Windows protegeu o seu computador") <strong>não significa vírus</strong>. A Microsoft exige certificados digitais comerciais caros para liberar executáveis de novos projetos independentes. Nosso código é limpo e público no GitHub.</p>
+                    <p data-i18n="smartscreenWhyText">O aviso do Windows SmartScreen ("O Windows protegeu o seu computador") <strong>não significa vírus</strong>. A Microsoft exige certificados digitais comerciais caros para liberar executáveis e DLLs de projetos independentes — isso também pode causar aviso ou bloqueio na DLL do FBNeo Guard (<code>emulator/fbneo/d3d9.dll</code>). Nosso código é limpo e público no GitHub.</p>
                 </div>
             </div>
 
@@ -1582,7 +1583,7 @@
                 <div class="smartscreen-card">
                     <span class="smartscreen-badge alt" data-i18n="smartscreenCard2Badge">Propriedades (15s)</span>
                     <h3 data-i18n="smartscreenCard2Title">2. Desbloquear Arquivo</h3>
-                    <p data-i18n="smartscreenCard2Desc">Clique com o botão direito no instalador baixado (<code>Setup-FightcadePlus-2.1.0.exe</code>) &gt; <strong>Propriedades</strong> &gt; marque <strong>"Desbloquear"</strong> no rodapé &gt; <strong>Aplicar</strong> e <strong>OK</strong>.</p>
+                    <p data-i18n="smartscreenCard2Desc">Clique com o botão direito no instalador (<code>Setup-FightcadePlus-3.0.0.exe</code>) ou na DLL do Guard (<code>emulator/fbneo/d3d9.dll</code>) &gt; <strong>Propriedades</strong> &gt; marque <strong>"Desbloquear"</strong> no rodapé &gt; <strong>Aplicar</strong> e <strong>OK</strong>.</p>
                 </div>
 
                 <div class="smartscreen-card">
@@ -1746,23 +1747,24 @@
                 smartscreenTitle: "Instalação & Ajuda do Windows",
                 smartscreenDesc: "Por que o Windows bloqueia novos aplicativos e como instalar com total segurança.",
                 smartscreenWhyTitle: "O Fightcade Plus é seguro? Sim, 100% de código aberto!",
-                smartscreenWhyText: "O aviso do Windows SmartScreen (\"O Windows protegeu o seu computador\") <strong>não significa vírus</strong>. A Microsoft exige certificados digitais comerciais caros para liberar executáveis de novos projetos independentes. Nosso código é limpo e público no GitHub.",
+                smartscreenWhyText: "O aviso do Windows SmartScreen (\"O Windows protegeu o seu computador\") <strong>não significa vírus</strong>. A Microsoft exige certificados digitais comerciais caros para liberar executáveis e DLLs de projetos independentes — isso também pode causar aviso ou bloqueio na DLL do FBNeo Guard (<code>emulator/fbneo/d3d9.dll</code>). Nosso código é limpo e público no GitHub.",
                 smartscreenCard1Badge: "Recomendado (10s)",
                 smartscreenCard1Title: "1. Executar em 2 Cliques",
                 smartscreenCard1Desc: "Ao abrir o instalador e ver a janela azul do Windows Defender, clique no link <strong>\"Mais informações\"</strong> e em seguida no botão <strong>\"Executar assim mesmo\"</strong>.",
                 smartscreenCard2Badge: "Propriedades (15s)",
                 smartscreenCard2Title: "2. Desbloquear Arquivo",
-                smartscreenCard2Desc: "Clique com o botão direito no instalador baixado (<code>Setup-FightcadePlus-2.1.0.exe</code>) &gt; <strong>Propriedades</strong> &gt; marque <strong>\"Desbloquear\"</strong> no rodapé &gt; <strong>Aplicar</strong> e <strong>OK</strong>.",
+                smartscreenCard2Desc: "Clique com o botão direito no instalador (<code>Setup-FightcadePlus-3.0.0.exe</code>) ou na DLL do Guard (<code>emulator/fbneo/d3d9.dll</code>) &gt; <strong>Propriedades</strong> &gt; marque <strong>\"Desbloquear\"</strong> no rodapé &gt; <strong>Aplicar</strong> e <strong>OK</strong>.",
                 smartscreenCard3Badge: "Avançado (1 min)",
                 smartscreenCard3Title: "3. Desativar SmartScreen",
                 smartscreenCard3Desc: "Abra o menu Iniciar &gt; <strong>Segurança do Windows</strong> &gt; <strong>Controle de aplicativos e navegador</strong> &gt; <strong>Proteção baseada em reputação</strong> &gt; desative <strong>\"Verificar aplicativos e arquivos\"</strong>.",
                 contactLabel: "💬 Dúvidas ou Sugestões? Fale Conosco",
                 downloadBtn: "Download",
-                heroTag: "v2.1.0: Novo Update",
+                heroTag: "v3.0.0: Novo Update",
                 heroTitle: "Melhore sua experiência no Fightcade",
                 heroDesc: "O Fightcade Plus é um mod modular completo que adiciona melhorias de estabilidade, filtros automatizados de ping/país, reputação de jogadores e fila de lives no seu Fightcade nativo.",
-                heroDownload: "Download Setup v2.1.0 (.exe)",
+                heroDownload: "Download Setup v3.0.0 (.exe)",
                 heroDownloadZip: "Portátil (.zip)",
+                heroDownloadZipLite: "Portátil Lite (.zip)",
                 smartscreenZipTitle: "Prefere não usar o instalador? Baixe a Versão Portátil (.zip)",
                 smartscreenZipText: "Basta descompactar a pasta em qualquer local e abrir o Fightcade. O pacote compactado não inclui as ROMs dos jogos para download rápido: caso já tenha salas de jogos abertas ao logar, basta <strong>sair da sala e entrar novamente</strong> para que as ROMs sejam baixadas automaticamente!",
                 heroPaypal: "Donate via PayPal",
@@ -1840,23 +1842,24 @@
                 smartscreenTitle: "Installation & Windows Help",
                 smartscreenDesc: "Why Windows blocks new applications and how to install safely in seconds.",
                 smartscreenWhyTitle: "Is Fightcade Plus safe? Yes, 100% open-source!",
-                smartscreenWhyText: "The Windows SmartScreen alert (\"Windows protected your PC\") <strong>does not mean a virus</strong>. Microsoft requires costly commercial certificates to whitelist new independent executables. Our code is clean and publicly verifiable on GitHub.",
+                smartscreenWhyText: "The Windows SmartScreen alert (\"Windows protected your PC\") <strong>does not mean a virus</strong>. Microsoft requires costly commercial certificates to whitelist executables and DLLs from independent projects — this may also trigger a warning or block on the FBNeo Guard DLL (<code>emulator/fbneo/d3d9.dll</code>). Our code is clean and publicly verifiable on GitHub.",
                 smartscreenCard1Badge: "Recommended (10s)",
                 smartscreenCard1Title: "1. Run in 2 Clicks",
                 smartscreenCard1Desc: "When the blue Windows Defender window appears, click the <strong>\"More info\"</strong> link and then click the <strong>\"Run anyway\"</strong> button.",
                 smartscreenCard2Badge: "Properties (15s)",
                 smartscreenCard2Title: "2. Unblock the File",
-                smartscreenCard2Desc: "Right-click the downloaded installer (<code>Setup-FightcadePlus-2.1.0.exe</code>) &gt; <strong>Properties</strong> &gt; check <strong>\"Unblock\"</strong> at the bottom &gt; <strong>Apply</strong> and <strong>OK</strong>.",
+                smartscreenCard2Desc: "Right-click the installer (<code>Setup-FightcadePlus-3.0.0.exe</code>) or the Guard DLL (<code>emulator/fbneo/d3d9.dll</code>) &gt; <strong>Properties</strong> &gt; check <strong>\"Unblock\"</strong> at the bottom &gt; <strong>Apply</strong> and <strong>OK</strong>.",
                 smartscreenCard3Badge: "Advanced (1 min)",
                 smartscreenCard3Title: "3. Disable SmartScreen",
                 smartscreenCard3Desc: "Open Start Menu &gt; <strong>Windows Security</strong> &gt; <strong>App &amp; browser control</strong> &gt; <strong>Reputation-based protection</strong> &gt; toggle off <strong>\"Check apps and files\"</strong>.",
                 contactLabel: "💬 Questions or Feedback? Contact Us",
                 downloadBtn: "Download",
-                heroTag: "v2.1.0: New Update",
+                heroTag: "v3.0.0: New Update",
                 heroTitle: "Upgrade your Fightcade experience",
                 heroDesc: "Fightcade Plus is a full modular mod adding stability enhancements, automatic ping/country filters, integrated player reputation, and live stream queues to your native Fightcade client.",
-                heroDownload: "Download Setup v2.1.0 (.exe)",
+                heroDownload: "Download Setup v3.0.0 (.exe)",
                 heroDownloadZip: "Portable (.zip)",
+                heroDownloadZipLite: "Portable Lite (.zip)",
                 smartscreenZipTitle: "Prefer not to use the installer? Download the Portable (.zip)",
                 smartscreenZipText: "Simply extract the folder to any location and launch Fightcade. The compressed package does not include game ROMs to keep download size compact: if you already have game channels open when logging in, simply <strong>leave the channel and rejoin it</strong> to trigger the automatic ROM download!",
                 heroPaypal: "Donate via PayPal",
@@ -1933,23 +1936,24 @@
                 smartscreenTitle: "Instalación & Ayuda de Windows",
                 smartscreenDesc: "Por qué Windows bloquea aplicaciones nuevas y cómo instalar con total seguridad.",
                 smartscreenWhyTitle: "¿Fightcade Plus es seguro? ¡Sí, 100% código abierto!",
-                smartscreenWhyText: "El aviso de Windows SmartScreen (\"Windows protegió su PC\") <strong>no significa un virus</strong>. Microsoft exige costosos certificados comerciales de pago para nuevos proyectos independientes. Nuestro código es limpio y público en GitHub.",
+                smartscreenWhyText: "El aviso de Windows SmartScreen (\"Windows protegió su PC\") <strong>no significa un virus</strong>. Microsoft exige costosos certificados comerciales para ejecutables y DLLs de proyectos independientes — esto también puede causar aviso o bloqueo en la DLL de FBNeo Guard (<code>emulator/fbneo/d3d9.dll</code>). Nuestro código es limpio y público en GitHub.",
                 smartscreenCard1Badge: "Recomendado (10s)",
                 smartscreenCard1Title: "1. Ejecutar en 2 Clics",
                 smartscreenCard1Desc: "Cuando aparezca la ventana azul de Windows Defender, haz clic en <strong>\"Más información\"</strong> y luego en el botón <strong>\"Ejecutar de todas formas\"</strong>.",
                 smartscreenCard2Badge: "Propiedades (15s)",
                 smartscreenCard2Title: "2. Desbloquear Archivo",
-                smartscreenCard2Desc: "Haz clic derecho en el instalador descargado (<code>Setup-FightcadePlus-2.1.0.exe</code>) &gt; <strong>Propiedades</strong> &gt; marca <strong>\"Desbloquear\"</strong> al pie &gt; <strong>Aplicar</strong> y <strong>Aceptar</strong>.",
+                smartscreenCard2Desc: "Haz clic derecho en el instalador (<code>Setup-FightcadePlus-3.0.0.exe</code>) o en la DLL de Guard (<code>emulator/fbneo/d3d9.dll</code>) &gt; <strong>Propiedades</strong> &gt; marca <strong>\"Desbloquear\"</strong> al pie &gt; <strong>Aplicar</strong> y <strong>Aceptar</strong>.",
                 smartscreenCard3Badge: "Avanzado (1 min)",
                 smartscreenCard3Title: "3. Desactivar SmartScreen",
                 smartscreenCard3Desc: "Abre el menú Inicio &gt; <strong>Seguridad de Windows</strong> &gt; <strong>Control de aplicaciones y navegador</strong> &gt; <strong>Protección basada en reputación</strong> &gt; desactiva <strong>\"Comprobar aplicaciones y archivos\"</strong>.",
                 contactLabel: "💬 ¿Preguntas o Sugerencias? Contáctanos",
                 downloadBtn: "Descargar",
-                heroTag: "v2.1.0: Nueva Actualización",
+                heroTag: "v3.0.0: Nueva Actualización",
                 heroTitle: "Mejora tu experiencia en Fightcade",
                 heroDesc: "Fightcade Plus es un mod modular completo que añade mejoras de estabilidad, filtros automáticos de ping/país, reputación de jugadores y cola de streaming en vivo a tu cliente nativo de Fightcade.",
-                heroDownload: "Descargar Setup v2.1.0 (.exe)",
+                heroDownload: "Descargar Setup v3.0.0 (.exe)",
                 heroDownloadZip: "Portátil (.zip)",
+                heroDownloadZipLite: "Portátil Lite (.zip)",
                 smartscreenZipTitle: "¿Prefieres no usar el instalador? Descarga la Versión Portátil (.zip)",
                 smartscreenZipText: "Simplemente descomprime la carpeta en cualquier ubicación y abre Fightcade. El paquete comprimido no incluye las ROMs para mantener la descarga ligera: si ya tienes salas de juegos abiertas al iniciar sesión, ¡solo debes <strong>salir de la sala y volver a entrar</strong> para que las ROMs se descarguen automáticamente!",
                 heroPaypal: "Donate via PayPal",
@@ -2018,6 +2022,43 @@
         };
 
         const changelogTimelineData = [
+            {
+                version: "v3.0.0",
+                date: {
+                    pt: "5 de Dezembro de 2026",
+                    en: "December 5, 2026",
+                    es: "5 de Diciembre de 2026"
+                },
+                changes: {
+                    pt: [
+                        "Nova aba Visual nas configurações com 13 estilos de Rank, 9 Backgrounds translúcidos e 10 Fontes, incluindo prévia combinada em tempo real e aplicação em 1 clique.",
+                        "FBNeo Guard integrado automaticamente (EN/PT/ES) com indicadores no avatar: anel azul-ciano + escudo para Guard e selo âmbar » para Runahead.",
+                        "Sistema de Tags de Jogadores no card de perfil (Guard, Runahead, Rage Quit, Lag, Tóxico, Legal, Forte, Fake) com detecção automática, contador colorido no chat e aviso em desafios.",
+                        "Filtro de FT individual por jogador no card de perfil (FT2, FT3, FT5, FT10, FT20, Casual), sobrescrevendo a regra global.",
+                        "Placar dinâmico e modo Rei da Mesa (Winner Stays) para lives: exportação automática de arquivos .txt para programas de stream, offset manual para continuar séries interrompidas, detecção/edição manual de FT via vs.txt com indicador de Match Point, controle de streak e interruptores dedicados nas configurações.",
+                        "Badges de experiência (Novato, Casual, Veterano), consulta da data de criação da conta, acesso rápido ao perfil em desafios e cache H2H estendido para 7 dias.",
+                        "Instalador renovado com seleção Normal/Lite e detecção automática do Fightcade, cores de ping unificadas, tempo exato no cooldown de sync, filtro de partidas em andamento na busca do Cerberus Lite e melhorias no Modo Eco."
+                    ],
+                    en: [
+                        "New Appearance tab in settings with 13 Rank styles, 9 translucent Backgrounds, and 10 Fonts, including live combined preview and 1-click apply/restore.",
+                        "Automatic FBNeo Guard integration (EN/PT/ES) with avatar indicators: cyan ring + shield badge for Guard and amber » badge for Runahead.",
+                        "Player Tags system on profile cards (Guard, Runahead, Rage Quit, Lag, Toxic, GG, Strong, Fake) with auto-tagging, colored chat counter, and challenge badges.",
+                        "Per-player FT filter on profile cards (FT2, FT3, FT5, FT10, FT20, Casual) overriding global challenge rules.",
+                        "Dynamic Stream Score and King of the Hill (Winner Stays) mode: automatic .txt exports for streaming software, manual score offset to resume interrupted sets, vs.txt FT detection and manual override with Match Point indicator, streak tracking, and dedicated settings toggles.",
+                        "Experience badges (Novice, Casual, Veteran), account creation date lookup, quick profile icon on challenges, and 7-day H2H history cache.",
+                        "Upgraded installer with Normal/Lite edition choice and Fightcade auto-detection, unified ping colors, exact ranking sync cooldown timer, Playing match filtering in Cerberus Lite sidebar search, and Eco Mode improvements."
+                    ],
+                    es: [
+                        "Nueva pestaña Apariencia en ajustes con 13 estilos de Rango, 9 Fondos translúcidos y 10 Fuentes, incluyendo vista previa combinada en tiempo real y aplicación en 1 clic.",
+                        "Integración automática de FBNeo Guard (EN/PT/ES) con indicadores en el avatar: anillo cian + escudo para Guard y sello ámbar » para Runahead.",
+                        "Sistema de Etiquetas de Jugador en la tarjeta de perfil (Guard, Runahead, Rage Quit, Lag, Tóxico, Buena Gente, Fuerte, Fake) con detección automática y superíndice en el chat.",
+                        "Filtro de FT individual por jugador en la tarjeta de perfil (FT2, FT3, FT5, FT10, FT20, Casual), sobrescribiendo la regla global.",
+                        "Marcador dinámico y modo Rey de la Mesa (Winner Stays) para directos: exportación automática de archivos .txt para programas de stream, offset manual para continuar series interrumpidas, detección/edición manual de FT vía vs.txt con indicador de Match Point, seguimiento de racha e interruptores en ajustes.",
+                        "Insignias de experiencia (Novato, Casual, Veterano), consulta de fecha de creación de cuenta, acceso rápido al perfil en desafíos y caché H2H de 7 días.",
+                        "Instalador mejorado con selección Normal/Lite y detección automática de Fightcade, colores de ping unificados, tiempo exacto en cooldown de sync, filtro de partidas en curso en la búsqueda de Cerberus Lite y mejoras en Modo Eco."
+                    ]
+                }
+            },
             {
                 version: "v2.1.0",
                 date: {

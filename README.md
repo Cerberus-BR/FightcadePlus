@@ -147,9 +147,10 @@ The recommended method is downloading the pre-configured **Fightcade Plus** inst
 
 - 📥 **[Download Installer (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
 - 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
+- 📦 **[Download Portable Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip)**
 
 #### Setup Steps:
-1. Download and run `Setup-FightcadePlus-3.0.0.exe` with Fightcade closed (or extract `FightcadePlus-3.0.0.zip` to any folder).
+1. Download and run `Setup-FightcadePlus-3.0.0.exe` with Fightcade closed (or extract `FightcadePlus-3.0.0.zip` / `FightcadePlus-3.0.0-Lite.zip` to any folder).
 2. Launch Fightcade.
 3. Click the gear icon (**⚙️**) in the user list header to open Cerberus Settings.
 
@@ -165,6 +166,7 @@ If Windows Defender SmartScreen shows a blue warning window, this is normal for 
 
 - **Quick Run (10 seconds - Recommended):** Click **"More info"** on the blue SmartScreen prompt, then click **"Run anyway"**.
 - **Unblock via File Properties:** Right-click `Setup-FightcadePlus-3.0.0.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
+- **FBNeo Guard DLL (`emulator/fbneo/d3d9.dll`):** SmartScreen or Windows Defender may also warn or block the Guard DLL. Right-click `emulator/fbneo/d3d9.dll` > **Properties** > check **"Unblock"** > **Apply** > **OK** (or allow it in Windows Security).
 - **Disable SmartScreen in Windows Settings (Optional):** Start Menu > search **Windows Security** > **App & browser control** > **Reputation-based protection settings** > toggle off **"Check apps and files"**.
 
 ---
@@ -360,9 +362,10 @@ A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, 
 
 - 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
 - 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
+- 📦 **[Baixar Versão Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip)**
 
 #### Passo a Passo:
-1. Baixe e execute o `Setup-FightcadePlus-3.0.0.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.0.0.zip` em qualquer pasta).
+1. Baixe e execute o `Setup-FightcadePlus-3.0.0.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.0.0.zip` / `FightcadePlus-3.0.0-Lite.zip` em qualquer pasta).
 2. Inicie o Fightcade normalmente.
 3. Clique no ícone de engrenagem (**⚙️**) no topo da lista de usuários para abrir o Cerberus Settings!
 
@@ -378,6 +381,7 @@ Se o Windows Defender SmartScreen exibir um aviso azul, isso é normal para exec
 
 - **Executar na Hora (10 segundos - Recomendado):** Na tela azul do SmartScreen, clique no link **"Mais informações"** e depois no botão **"Executar assim mesmo"**.
 - **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-3.0.0.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
+- **DLL do FBNeo Guard (`emulator/fbneo/d3d9.dll`):** O SmartScreen ou Windows Defender também pode exibir aviso ou bloquear a DLL do Guard. Clique com o botão direito em `emulator/fbneo/d3d9.dll` > **Propriedades** > marque **"Desbloquear"** > **Aplicar** > **OK** (ou permita na Segurança do Windows).
 - **Desativar nas Configurações do Windows (Opcional):** Iniciar > busque por **Segurança do Windows** > **Controle de aplicativos e navegador** > **Configurações de proteção baseada em reputação** > desative **"Verificar aplicativos e arquivos"**.
 
 ---
@@ -573,9 +577,10 @@ El método recomendado es descargar el instalador integrado de **Fightcade Plus*
 
 - 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
 - 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
+- 📦 **[Descargar Versión Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip)**
 
 #### Pasos para la Configuración:
-1. Descarga y ejecuta `Setup-FightcadePlus-3.0.0.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.0.0.zip` en cualquier carpeta).
+1. Descarga y ejecuta `Setup-FightcadePlus-3.0.0.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.0.0.zip` / `FightcadePlus-3.0.0-Lite.zip` en cualquier carpeta).
 2. Abre Fightcade con normalidad.
 3. Pulsa el icono de engranaje (**⚙️**) en la cabecera de la lista para configurar tus preferencias en Cerberus Settings.
 
@@ -591,6 +596,7 @@ Si Windows Defender SmartScreen muestra un aviso azul, esto es habitual en insta
 
 - **Ejecución Rápida (10 segundos - Recomendado):** En la pantalla azul de SmartScreen, haz clic en **"Más información"** y luego en el botón **"Ejecutar de todas formas"**.
 - **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-3.0.0.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
+- **DLL de FBNeo Guard (`emulator/fbneo/d3d9.dll`):** SmartScreen o Windows Defender también puede mostrar un aviso o bloquear la DLL de Guard. Haz clic derecho en `emulator/fbneo/d3d9.dll` > **Propiedades** > marca **"Desbloquear"** > **Aplicar** > **Aceptar** (o permítela en Seguridad de Windows).
 - **Desactivar en Ajustes de Windows (Opcional):** Menú Inicio > busca **Seguridad de Windows** > **Control de aplicaciones y navegador** > **Configuración de protección basada en reputación** > desactiva **"Comprobar aplicaciones y archivos"**.
 
 ---

@@ -1254,6 +1254,32 @@
             text-decoration: underline;
         }
 
+        .hero-downloads-pill {
+            display: none;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            width: fit-content;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: rgba(51, 241, 229, 0.08);
+            border: 1px solid rgba(51, 241, 229, 0.28);
+            color: var(--fc-text);
+            font-size: 13px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-downloads-pill strong {
+            color: var(--fc-teal);
+            font-weight: 700;
+        }
+
+        .hero-downloads-sep {
+            color: var(--fc-text-mute);
+            opacity: 0.7;
+        }
+
         .streamer-subblock-title {
             font-family: var(--font-display);
             font-size: 20px;
@@ -1480,6 +1506,7 @@
                     <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip" class="btn btn-zip" data-i18n="heroDownloadZip">Portátil (.zip)</a>
                     <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip" class="btn btn-zip" data-i18n="heroDownloadZipLite">Portátil Lite (.zip)</a>
                 </div>
+                <div id="heroDownloadsPill" class="hero-downloads-pill" aria-live="polite"></div>
                 <div class="hero-actions-row-bottom">
                     <a href="https://www.paypal.com/donate/?hosted_button_id=BEPD37AB7XYL4" target="_blank" class="btn btn-paypal" data-i18n="heroPaypal">Donate via PayPal</a>
                     <a href="https://livepix.gg/cerberusbr" target="_blank" class="btn btn-livepix" data-i18n="heroLivepix">Apoiar via LivePix</a>
@@ -2803,6 +2830,7 @@
 
             // Render translated Changelog Timeline
             renderChangelog(lang);
+            renderDownloadStats(lang);
 
             // Update floating button language tooltip
             window.currentLanguage = lang;
@@ -2815,6 +2843,74 @@
                 };
                 contactBtn.setAttribute('title', tooltips[lang] || tooltips['pt']);
             }
+        }
+
+        // GitHub Releases Live Download Counter (cached for 1 hour)
+        function renderDownloadStats(lang) {
+            const pill = document.getElementById('heroDownloadsPill');
+            const stats = window._fcDownloadStats;
+            if (!pill || !stats || !stats.total || stats.total <= 0) {
+                if (pill) pill.style.display = 'none';
+                return;
+            }
+            const localeMap = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' };
+            const fmt = new Intl.NumberFormat(localeMap[lang] || 'en-US');
+            const totalStr = fmt.format(stats.total);
+            const labelMap = {
+                pt: `<strong>${totalStr}</strong> downloads no GitHub`,
+                en: `<strong>${totalStr}</strong> GitHub downloads`,
+                es: `<strong>${totalStr}</strong> descargas en GitHub`
+            };
+            let html = labelMap[lang] || labelMap.en;
+            if (stats.latest > 0 && stats.latest !== stats.total) {
+                const tag = stats.latestTag || '3.0.0';
+                html += ` <span class="hero-downloads-sep">·</span> v${tag}: <strong>${fmt.format(stats.latest)}</strong>`;
+            }
+            pill.innerHTML = html;
+            pill.style.display = 'inline-flex';
+        }
+
+        async function loadGitHubDownloads() {
+            const cacheKey = 'fcplus_gh_downloads_v1';
+            const ttlMs = 3600000;
+            try {
+                const raw = localStorage.getItem(cacheKey);
+                if (raw) {
+                    const cached = JSON.parse(raw);
+                    if (cached && typeof cached.total === 'number' && (Date.now() - (cached.ts || 0) < ttlMs)) {
+                        window._fcDownloadStats = cached;
+                        renderDownloadStats(window.currentLanguage || 'pt');
+                        return;
+                    }
+                }
+            } catch (_) { }
+
+            try {
+                const res = await fetch('https://api.github.com/repos/Cerberus-BR/FightcadePlus/releases?per_page=100');
+                if (!res.ok) return;
+                const releases = await res.json();
+                if (!Array.isArray(releases)) return;
+
+                let total = 0;
+                let latest = 0;
+                let latestTag = '3.0.0';
+                const targetRel = releases.find(r => !r.draft && String(r.tag_name).replace(/^v/i, '') === '3.0.0') || releases.find(r => !r.draft);
+
+                releases.forEach(rel => {
+                    if (!rel || rel.draft || !Array.isArray(rel.assets)) return;
+                    rel.assets.forEach(a => { total += Number(a.download_count || 0); });
+                });
+
+                if (targetRel && Array.isArray(targetRel.assets)) {
+                    latestTag = String(targetRel.tag_name || '3.0.0').replace(/^v/i, '');
+                    targetRel.assets.forEach(a => { latest += Number(a.download_count || 0); });
+                }
+
+                const stats = { total, latest, latestTag, ts: Date.now() };
+                window._fcDownloadStats = stats;
+                try { localStorage.setItem(cacheKey, JSON.stringify(stats)); } catch (_) { }
+                renderDownloadStats(window.currentLanguage || 'pt');
+            } catch (_) { }
         }
 
         // Gallery Carousel Logic
@@ -2865,6 +2961,7 @@
                 }
             }
             setLanguage(savedLang);
+            loadGitHubDownloads();
         });
 
         // Initialize Tally Popup Click Listener for floating button & menu links

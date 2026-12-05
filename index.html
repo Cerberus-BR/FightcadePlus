@@ -1254,6 +1254,80 @@
             text-decoration: underline;
         }
 
+        .streamer-subblock-title {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--fc-text);
+            margin: 44px auto 18px auto;
+            max-width: 1080px;
+            text-align: center;
+        }
+
+        .streamer-txt-table-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            overflow-x: auto;
+            background: var(--fc-bg-panel);
+            border: 1px solid var(--fc-border);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .streamer-txt-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 14px;
+        }
+
+        .streamer-txt-table th,
+        .streamer-txt-table td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: middle;
+        }
+
+        .streamer-txt-table th {
+            font-family: var(--font-display);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--fc-teal);
+            background: rgba(51, 241, 229, 0.05);
+        }
+
+        .streamer-txt-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .streamer-txt-table td {
+            color: var(--fc-text-mute);
+            line-height: 1.45;
+        }
+
+        .streamer-txt-table code {
+            color: #f8fafc;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 3px 7px;
+            border-radius: 5px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .streamer-out-chip {
+            display: inline-block;
+            font-family: monospace;
+            font-size: 12px;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 5px;
+            padding: 3px 8px;
+            white-space: nowrap;
+        }
+
         /* FAQ Section */
         .faq-section {
             padding: 100px 0;
@@ -1370,6 +1444,8 @@
             <div style="display: flex; align-items: center; gap: 20px;">
                 <nav>
                     <a href="#features" data-i18n="navFeatures">Funcionalidades</a>
+                    <a href="#guard" data-i18n="navGuard">Guard</a>
+                    <a href="#streamers" data-i18n="navStreamers">Streamers</a>
                     <a href="#smartscreen" data-i18n="navInstallation">Instalação</a>
                     <a href="#changelog" data-i18n="navChangelog">Changelog</a>
                     <a href="#faq" data-i18n="navFaq">FAQ</a>
@@ -1390,7 +1466,7 @@
     <!-- Hero Section -->
     <section class="container hero">
         <div class="hero-content">
-            <span class="hero-tag" data-i18n="heroTag">v3.0.0: Novo Update</span>
+            <span class="hero-tag" data-i18n="heroTag">v3.0.0: FBNeo Guard & Novo Update</span>
             <h1 data-i18n="heroTitle">Melhore sua experiência no Fightcade</h1>
             <p data-i18n="heroDesc">
                 O Fightcade Plus é um mod modular completo que adiciona melhorias de estabilidade, 
@@ -1419,6 +1495,44 @@
     </section>
 
 
+    <!-- FBNeo Guard Highlight Section (v3.0.0) -->
+    <section id="guard" class="smartscreen-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="guardTitle">FBNeo Guard (Novidade v3.0.0)</h2>
+                <p data-i18n="guardDesc">Proteção anti-freeze e anti-lag intencional integrada ao emulador para manter suas partidas fluindo sem travamentos e com total transparência.</p>
+            </div>
+
+            <div class="smartscreen-why-box">
+                <div class="smartscreen-why-icon">🛡️</div>
+                <div class="smartscreen-why-content">
+                    <h4 data-i18n="guardWhyTitle">Por que o FBNeo Guard foi criado?</h4>
+                    <p data-i18n="guardWhyText">No FBNeo padrão, jogadores mal-intencionados conseguem <strong>travar a partida ou gerar lags intencionais</strong> segurando/arrastando a janela, abrindo menus ou botão direito, pressionando <code>ALT</code>, dando spam de tela cheia ou <code>Alt+Tab</code>. O <strong>FBNeo Guard</strong> (<code>emulator/fbneo/d3d9.dll</code>) bloqueia esses abusos mantendo o jogo em 60 FPS, além de proteger contra Runahead oculto e ferramentas de trapaça — tudo leve e 100% código aberto.</p>
+                </div>
+            </div>
+
+            <div class="smartscreen-grid">
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge recommended" data-i18n="guardCard1Badge">Funcionalidades</span>
+                    <h3 data-i18n="guardCard1Title">1. Anti-Freeze & Anti-Lag Intencional</h3>
+                    <p data-i18n="guardCard1Desc">Substitui a borda do Windows por uma <strong>barra não-bloqueante (60 FPS)</strong> ao mover a janela, bloqueia menus/botão direito/<code>ALT</code> em ranqueadas, aplica <strong>cooldown de 5s</strong> contra spam de tela cheia e avisa o oponente em <code>Alt+Tab</code>, Print Screen ou saída — além de Handshake P2P, <strong>Rejeitar Runahead</strong> (cancelável com <code>SHIFT</code>), bloqueio de trapaças (Código 104) e selos no avatar.</p>
+                </div>
+
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge alt" data-i18n="guardCard2Badge">Instalação</span>
+                    <h3 data-i18n="guardCard2Title">2. Pronto no Instalador e .zip</h3>
+                    <p data-i18n="guardCard2Desc">Já vem marcado por padrão no <code>Setup-FightcadePlus-3.0.0.exe</code> (opção <strong>Instalar/atualizar FBNeo Guard Anti-Cheat</strong>) e incluído nos pacotes portáteis (<code>emulator/fbneo/d3d9.dll</code>). Se o SmartScreen bloquear a DLL, desbloqueie em <strong>Propriedades &gt; Desbloquear</strong>.</p>
+                </div>
+
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge settings" data-i18n="guardCard3Badge">Como Usar</span>
+                    <h3 data-i18n="guardCard3Title">3. Automático nas Ranqueadas</h3>
+                    <p data-i18n="guardCard3Desc">Basta jogar normalmente: o Guard ativa sozinho em partidas ranqueadas (em PT/EN/ES). No menu do FBNeo você pode ativar <strong>Rejeitar Runahead</strong> (para jogar só contra <code>ra0</code>) ou <strong>Ativar Guard em partidas unranked</strong> para proteger também partidas casuais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Features Section -->
     <section id="features" class="features">
         <div class="container">
@@ -1427,6 +1541,11 @@
                 <p data-i18n="featuresDesc">Módulos de alto rendimento criados para otimizar partidas e economizar tempo nos lobbies.</p>
             </div>
             <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">🛡️</div>
+                    <h3 data-i18n="featGuardTitle">FBNeo Guard Anti-Cheat (v3.0.0)</h3>
+                    <p data-i18n="featGuardDesc">Impede jogadores de travar o jogo ou gerar lags intencionais (arrasto sem freeze em 60 FPS, bloqueio de menus/ALT e cooldown de tela cheia), com Handshake P2P, controle de Runahead e selos no avatar.</p>
+                </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🏆</div>
                     <h3 data-i18n="featEloTitle">Radar de Elo & Metas</h3>
@@ -1479,13 +1598,122 @@
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">🤖</div>
-                    <h3 data-i18n="featQueueTitle">Fila de Lives (Streamer)</h3>
-                    <p data-i18n="featQueueDesc">Organize filas de desafio com comandos rápidos no chat (`!join`). O bot gerencia a ordem e posta mensagens promocionais a cada 10 min.</p>
+                    <h3 data-i18n="featQueueTitle">Toolkit de Live (Streamer)</h3>
+                    <p data-i18n="featQueueDesc">Fila pelo chat (`!join`), Placar Dinâmico com Offset, Meta de FT via vs.txt, Match Point, modo Rei da Mesa e 7 arquivos .txt para OBS Studio.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">⚡</div>
                     <h3 data-i18n="featEcoTitle">Modo Eco & Obsidian Glass</h3>
                     <p data-i18n="featEcoDesc">Interface dark premium em Obsidian Glass com Modo Eco: reduz drasticamente o consumo de CPU/GPU do Electron quando a janela perde o foco.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Streamer Toolkit & Dynamic .txt Tutorial Section -->
+    <section id="streamers" class="smartscreen-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="streamersTitle">Modo Streamer & Overlays Dinâmicos (.txt)</h2>
+                <p data-i18n="streamersDesc">Fila interativa pelo chat, placar com Offset, Meta de FT, Rei da Mesa e arquivos .txt prontos para OBS Studio, Streamlabs ou vMix.</p>
+            </div>
+
+            <div class="smartscreen-why-box">
+                <div class="smartscreen-why-icon">🎬</div>
+                <div class="smartscreen-why-content">
+                    <h4 data-i18n="streamersPathTitle">Onde ficam os arquivos dinâmicos?</h4>
+                    <p data-i18n="streamersPathText">Todos os <code>.txt</code> são atualizados ao vivo em <code>&lt;Fightcade&gt;\emulator\fbneo\fightcade\</code> (a pasta é criada automaticamente ao abrir uma partida pelo menos uma vez). Basta ligar uma fonte de Texto do seu programa de stream ao arquivo desejado.</p>
+                </div>
+            </div>
+
+            <div class="smartscreen-grid">
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge recommended" data-i18n="streamersStep1Badge">Passo 1</span>
+                    <h3 data-i18n="streamersStep1Title">Ative no Painel</h3>
+                    <p data-i18n="streamersStep1Desc">Abra <strong>⚙️ Configurações &gt; Fila da Live</strong>, ative a fila, o <strong>Placar da Live</strong> e o modo <strong>Rei da Mesa</strong> conforme sua transmissão. Abra uma partida uma vez para garantir a pasta <code>fightcade/</code>.</p>
+                </div>
+
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge alt" data-i18n="streamersStep2Badge">Passo 2</span>
+                    <h3 data-i18n="streamersStep2Title">Conecte no OBS Studio</h3>
+                    <p data-i18n="streamersStep2Desc">No OBS Studio (ou Streamlabs/vMix), adicione uma fonte <strong>Texto (GDI+)</strong> ou <strong>Texto (FreeType 2)</strong>, marque <strong>Ler do arquivo</strong> e escolha o <code>cerberus_*.txt</code> desejado.</p>
+                </div>
+
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge settings" data-i18n="streamersStep3Badge">Passo 3</span>
+                    <h3 data-i18n="streamersStep3Title">Combine com os Nomes</h3>
+                    <p data-i18n="streamersStep3Desc">Use <code>cerberus_p1score.txt</code> e <code>cerberus_p2score.txt</code> junto dos arquivos nativos <code>p1name.txt</code> e <code>p2name.txt</code>. Com Offset em <code>0</code>, o placar espelha exatamente a luta ao vivo.</p>
+                </div>
+            </div>
+
+            <h3 class="streamer-subblock-title" data-i18n="streamersTableTitle">Referência dos 7 Arquivos .txt Dinâmicos</h3>
+            <div class="streamer-txt-table-wrap">
+                <table class="streamer-txt-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="streamersColFile">Arquivo</th>
+                            <th data-i18n="streamersColExample">Exemplo de Saída</th>
+                            <th data-i18n="streamersColUse">Uso no Overlay</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>cerberus_p1score.txt</code></td>
+                            <td><span class="streamer-out-chip">6</span></td>
+                            <td data-i18n="streamersTxtP1">Placar total do P1 (<code>FBNeo + Offset</code>). Em Offset <code>0</code>, mostra o placar normal.</td>
+                        </tr>
+                        <tr>
+                            <td><code>cerberus_p2score.txt</code></td>
+                            <td><span class="streamer-out-chip">4</span></td>
+                            <td data-i18n="streamersTxtP2">Placar total do P2 (<code>FBNeo + Offset</code>). Em Offset <code>0</code>, mostra o placar normal.</td>
+                        </tr>
+                        <tr>
+                            <td><code>cerberus_vs.txt</code></td>
+                            <td><span class="streamer-out-chip">FT10</span></td>
+                            <td data-i18n="streamersTxtVs">Formato da série ativa (detectado do <code>vs.txt</code> ou meta manual de FT).</td>
+                        </tr>
+                        <tr>
+                            <td><code>cerberus_queue.txt</code></td>
+                            <td><span class="streamer-out-chip">1. Daigo · 2. Tokido</span></td>
+                            <td data-i18n="streamersTxtQueue">Lista de espera da fila (omite quem está jogando e quem já jogou).</td>
+                        </tr>
+                        <tr>
+                            <td><code>cerberus_next.txt</code></td>
+                            <td><span class="streamer-out-chip">Daigo</span></td>
+                            <td data-i18n="streamersTxtNext">Próximo desafiante da fila (vazio quando não há espera).</td>
+                        </tr>
+                        <tr>
+                            <td><code>cerberus_king.txt</code></td>
+                            <td><span class="streamer-out-chip">KyoBR</span></td>
+                            <td data-i18n="streamersTxtKing">Campeão atual no modo Rei da Mesa (Winner Stays).</td>
+                        </tr>
+                        <tr>
+                            <td><code>cerberus_streak.txt</code></td>
+                            <td><span class="streamer-out-chip">5</span></td>
+                            <td data-i18n="streamersTxtStreak">Sequência de vitórias (streak) do Rei atual.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="streamer-subblock-title" data-i18n="streamersExamplesTitle">Exemplos Práticos na Live</h3>
+            <div class="smartscreen-grid">
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge recommended" data-i18n="streamersEx1Badge">Exemplo 1</span>
+                    <h3 data-i18n="streamersEx1Title">Retomar FT10 que fechou em 6×4</h3>
+                    <p data-i18n="streamersEx1Desc">Se o emulador fechar no meio da série, reabra a luta e clique em <strong>Continuar 6×4</strong> (ou ajuste o Offset na aba <strong>Placar &amp; Live</strong>). O OBS continua somando de 6×4 automaticamente sem editar nenhuma fonte.</p>
+                </div>
+
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge alt" data-i18n="streamersEx2Badge">Exemplo 2</span>
+                    <h3 data-i18n="streamersEx2Title">Rei da Mesa transmitindo terceiros</h3>
+                    <p data-i18n="streamersEx2Desc">Transmitindo outros jogadores? O painel destaca quem está jogando na fila, marca o perdedor como jogado quando entra um novo desafiante e atualiza <code>cerberus_king.txt</code>, <code>cerberus_streak.txt</code> e <code>cerberus_next.txt</code>.</p>
+                </div>
+
+                <div class="smartscreen-card">
+                    <span class="smartscreen-badge settings" data-i18n="streamersEx3Badge">Exemplo 3</span>
+                    <h3 data-i18n="streamersEx3Title">FT30 em Unranked & Match Point</h3>
+                    <p data-i18n="streamersEx3Desc">Jogando série longa fora do ranked? Selecione <strong>FT30</strong> (ou digite qualquer meta) em <strong>Placar &amp; Live</strong>: <code>cerberus_vs.txt</code> passa a exibir <code>FT30</code> e o painel mostra quantas faltam e <strong>MATCH POINT</strong>.</p>
                 </div>
             </div>
         </div>
@@ -1631,7 +1859,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p data-i18n="faqA1"><strong>Sim, é 100% seguro.</strong> O mod é de código aberto e funciona exclusivamente como extensão cosmética e utilitária na interface do Fightcade. Ele <strong>não altera a memória do emulador nem permite trapaças</strong>, sendo totalmente compatível e seguro para o jogo diário.</p>
+                        <p data-i18n="faqA1"><strong>Sim, é 100% seguro.</strong> O mod é de código aberto: o plugin no Fightcade atua como extensão cosmética e utilitária, e o módulo opcional <strong>FBNeo Guard</strong> (<code>d3d9.dll</code>) realiza apenas verificação defensiva de fair play (sem alterar o jogo ou permitir trapaças), sendo totalmente seguro para o uso diário.</p>
                     </div>
                 </div>
 
@@ -1712,6 +1940,8 @@
             <p data-i18n="footerText">O Fightcade Plus é uma modificação estética e funcional independente. Todos os direitos reservados.</p>
             <div class="footer-links">
                 <a href="#features" data-i18n="navFeatures">Funcionalidades</a>
+                <a href="#guard" data-i18n="navGuard">Guard</a>
+                <a href="#streamers" data-i18n="navStreamers">Streamers</a>
                 <a href="#gallery" data-i18n="navGallery">Galeria</a>
                 <a href="#smartscreen" data-i18n="navInstallation">Instalação</a>
                 <a href="#faq" data-i18n="navFaq">FAQ</a>
@@ -1737,6 +1967,8 @@
         const translations = {
             pt: {
                 navFeatures: "Funcionalidades",
+                navGuard: "Guard",
+                navStreamers: "Streamers",
                 navGallery: "Galeria",
                 navInstallation: "Instalação",
                 navChangelog: "Changelog",
@@ -1759,7 +1991,7 @@
                 smartscreenCard3Desc: "Abra o menu Iniciar &gt; <strong>Segurança do Windows</strong> &gt; <strong>Controle de aplicativos e navegador</strong> &gt; <strong>Proteção baseada em reputação</strong> &gt; desative <strong>\"Verificar aplicativos e arquivos\"</strong>.",
                 contactLabel: "💬 Dúvidas ou Sugestões? Fale Conosco",
                 downloadBtn: "Download",
-                heroTag: "v3.0.0: Novo Update",
+                heroTag: "v3.0.0: FBNeo Guard & Novo Update",
                 heroTitle: "Melhore sua experiência no Fightcade",
                 heroDesc: "O Fightcade Plus é um mod modular completo que adiciona melhorias de estabilidade, filtros automatizados de ping/país, reputação de jogadores e fila de lives no seu Fightcade nativo.",
                 heroDownload: "Download Setup v3.0.0 (.exe)",
@@ -1774,6 +2006,21 @@
                 demoStatus: "EM BREVE",
                 featuresTitle: "Funcionalidades Principais",
                 featuresDesc: "Módulos de alto rendimento criados para otimizar partidas e economizar tempo nos lobbies.",
+                guardTitle: "FBNeo Guard (Novidade v3.0.0)",
+                guardDesc: "Proteção anti-freeze e anti-lag intencional integrada ao emulador para manter suas partidas fluindo sem travamentos e com total transparência.",
+                guardWhyTitle: "Por que o FBNeo Guard foi criado?",
+                guardWhyText: "No FBNeo padrão, jogadores mal-intencionados conseguem <strong>travar a partida ou gerar lags intencionais</strong> segurando/arrastando a janela, abrindo menus ou botão direito, pressionando <code>ALT</code>, dando spam de tela cheia ou <code>Alt+Tab</code>. O <strong>FBNeo Guard</strong> (<code>emulator/fbneo/d3d9.dll</code>) bloqueia esses abusos mantendo o jogo em 60 FPS, além de proteger contra Runahead oculto e ferramentas de trapaça — tudo leve e 100% código aberto.",
+                guardCard1Badge: "Funcionalidades",
+                guardCard1Title: "1. Anti-Freeze & Anti-Lag Intencional",
+                guardCard1Desc: "Substitui a borda do Windows por uma <strong>barra não-bloqueante (60 FPS)</strong> ao mover a janela, bloqueia menus/botão direito/<code>ALT</code> em ranqueadas, aplica <strong>cooldown de 5s</strong> contra spam de tela cheia e avisa o oponente em <code>Alt+Tab</code>, Print Screen ou saída — além de Handshake P2P, <strong>Rejeitar Runahead</strong> (cancelável com <code>SHIFT</code>), bloqueio de trapaças (Código 104) e selos no avatar.",
+                guardCard2Badge: "Instalação",
+                guardCard2Title: "2. Pronto no Instalador e .zip",
+                guardCard2Desc: "Já vem marcado por padrão no <code>Setup-FightcadePlus-3.0.0.exe</code> (opção <strong>Instalar/atualizar FBNeo Guard Anti-Cheat</strong>) e incluído nos pacotes portáteis (<code>emulator/fbneo/d3d9.dll</code>). Se o SmartScreen bloquear a DLL, desbloqueie em <strong>Propriedades &gt; Desbloquear</strong>.",
+                guardCard3Badge: "Como Usar",
+                guardCard3Title: "3. Automático nas Ranqueadas",
+                guardCard3Desc: "Basta jogar normalmente: o Guard ativa sozinho em partidas ranqueadas (em PT/EN/ES). No menu do FBNeo você pode ativar <strong>Rejeitar Runahead</strong> (para jogar só contra <code>ra0</code>) ou <strong>Ativar Guard em partidas unranked</strong> para proteger também partidas casuais.",
+                featGuardTitle: "FBNeo Guard Anti-Cheat (v3.0.0)",
+                featGuardDesc: "Impede jogadores de travar o jogo ou gerar lags intencionais (arrasto sem freeze em 60 FPS, bloqueio de menus/ALT e cooldown de tela cheia), com Handshake P2P, controle de Runahead e selos no avatar.",
                 featEloTitle: "Radar de Elo & Metas Dinâmicas",
                 featEloDesc: "Suporte a Elo real exato para assinantes Patreon ('Ranked Warrior'+) e estimativa contínua piramidal (p = 2.0) para contas gratuitas. Metas pré-jogo no hover.",
                 featSimulatorTitle: "Simulador de Séries FT",
@@ -1794,14 +2041,48 @@
                 featAudiosDesc: "Substitua o toque tradicional de sino por 20 locuções e efeitos clássicos (Arcade, MK, Counter-Strike, Rock n' Roll Racing, Mario e mais).",
                 featRepTitle: "Reputação & Chat Limpo",
                 featRepDesc: "Favorite rivais amigáveis ou classifique jogadores nocivos com dislike para silenciar mensagens e recusar desafios automaticamente.",
-                featQueueTitle: "Fila de Lives (Streamer)",
-                featQueueDesc: "Organize filas de desafio com comandos rápidos no chat (`!join`). O bot gerencia a ordem e posta mensagens promocionais a cada 10 min.",
+                featQueueTitle: "Toolkit de Live (Streamer)",
+                featQueueDesc: "Fila pelo chat (`!join`), Placar Dinâmico com Offset, Meta de FT via vs.txt, Match Point, modo Rei da Mesa e 7 arquivos .txt para OBS Studio.",
                 featEcoTitle: "Modo Eco & Obsidian Glass",
                 featEcoDesc: "Interface dark premium em Obsidian Glass com Modo Eco: reduz drasticamente o consumo de CPU/GPU do Electron quando a janela perde o foco.",
+                streamersTitle: "Modo Streamer & Overlays Dinâmicos (.txt)",
+                streamersDesc: "Fila interativa pelo chat, placar com Offset, Meta de FT, Rei da Mesa e arquivos .txt prontos para OBS Studio, Streamlabs ou vMix.",
+                streamersPathTitle: "Onde ficam os arquivos dinâmicos?",
+                streamersPathText: "Todos os <code>.txt</code> são atualizados ao vivo em <code>&lt;Fightcade&gt;\\emulator\\fbneo\\fightcade\\</code> (a pasta é criada automaticamente ao abrir uma partida pelo menos uma vez). Basta ligar uma fonte de Texto do seu programa de stream ao arquivo desejado.",
+                streamersStep1Badge: "Passo 1",
+                streamersStep1Title: "Ative no Painel",
+                streamersStep1Desc: "Abra <strong>⚙️ Configurações &gt; Fila da Live</strong>, ative a fila, o <strong>Placar da Live</strong> e o modo <strong>Rei da Mesa</strong> conforme sua transmissão. Abra uma partida uma vez para garantir a pasta <code>fightcade/</code>.",
+                streamersStep2Badge: "Passo 2",
+                streamersStep2Title: "Conecte no OBS Studio",
+                streamersStep2Desc: "No OBS Studio (ou Streamlabs/vMix), adicione uma fonte <strong>Texto (GDI+)</strong> ou <strong>Texto (FreeType 2)</strong>, marque <strong>Ler do arquivo</strong> e escolha o <code>cerberus_*.txt</code> desejado.",
+                streamersStep3Badge: "Passo 3",
+                streamersStep3Title: "Combine com os Nomes",
+                streamersStep3Desc: "Use <code>cerberus_p1score.txt</code> e <code>cerberus_p2score.txt</code> junto dos arquivos nativos <code>p1name.txt</code> e <code>p2name.txt</code>. Com Offset em <code>0</code>, o placar espelha exatamente a luta ao vivo.",
+                streamersTableTitle: "Referência dos 7 Arquivos .txt Dinâmicos",
+                streamersColFile: "Arquivo",
+                streamersColExample: "Exemplo de Saída",
+                streamersColUse: "Uso no Overlay",
+                streamersTxtP1: "Placar total do P1 (<code>FBNeo + Offset</code>). Em Offset <code>0</code>, mostra o placar normal.",
+                streamersTxtP2: "Placar total do P2 (<code>FBNeo + Offset</code>). Em Offset <code>0</code>, mostra o placar normal.",
+                streamersTxtVs: "Formato da série ativa (detectado do <code>vs.txt</code> ou meta manual de FT).",
+                streamersTxtQueue: "Lista de espera da fila (omite quem está jogando e quem já jogou).",
+                streamersTxtNext: "Próximo desafiante da fila (vazio quando não há espera).",
+                streamersTxtKing: "Campeão atual no modo Rei da Mesa (Winner Stays).",
+                streamersTxtStreak: "Sequência de vitórias (streak) do Rei atual.",
+                streamersExamplesTitle: "Exemplos Práticos na Live",
+                streamersEx1Badge: "Exemplo 1",
+                streamersEx1Title: "Retomar FT10 que fechou em 6×4",
+                streamersEx1Desc: "Se o emulador fechar no meio da série, reabra a luta e clique em <strong>Continuar 6×4</strong> (ou ajuste o Offset na aba <strong>Placar &amp; Live</strong>). O OBS continua somando de 6×4 automaticamente sem editar nenhuma fonte.",
+                streamersEx2Badge: "Exemplo 2",
+                streamersEx2Title: "Rei da Mesa transmitindo terceiros",
+                streamersEx2Desc: "Transmitindo outros jogadores? O painel destaca quem está jogando na fila, marca o perdedor como jogado quando entra um novo desafiante e atualiza <code>cerberus_king.txt</code>, <code>cerberus_streak.txt</code> e <code>cerberus_next.txt</code>.",
+                streamersEx3Badge: "Exemplo 3",
+                streamersEx3Title: "FT30 em Unranked & Match Point",
+                streamersEx3Desc: "Jogando série longa fora do ranked? Selecione <strong>FT30</strong> (ou digite qualquer meta) em <strong>Placar &amp; Live</strong>: <code>cerberus_vs.txt</code> passa a exibir <code>FT30</code> e o painel mostra quantas faltam e <strong>MATCH POINT</strong>.",
                 faqTitle: "Dúvidas Frequentes (FAQ)",
                 faqDesc: "Tudo o que você precisa saber sobre a segurança, recursos e funcionamento do Fightcade Plus.",
                 faqQ1: "O Fightcade Plus é seguro? Posso ser banido por usá-lo?",
-                faqA1: "<strong>Sim, é 100% seguro.</strong> O mod é de código aberto e funciona exclusivamente como extensão cosmética e utilitária na interface do Fightcade. Ele <strong>não altera a memória do emulador nem permite trapaças</strong>, sendo totalmente compatível e seguro para o jogo diário.",
+                faqA1: "<strong>Sim, é 100% seguro.</strong> O mod é de código aberto: o plugin no Fightcade atua como extensão cosmética e utilitária, e o módulo opcional <strong>FBNeo Guard</strong> (<code>d3d9.dll</code>) realiza apenas verificação defensiva de fair play (sem alterar o jogo ou permitir trapaças), sendo totalmente seguro para o uso diário.",
                 faqQ2: "Como funciona o download automático de ROMs?",
                 faqA2: "Ao entrar em qualquer sala de jogo, o Fightcade Plus detecta os arquivos necessários e realiza o download diretamente. Se você estiver usando a <strong>versão compactada (.zip)</strong> e já tiver salas abertas ao iniciar sessão, basta <strong>sair da sala e entrar novamente</strong> para iniciar o download.",
                 faqQ3: "Como o Radar de Elo e o Simulador calculam os pontos?",
@@ -1832,6 +2113,8 @@
             },
             en: {
                 navFeatures: "Features",
+                navGuard: "Guard",
+                navStreamers: "Streamers",
                 navGallery: "Gallery",
                 navInstallation: "Installation",
                 navChangelog: "Changelog",
@@ -1854,7 +2137,7 @@
                 smartscreenCard3Desc: "Open Start Menu &gt; <strong>Windows Security</strong> &gt; <strong>App &amp; browser control</strong> &gt; <strong>Reputation-based protection</strong> &gt; toggle off <strong>\"Check apps and files\"</strong>.",
                 contactLabel: "💬 Questions or Feedback? Contact Us",
                 downloadBtn: "Download",
-                heroTag: "v3.0.0: New Update",
+                heroTag: "v3.0.0: FBNeo Guard & New Update",
                 heroTitle: "Upgrade your Fightcade experience",
                 heroDesc: "Fightcade Plus is a full modular mod adding stability enhancements, automatic ping/country filters, integrated player reputation, and live stream queues to your native Fightcade client.",
                 heroDownload: "Download Setup v3.0.0 (.exe)",
@@ -1869,6 +2152,21 @@
                 demoStatus: "COMING SOON",
                 featuresTitle: "Core Features",
                 featuresDesc: "High-performance modules designed to optimize matches and save time in lobbies.",
+                guardTitle: "FBNeo Guard (New in v3.0.0)",
+                guardDesc: "Anti-freeze and anti-intentional-lag protection built into the emulator to keep matches running smoothly without stalls.",
+                guardWhyTitle: "Why was FBNeo Guard created?",
+                guardWhyText: "In standard FBNeo, bad-faith players can <strong>freeze the match or induce intentional lag</strong> by dragging/holding the window bar, opening menus or right-clicking, pressing <code>ALT</code>, spamming fullscreen, or <code>Alt+Tab</code>. <strong>FBNeo Guard</strong> (<code>emulator/fbneo/d3d9.dll</code>) blocks these exploits while keeping gameplay at 60 FPS, alongside hidden Runahead and cheat protection — lightweight and 100% open-source.",
+                guardCard1Badge: "Features",
+                guardCard1Title: "1. Anti-Freeze & Anti-Lag Protection",
+                guardCard1Desc: "Replaces the Windows title bar with a <strong>non-blocking drag bar (60 FPS)</strong>, disables menus/right-click/<code>ALT</code> in ranked, enforces a <strong>5s cooldown</strong> against fullscreen lag spam, and alerts on <code>Alt+Tab</code>, Print Screen, or exit — plus P2P Handshake, <strong>Reject Runahead</strong> (cancelable with <code>SHIFT</code>), Code 104 cheat blocking, and avatar badges.",
+                guardCard2Badge: "Installation",
+                guardCard2Title: "2. Bundled in Setup & .zip",
+                guardCard2Desc: "Checked by default in <code>Setup-FightcadePlus-3.0.0.exe</code> (<strong>Install/update FBNeo Guard Anti-Cheat</strong>) and pre-bundled in portable packages (<code>emulator/fbneo/d3d9.dll</code>). If SmartScreen blocks the DLL, right-click it &gt; <strong>Properties</strong> &gt; check <strong>Unblock</strong>.",
+                guardCard3Badge: "How to Use",
+                guardCard3Title: "3. Automatic in Ranked",
+                guardCard3Desc: "Just play normally: Guard activates automatically in ranked matches (EN/PT/ES). In FBNeo's menu you can toggle <strong>Reject Runahead</strong> (play only against <code>ra0</code>) or <strong>Enable guard in unranked matches</strong> to protect casual matches too.",
+                featGuardTitle: "FBNeo Guard Anti-Cheat (v3.0.0)",
+                featGuardDesc: "Prevents players from freezing the game or causing intentional lag (60 FPS non-blocking drag, menu/ALT lock, and fullscreen cooldown), with P2P Handshake, Runahead control, and avatar badges.",
                 featEloTitle: "Elo Radar & Dynamic Goals",
                 featEloDesc: "Official exact Elo support for Patreon subscribers ('Ranked Warrior'+) and continuous quadratic pyramid estimation (p = 2.0) for free users. Previews match goals on hover.",
                 featSimulatorTitle: "FT Match Simulator",
@@ -1889,14 +2187,48 @@
                 featAudiosDesc: "Replace the default bell alert with 20 classic voice and audio tracks (Arcade announcers, Mortal Kombat, CS, Mario, and more).",
                 featRepTitle: "Reputation & Clean Chat",
                 featRepDesc: "Favorite friendly rivals or downvote toxic players to automatically silence their chat messages and reject their challenges.",
-                featQueueTitle: "Streamer Live Queue",
-                featQueueDesc: "Organize live stream viewer queues with chat commands (`!join`). The bot manages queue order and broadcasts promos every 10 mins.",
+                featQueueTitle: "Streamer Live Toolkit",
+                featQueueDesc: "Chat queue (`!join`), Dynamic Score with Offset, vs.txt FT Target, Match Point, King of the Hill mode, and 7 .txt files for OBS Studio.",
                 featEcoTitle: "Eco Mode & Obsidian Glass",
                 featEcoDesc: "Obsidian Glass dark theme with Eco Mode: drastically lowers Electron CPU/GPU consumption whenever Fightcade is unfocused.",
+                streamersTitle: "Streamer Mode & Dynamic Overlays (.txt)",
+                streamersDesc: "Interactive chat queue, Offset scoreboard, FT Target tracking, King of the Hill, and live .txt files ready for OBS Studio, Streamlabs, or vMix.",
+                streamersPathTitle: "Where are the dynamic files saved?",
+                streamersPathText: "All <code>.txt</code> files update live inside <code>&lt;Fightcade&gt;\\emulator\\fbneo\\fightcade\\</code> (created automatically once you launch a match at least once). Just point a Text source in your streaming app to the desired file.",
+                streamersStep1Badge: "Step 1",
+                streamersStep1Title: "Enable in Settings",
+                streamersStep1Desc: "Open <strong>⚙️ Settings &gt; Live Queue</strong> and toggle the queue, <strong>Stream Score</strong>, and <strong>Winner Stays</strong> as needed. Open a match once so the <code>fightcade/</code> folder exists.",
+                streamersStep2Badge: "Step 2",
+                streamersStep2Title: "Connect in OBS Studio",
+                streamersStep2Desc: "In OBS Studio (or Streamlabs/vMix), add a <strong>Text (GDI+)</strong> or <strong>Text (FreeType 2)</strong> source, check <strong>Read from file</strong>, and pick the desired <code>cerberus_*.txt</code>.",
+                streamersStep3Badge: "Step 3",
+                streamersStep3Title: "Pair with Player Names",
+                streamersStep3Desc: "Pair <code>cerberus_p1score.txt</code> and <code>cerberus_p2score.txt</code> with native <code>p1name.txt</code> and <code>p2name.txt</code>. With Offset at <code>0</code>, the score mirrors the live match.",
+                streamersTableTitle: "Reference: 7 Dynamic .txt Files",
+                streamersColFile: "File",
+                streamersColExample: "Sample Output",
+                streamersColUse: "Overlay Use",
+                streamersTxtP1: "P1 total score (<code>FBNeo + Offset</code>). Mirrors the normal score when Offset is <code>0</code>.",
+                streamersTxtP2: "P2 total score (<code>FBNeo + Offset</code>). Mirrors the normal score when Offset is <code>0</code>.",
+                streamersTxtVs: "Active format label (auto-detected from <code>vs.txt</code> or manual FT override).",
+                streamersTxtQueue: "Waiting challengers list (excludes active match players and already-played entries).",
+                streamersTxtNext: "Next challenger in line (empty when no one is waiting).",
+                streamersTxtKing: "Current King of the Hill (Winner Stays) champion.",
+                streamersTxtStreak: "Current King's consecutive win streak count.",
+                streamersExamplesTitle: "Practical Stream Examples",
+                streamersEx1Badge: "Example 1",
+                streamersEx1Title: "Resume an interrupted 6×4 FT10",
+                streamersEx1Desc: "If FBNeo closes mid-set, reopen the match and click <strong>Continue 6×4</strong> (or adjust Offset in <strong>Score &amp; Live</strong>). OBS keeps summing from 6×4 automatically without touching any source.",
+                streamersEx2Badge: "Example 2",
+                streamersEx2Title: "King of the Hill casting other players",
+                streamersEx2Desc: "Streaming other players? The panel highlights active players in the queue, marks losers as played when a new challenger enters, and updates <code>cerberus_king.txt</code>, <code>cerberus_streak.txt</code>, and <code>cerberus_next.txt</code>.",
+                streamersEx3Badge: "Example 3",
+                streamersEx3Title: "Unranked FT30 & Match Point",
+                streamersEx3Desc: "Running a long unranked set? Pick <strong>FT30</strong> (or enter any custom target) in <strong>Score &amp; Live</strong>: <code>cerberus_vs.txt</code> outputs <code>FT30</code> and the panel displays wins left and <strong>MATCH POINT</strong>.",
                 faqTitle: "Frequently Asked Questions",
                 faqDesc: "Everything you need to know about Fightcade Plus security, features, and usage.",
                 faqQ1: "Is Fightcade Plus safe? Can I get banned?",
-                faqA1: "<strong>Yes, 100% safe.</strong> Fightcade Plus is an open-source cosmetic and quality-of-life extension running on Fightcade's Electron UI. It <strong>never touches emulator memory or enables cheats</strong>, making it fully legitimate and safe for everyday play.",
+                faqA1: "<strong>Yes, 100% safe.</strong> Fightcade Plus is open-source: the Fightcade plugin acts as a cosmetic and quality-of-life extension, while the optional <strong>FBNeo Guard</strong> module (<code>d3d9.dll</code>) performs strictly defensive fair-play verification (never modifying gameplay or enabling cheats), making it completely safe for everyday play.",
                 faqQ2: "How does automatic ROM downloading work?",
                 faqA2: "Upon entering any game channel, Fightcade Plus detects the required game files and downloads them automatically. If you use the <strong>portable (.zip) version</strong> and already had channels open when logging in, simply <strong>leave the channel and rejoin</strong> to trigger the download.",
                 faqQ3: "How do the Elo Radar and FT Simulator estimate ratings?",
@@ -1927,6 +2259,8 @@
             },
             es: {
                 navFeatures: "Características",
+                navGuard: "Guard",
+                navStreamers: "Streamers",
                 navGallery: "Galería",
                 navInstallation: "Instalación",
                 navChangelog: "Changelog",
@@ -1948,7 +2282,7 @@
                 smartscreenCard3Desc: "Abre el menú Inicio &gt; <strong>Seguridad de Windows</strong> &gt; <strong>Control de aplicaciones y navegador</strong> &gt; <strong>Protección basada en reputación</strong> &gt; desactiva <strong>\"Comprobar aplicaciones y archivos\"</strong>.",
                 contactLabel: "💬 ¿Preguntas o Sugerencias? Contáctanos",
                 downloadBtn: "Descargar",
-                heroTag: "v3.0.0: Nueva Actualización",
+                heroTag: "v3.0.0: FBNeo Guard y Nueva Actualización",
                 heroTitle: "Mejora tu experiencia en Fightcade",
                 heroDesc: "Fightcade Plus es un mod modular completo que añade mejoras de estabilidad, filtros automáticos de ping/país, reputación de jugadores y cola de streaming en vivo a tu cliente nativo de Fightcade.",
                 heroDownload: "Descargar Setup v3.0.0 (.exe)",
@@ -1963,6 +2297,21 @@
                 demoStatus: "MUY PRONTO",
                 featuresTitle: "Características Principales",
                 featuresDesc: "Módulos de alto rendimiento diseñados para optimizar partidas y ahorrar tiempo en los lobbies.",
+                guardTitle: "FBNeo Guard (Novedad v3.0.0)",
+                guardDesc: "Protección anti-freeze y anti-lag intencional integrada en el emulador para mantener tus partidas fluidas, sin congelamientos y transparentes.",
+                guardWhyTitle: "¿Por qué se creó FBNeo Guard?",
+                guardWhyText: "En el FBNeo estándar, jugadores malintencionados pueden <strong>congelar la partida o provocar lag intencional</strong> sosteniendo/arrastrando la ventana, abriendo menús o clic derecho, pulsando <code>ALT</code>, haciendo spam de pantalla completa o <code>Alt+Tab</code>. <strong>FBNeo Guard</strong> (<code>emulator/fbneo/d3d9.dll</code>) bloquea estos abusos manteniendo el juego a 60 FPS, además de proteger contra Runahead oculto y trampas — ligero y 100% código abierto.",
+                guardCard1Badge: "Funcionalidades",
+                guardCard1Title: "1. Anti-Freeze y Anti-Lag Intencional",
+                guardCard1Desc: "Reemplaza el borde de Windows por una <strong>barra no bloqueante (60 FPS)</strong> al mover la ventana, bloquea menús/clic derecho/<code>ALT</code> en clasificatorias, aplica <strong>cooldown de 5s</strong> contra spam de pantalla completa y avisa en <code>Alt+Tab</code>, Print Screen o salida — además de Handshake P2P, <strong>Rechazar Runahead</strong> (cancelable con <code>SHIFT</code>), bloqueo de trampas (Código 104) e insignias en el avatar.",
+                guardCard2Badge: "Instalación",
+                guardCard2Title: "2. Incluido en Setup y .zip",
+                guardCard2Desc: "Viene marcado por defecto en <code>Setup-FightcadePlus-3.0.0.exe</code> (opción <strong>Instalar/actualizar FBNeo Guard Anti-Cheat</strong>) e incluido en los paquetes portátiles (<code>emulator/fbneo/d3d9.dll</code>). Si SmartScreen bloquea la DLL, desbloquéala en <strong>Propiedades &gt; Desbloquear</strong>.",
+                guardCard3Badge: "Cómo Usarlo",
+                guardCard3Title: "3. Automático en Ranked",
+                guardCard3Desc: "Solo juega normalmente: Guard se activa solo en clasificatorias (ES/PT/EN). En el menú de FBNeo puedes activar <strong>Rechazar Runahead</strong> (jugar solo contra <code>ra0</code>) o <strong>Activar Guard en partidas unranked</strong> para proteger también partidas casuales.",
+                featGuardTitle: "FBNeo Guard Anti-Cheat (v3.0.0)",
+                featGuardDesc: "Evita que jugadores congelen el juego o provoquen lag intencional (arrastre sin freeze a 60 FPS, bloqueo de menús/ALT y cooldown de pantalla completa), con Handshake P2P, control de Runahead e insignias en el avatar.",
                 featEloTitle: "Radar de Elo & Metas Dinámicas",
                 featEloDesc: "Soporte de Elo real exacto para suscriptores de Patreon ('Ranked Warrior'+) y estimación continua piramidal (p = 2.0) para cuentas gratuitas. Metas en el hover.",
                 featSimulatorTitle: "Simulador de Series FT",
@@ -1983,14 +2332,48 @@
                 featAudiosDesc: "Reemplaza el timbre tradicional por 20 voces y efectos clásicos (Locutores arcade, Mortal Kombat, Counter-Strike, Mario y más).",
                 featRepTitle: "Reputación & Chat Limpio",
                 featRepDesc: "Marca favoritos a rivales amigables o califica con dislike a usuarios tóxicos para silenciar sus mensajes y rechazar sus retos.",
-                featQueueTitle: "Fila de Directos (Streamer)",
-                featQueueDesc: "Organiza colas de retos con comandos rápidos en el chat (`!join`). El bot gestiona el orden y publica promociones cada 10 min.",
+                featQueueTitle: "Toolkit de Directos (Streamer)",
+                featQueueDesc: "Cola en el chat (`!join`), Marcador Dinámico con Offset, Meta FT vía vs.txt, Match Point, modo Rey de la Mesa y 7 archivos .txt para OBS Studio.",
                 featEcoTitle: "Modo Eco & Obsidian Glass",
                 featEcoDesc: "Diseño dark premium en Obsidian Glass con Modo Eco: reduce drásticamente el consumo de CPU/GPU de Electron cuando la ventana pierde el foco.",
+                streamersTitle: "Modo Streamer & Overlays Dinámicos (.txt)",
+                streamersDesc: "Cola interactiva en el chat, marcador con Offset, Meta FT, Rey de la Mesa y archivos .txt listos para OBS Studio, Streamlabs o vMix.",
+                streamersPathTitle: "¿Dónde se guardan los archivos dinámicos?",
+                streamersPathText: "Todos los <code>.txt</code> se actualizan en vivo dentro de <code>&lt;Fightcade&gt;\\emulator\\fbneo\\fightcade\\</code> (la carpeta se crea automáticamente tras abrir una partida al menos una vez). Solo conecta una fuente de Texto de tu programa de stream al archivo deseado.",
+                streamersStep1Badge: "Paso 1",
+                streamersStep1Title: "Activa en Ajustes",
+                streamersStep1Desc: "Abre <strong>⚙️ Ajustes &gt; Cola de Live</strong> y activa la cola, el <strong>Marcador de Live</strong> y el modo <strong>Rey de la Mesa</strong> según tu directo. Abre una partida una vez para crear la carpeta <code>fightcade/</code>.",
+                streamersStep2Badge: "Paso 2",
+                streamersStep2Title: "Conecta en OBS Studio",
+                streamersStep2Desc: "En OBS Studio (o Streamlabs/vMix), añade una fuente <strong>Texto (GDI+)</strong> o <strong>Texto (FreeType 2)</strong>, marca <strong>Leer desde archivo</strong> y elige el <code>cerberus_*.txt</code> deseado.",
+                streamersStep3Badge: "Paso 3",
+                streamersStep3Title: "Combina con los Nombres",
+                streamersStep3Desc: "Usa <code>cerberus_p1score.txt</code> y <code>cerberus_p2score.txt</code> junto a los archivos nativos <code>p1name.txt</code> y <code>p2name.txt</code>. Con Offset en <code>0</code>, el marcador refleja exactamente la partida en vivo.",
+                streamersTableTitle: "Referencia de los 7 Archivos .txt Dinámicos",
+                streamersColFile: "Archivo",
+                streamersColExample: "Ejemplo de Salida",
+                streamersColUse: "Uso en el Overlay",
+                streamersTxtP1: "Marcador total del J1 (<code>FBNeo + Offset</code>). Con Offset <code>0</code>, muestra el marcador normal.",
+                streamersTxtP2: "Marcador total del J2 (<code>FBNeo + Offset</code>). Con Offset <code>0</code>, muestra el marcador normal.",
+                streamersTxtVs: "Formato de la serie activa (detectado de <code>vs.txt</code> o meta FT manual).",
+                streamersTxtQueue: "Lista de espera de la cola (omite a quienes están jugando y los ya jugados).",
+                streamersTxtNext: "Siguiente retador en la cola (vacío si no hay espera).",
+                streamersTxtKing: "Campeón actual en modo Rey de la Mesa (Winner Stays).",
+                streamersTxtStreak: "Racha de victorias consecutivas del Rey actual.",
+                streamersExamplesTitle: "Ejemplos Prácticos en Directo",
+                streamersEx1Badge: "Ejemplo 1",
+                streamersEx1Title: "Reanudar FT10 cerrado en 6×4",
+                streamersEx1Desc: "Si el emulador se cierra a mitad de serie, reabre la lucha y pulsa <strong>Continuar 6×4</strong> (o ajusta el Offset en <strong>Marcador</strong>). OBS sigue sumando desde 6×4 automáticamente sin editar ninguna fuente.",
+                streamersEx2Badge: "Ejemplo 2",
+                streamersEx2Title: "Rey de la Mesa transmitiendo terceros",
+                streamersEx2Desc: "¿Transmitiendo a otros jugadores? El panel resalta quién está jugando, marca al perdedor como jugado al entrar un nuevo retador y actualiza <code>cerberus_king.txt</code>, <code>cerberus_streak.txt</code> y <code>cerberus_next.txt</code>.",
+                streamersEx3Badge: "Ejemplo 3",
+                streamersEx3Title: "FT30 en Unranked y Match Point",
+                streamersEx3Desc: "¿Jugando una serie larga fuera de ranked? Elige <strong>FT30</strong> (o escribe cualquier meta) en <strong>Marcador</strong>: <code>cerberus_vs.txt</code> muestra <code>FT30</code> y el panel indica cuántas faltan y <strong>MATCH POINT</strong>.",
                 faqTitle: "Preguntas Frecuentes (FAQ)",
                 faqDesc: "Todo lo que necesitas saber sobre la seguridad, funciones y uso de Fightcade Plus.",
                 faqQ1: "¿Fightcade Plus es seguro? ¿Puedo ser sancionado por usarlo?",
-                faqA1: "<strong>Sí, es 100% seguro.</strong> El mod es de código aberto y funciona como una extensión cosmética y de calidad de vida en la interfaz Electron de Fightcade. <strong>No modifica la memoria del emulador ni permite trampas</strong>, siendo totalmente legítimo y seguro.",
+                faqA1: "<strong>Sí, es 100% seguro.</strong> El mod es de código abierto: el plugin en Fightcade funciona como extensión cosmética y de calidad de vida, y el módulo opcional <strong>FBNeo Guard</strong> (<code>d3d9.dll</code>) realiza únicamente verificación defensiva de juego limpio (sin alterar el juego ni permitir trampas), siendo totalmente seguro para el uso diario.",
                 faqQ2: "¿Cómo funciona la descarga automática de ROMs?",
                 faqA2: "Al unirte a cualquier sala de juego, Fightcade Plus detecta los archivos necesarios y los descarga automáticamente. Si utilizas la <strong>versión portátil (.zip)</strong> y ya tenías salas abiertas al iniciar sesión, solo debes <strong>salir de la sala y volver a entrar</strong> para iniciar la descarga.",
                 faqQ3: "¿Cómo calculan los puntos el Radar de Elo y el Simulador?",

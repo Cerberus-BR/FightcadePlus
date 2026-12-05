@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="plugins/cerberus/logo.png" alt="Fightcade Plus Logo" width="120" height="120" style="object-fit: contain;" />
+  <img src="/fc2-electron/resources/app/inject/plugins/cerberus/logo.png" alt="Fightcade Plus Logo" width="120" height="120" style="object-fit: contain;" />
 </p>
 
 <h1 align="center">FightcadePlus (Plugin)</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.1.0-blue?style=for-the-badge" alt="Plugin Version" />
+  <img src="https://img.shields.io/badge/Version-3.0.0-blue?style=for-the-badge" alt="Plugin Version" />
   <img src="https://img.shields.io/badge/Plugin-Fightcade_Plus-red?style=for-the-badge" alt="Fightcade Inject" />
   <img src="https://img.shields.io/badge/Languages-EN%20%7C%20PT%20%7C%20ES-green?style=for-the-badge" alt="Languages" />
 </p>
@@ -145,11 +145,11 @@ Replace the default Fightcade challenge bell with one of **20 custom high-qualit
 
 The recommended method is downloading the pre-configured **Fightcade Plus** installer, featuring **automatic ROM installation** when entering game channels!
 
-- 📥 **[Download Installer (Setup-FightcadePlus-2.1.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/2.1.0/FightcadePlus-2.1.0.zip)**
+- 📥 **[Download Installer (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
 
 #### Setup Steps:
-1. Download and run `Setup-FightcadePlus-2.1.0.exe` with Fightcade closed (or extract `FightcadePlus-2.1.0.zip` to any folder).
+1. Download and run `Setup-FightcadePlus-3.0.0.exe` with Fightcade closed (or extract `FightcadePlus-3.0.0.zip` to any folder).
 2. Launch Fightcade.
 3. Click the gear icon (**⚙️**) in the user list header to open Cerberus Settings.
 
@@ -164,7 +164,7 @@ The recommended method is downloading the pre-configured **Fightcade Plus** inst
 If Windows Defender SmartScreen shows a blue warning window, this is normal for open-source community installers without costly commercial certificates:
 
 - **Quick Run (10 seconds - Recommended):** Click **"More info"** on the blue SmartScreen prompt, then click **"Run anyway"**.
-- **Unblock via File Properties:** Right-click `Setup-FightcadePlus-2.1.0.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
+- **Unblock via File Properties:** Right-click `Setup-FightcadePlus-3.0.0.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
 - **Disable SmartScreen in Windows Settings (Optional):** Start Menu > search **Windows Security** > **App & browser control** > **Reputation-based protection settings** > toggle off **"Check apps and files"**.
 
 ---
@@ -358,11 +358,11 @@ Substitua o som de sino padrão por **20 falas e efeitos sonoros exclusivos de a
 
 A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, que já inclui **instalador automático de ROMs** ao entrar nas salas!
 
-- 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-2.1.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/2.1.0/FightcadePlus-2.1.0.zip)**
+- 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
 
 #### Passo a Passo:
-1. Baixe e execute o `Setup-FightcadePlus-2.1.0.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-2.1.0.zip` em qualquer pasta).
+1. Baixe e execute o `Setup-FightcadePlus-3.0.0.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.0.0.zip` em qualquer pasta).
 2. Inicie o Fightcade normalmente.
 3. Clique no ícone de engrenagem (**⚙️**) no topo da lista de usuários para abrir o Cerberus Settings!
 
@@ -377,7 +377,7 @@ A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, 
 Se o Windows Defender SmartScreen exibir um aviso azul, isso é normal para executáveis independentes de código aberto que não possuem certificados comerciais pagos:
 
 - **Executar na Hora (10 segundos - Recomendado):** Na tela azul do SmartScreen, clique no link **"Mais informações"** e depois no botão **"Executar assim mesmo"**.
-- **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-2.1.0.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
+- **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-3.0.0.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
 - **Desativar nas Configurações do Windows (Opcional):** Iniciar > busque por **Segurança do Windows** > **Controle de aplicativos e navegador** > **Configurações de proteção baseada em reputação** > desative **"Verificar aplicativos e arquivos"**.
 
 ---
@@ -571,11 +571,11 @@ Remplaza el timbre predeterminado por **20 voces y efectos exclusivos de alta ca
 
 El método recomendado es descargar el instalador integrado de **Fightcade Plus**, ¡el cual incluye **instalación automática de ROMs** al unirte a cualquier sala de juego!
 
-- 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-2.1.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/2.1.0/FightcadePlus-2.1.0.zip)**
+- 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
 
 #### Pasos para la Configuración:
-1. Descarga y ejecuta `Setup-FightcadePlus-2.1.0.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-2.1.0.zip` en cualquier carpeta).
+1. Descarga y ejecuta `Setup-FightcadePlus-3.0.0.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.0.0.zip` en cualquier carpeta).
 2. Abre Fightcade con normalidad.
 3. Pulsa el icono de engranaje (**⚙️**) en la cabecera de la lista para configurar tus preferencias en Cerberus Settings.
 
@@ -590,7 +590,7 @@ El método recomendado es descargar el instalador integrado de **Fightcade Plus*
 Si Windows Defender SmartScreen muestra un aviso azul, esto es habitual en instaladores independientes de código abierto sin certificados comerciales de pago:
 
 - **Ejecución Rápida (10 segundos - Recomendado):** En la pantalla azul de SmartScreen, haz clic en **"Más información"** y luego en el botón **"Ejecutar de todas formas"**.
-- **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-2.1.0.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
+- **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-3.0.0.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
 - **Desactivar en Ajustes de Windows (Opcional):** Menú Inicio > busca **Seguridad de Windows** > **Control de aplicaciones y navegador** > **Configuración de protección basada en reputación** > desactiva **"Comprobar aplicaciones y archivos"**.
 
 ---

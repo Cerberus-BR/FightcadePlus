@@ -101,11 +101,29 @@ A powerful, high-performance plugin injected directly into your Fightcade client
 - **Vertical Match Card**: Displays clean point balances won or lost per player upon match conclusion, along with motivational messages.
 - **Rage Quit Warning**: Detects forced game disconnections (pulled cables / closed emulators) and triggers an immediate chat alert.
 
-#### 🤖 Streamer Toolkit (Live Queue)
-- **Live Queue System**: Let viewers join your challenge queue directly from the Fightcade chat using a customizable command (default: `!join`).
-- **Automated Welcome Messages**: Greet players automatically as they queue up.
-- **10-Minute Promo Bot**: Set a custom promotional message (e.g. YouTube or Twitch links) to be broadcasted automatically.
-- **Streamer Safety Nick**: Prevents streamer self-joins when interacting in chat.
+#### 🤖 Streamer Toolkit (Live Queue, Dynamic Score & King of the Hill)
+- **Live Queue System:** Let viewers join your challenge queue directly from the Fightcade chat using a customizable command (default: `!join`), with automated welcome messages, a 10-minute promo bot, and streamer self-join protection.
+- **Dynamic Stream Score & Offset:** Automatically sums FBNeo's live match score with a configurable manual offset so interrupted or crashed sets can resume cleanly (for example, continuing a `6 × 4` FT10), complete with side swap, a quick **Continue X×Y** button, and optional auto-reset when opponents change.
+- **FT Target & Match Point:** Auto-detects the set format from FBNeo's `vs.txt` or lets you override it manually (`FT3`, `FT5`, `FT10`, `FT20`, `FT30`, or any custom value for unranked sets), displaying **Match Point** and set winners in real time.
+- **King of the Hill (Winner Stays):** Automatically highlights who is currently playing in the queue, marks losing challengers as played when a set ends or a new opponent enters, tracks the champion's consecutive win streak, and includes dedicated settings toggles to enable or disable each module.
+
+##### 📄 Dynamic `.txt` Files for OBS Studio / Streaming Software
+Cerberus generates live `.txt` files inside `<Fightcade>\emulator\fbneo\fightcade\` (created automatically once a match has been opened at least once):
+
+| File | Output / Format | Overlay Use |
+| :--- | :--- | :--- |
+| `cerberus_p1score.txt` | `0`, `1`, `6`... | Player 1 total score (`FBNeo + Offset`). Mirrors the normal score when Offset is `0`. |
+| `cerberus_p2score.txt` | `0`, `1`, `4`... | Player 2 total score (`FBNeo + Offset`). Mirrors the normal score when Offset is `0`. |
+| `cerberus_vs.txt` | `FT10`, `FT30`, `VS` | Active format label (auto-detected from `vs.txt` or manual FT override). |
+| `cerberus_queue.txt` | `1. NickA`<br>`2. NickB` | Waiting challengers list (excludes players currently in the match and already-played entries). |
+| `cerberus_next.txt` | `NickA` (or empty) | Next challenger up in the queue. |
+| `cerberus_king.txt` | `WinnerNick` (or empty) | Current King of the Hill (Winner Stays) champion. |
+| `cerberus_streak.txt` | `0`, `1`, `5`... | Current King's consecutive win streak count. |
+
+**How to use in OBS Studio (or Streamlabs, vMix, etc.):**
+1. Add a **Text (GDI+)** source (or **Text (FreeType 2)**) to your scene.
+2. Check **Read from file** and select the desired `.txt` file from `<Fightcade>\emulator\fbneo\fightcade\`.
+3. Pair `cerberus_p1score.txt` / `cerberus_p2score.txt` with Fightcade's native `p1name.txt` / `p2name.txt` — with Offset at `0`, the score always matches the live match, and if an emulator closes mid-set you only set the Offset once without editing OBS sources.
 
 #### 💬 Interface & Chat Upgrades
 - **Visual Decorations**: Country flags, rank letters (S, A, B, C, D, E), numeric position badges, and connection type indicators.
@@ -253,7 +271,11 @@ Settings are stored in `cerberus_config.json` inside the parent plugins director
     "streamerNick": "", // Streamer nick (prevents self-joins)
     "autoReply": false, // Chat announcement for new entries
     "promoEnabled": false, // Send promotional messages
-    "promoMessage": "[LIVE] Enter queue by typing !join!" // Custom promo text
+    "promoMessage": "[LIVE] Enter queue by typing !join!", // Custom promo text
+    "streamScoreEnabled": true, // Generate dynamic stream score .txt files
+    "autoResetOffsetOnNewMatch": true, // Reset score offset when opponents change
+    "winnerStaysEnabled": true, // King of the Hill (Winner Stays) tracking
+    "exportQueueTxt": true // Export cerberus_queue.txt and cerberus_next.txt
   },
   "performance": {
     "lowPowerOnBlur": true // Throttles Electron CPU/GPU when window loses focus
@@ -329,11 +351,29 @@ O **Fightcade Plus** eleva sua experiência no Fightcade adicionando melhorias d
 - **Card de Fim de Jogo**: Saldo vertical de pontos ganhos ou perdidos por jogador ao término da disputa, acompanhado de mensagens motivacionais.
 - **Alerta de Rage Quit**: Detecta encerramento forçado do jogo (cabo puxado / emulador fechado) e notifica imediatamente no chat da sala.
 
-#### 🤖 Ferramentas para Streamers (Live Queue)
-- **Fila de Jogadores (Live Queue)**: Permite que seus espectadores entrem na fila de desafios digitando um comando configurável no chat (padrão: `!join`).
-- **Boas-vindas Automáticas**: Envia mensagens de saudação no chat conforme novos jogadores entram na fila.
-- **Bot Promocional**: Divulga links ou mensagens personalizadas no chat automaticamente a cada 10 minutos.
-- **Filtro de Nick**: Evita que o streamer entre na própria fila por engano.
+#### 🤖 Ferramentas para Streamers (Live Queue, Placar Dinâmico & Rei da Mesa)
+- **Fila de Jogadores (Live Queue):** Permite que espectadores entrem na fila pelo chat usando um comando configurável (padrão: `!join`), com boas-vindas automáticas, bot promocional a cada 10 minutos e proteção contra auto-entrada do streamer.
+- **Placar Dinâmico da Live & Offset:** Soma automaticamente o placar ao vivo do FBNeo com um offset manual para retomar séries interrompidas ou que fecharam no meio (ex.: continuar uma FT10 em `6 × 4`), com inversão de lados, botão rápido **Continuar X×Y** e reset automático opcional ao trocar de oponente.
+- **Meta de FT & Match Point:** Detecta o formato automaticamente pelo `vs.txt` do FBNeo ou permite edição manual (`FT3`, `FT5`, `FT10`, `FT20`, `FT30` ou valor livre em partidas unranked), exibindo **Match Point** e vencedor do set.
+- **Modo Rei da Mesa (Winner Stays):** Destaca automaticamente quem está jogando na fila, marca o perdedor como jogado ao fim do set ou entrada de novo desafiante, contabiliza a streak de vitórias do Rei e traz interruptores dedicados nas configurações para ativar ou desativar cada recurso.
+
+##### 📄 Arquivos `.txt` Dinâmicos para OBS Studio e Programas de Stream
+O Cerberus gera arquivos `.txt` em tempo real dentro de `<Fightcade>\emulator\fbneo\fightcade\` (pasta criada automaticamente após abrir uma partida ao menos uma vez):
+
+| Arquivo | Conteúdo / Formato | Uso no Overlay |
+| :--- | :--- | :--- |
+| `cerberus_p1score.txt` | `0`, `1`, `6`... | Placar total do Player 1 (`FBNeo + Offset`). Com Offset `0`, exibe o placar normal. |
+| `cerberus_p2score.txt` | `0`, `1`, `4`... | Placar total do Player 2 (`FBNeo + Offset`). Com Offset `0`, exibe o placar normal. |
+| `cerberus_vs.txt` | `FT10`, `FT30`, `VS` | Rótulo da série ativa (detectado do `vs.txt` ou meta manual de FT). |
+| `cerberus_queue.txt` | `1. NickA`<br>`2. NickB` | Lista de espera da fila (omite quem está jogando no momento e quem já jogou). |
+| `cerberus_next.txt` | `NickA` (ou vazio) | Próximo desafiante da fila. |
+| `cerberus_king.txt` | `NickVencedor` (ou vazio) | Rei da Mesa atual (modo Winner Stays). |
+| `cerberus_streak.txt` | `0`, `1`, `5`... | Quantidade de vitórias seguidas (streak) do Rei atual. |
+
+**Como configurar no OBS Studio (ou Streamlabs, vMix, etc.):**
+1. Adicione uma fonte **Texto (GDI+)** (ou **Texto (FreeType 2)**) na sua cena.
+2. Marque a opção **Ler do arquivo** e aponte para o `.txt` desejado em `<Fightcade>\emulator\fbneo\fightcade\`.
+3. Combine `cerberus_p1score.txt` e `cerberus_p2score.txt` com os arquivos nativos `p1name.txt` e `p2name.txt` — com o Offset em `0`, eles exibem sempre o placar normal da luta, e se o emulador fechar no meio da série basta ajustar o Offset no painel sem mexer no OBS.
 
 #### 💬 Melhorias no Chat e Lista Lateral
 - **Detalhamento Visual**: Bandeiras de países, letras de patentes (S, A, B, C, D, E), medalhas numéricas de ranking e tipo de conexão.
@@ -481,7 +521,11 @@ Os parâmetros ficam salvos em `cerberus_config.json` no diretório de plugins:
     "streamerNick": "", // Nick do streamer para ignorar auto-entrada
     "autoReply": false, // Enviar aviso no chat sobre novas entradas
     "promoEnabled": false, // Enviar mensagens de divulgação periódicas
-    "promoMessage": "[LIVE] Entre na fila digitando !join!" // Mensagem de divulgação
+    "promoMessage": "[LIVE] Entre na fila digitando !join!", // Mensagem de divulgação
+    "streamScoreEnabled": true, // Gerar arquivos .txt dinâmicos do placar
+    "autoResetOffsetOnNewMatch": true, // Zerar offset ao trocar de oponente
+    "winnerStaysEnabled": true, // Modo Rei da Mesa (Winner Stays)
+    "exportQueueTxt": true // Exportar cerberus_queue.txt e cerberus_next.txt
   },
   "performance": {
     "lowPowerOnBlur": true // Reduz consumo de CPU/GPU ao desfocar a janela
@@ -557,11 +601,29 @@ Os parâmetros ficam salvos em `cerberus_config.json` no diretório de plugins:
 - **Tarjeta de Fin de Partida**: Muestra el saldo vertical de puntos ganados o perdidos por jugador al concluir la serie, con frases motivacionales.
 - **Alerta de Rage Quit**: Detecta desconexiones forzadas del juego (cable desconectado / emulador cerrado) y avisa de inmediato en el chat.
 
-#### 🤖 Herramientas para Streamers (Live Queue)
-- **Fila de Jugadores en Vivo (Live Queue)**: Permite que tus espectadores se unan a la cola desde el chat usando un comando personalizable (por defecto: `!join`).
-- **Mensajes de Bienvenida Automatizados**: Saluda automáticamente a nuevos retadores.
-- **Bot de Promociones**: Publica mensajes periódicos de difusión en el chat cada 10 minutos.
-- **Filtro Protector de Nick**: Evita que el streamer ingrese a su propia cola por error.
+#### 🤖 Herramientas para Streamers (Live Queue, Marcador Dinámico y Rey de la Mesa)
+- **Fila de Jugadores en Vivo (Live Queue):** Permite que tus espectadores se unan a la cola desde el chat con un comando personalizable (por defecto: `!join`), con saludos automáticos, bot de promociones cada 10 minutos y protección contra auto-ingreso del streamer.
+- **Marcador Dinámico y Offset:** Suma automáticamente el marcador en vivo de FBNeo con un offset manual para reanudar series interrumpidas o cerradas a mitad (ej.: continuar un FT10 en `6 × 4`), con botón para invertir lados, acceso rápido **Continuar X×Y** y reinicio automático opcional al cambiar de rival.
+- **Meta FT y Match Point:** Detecta el formato automáticamente desde `vs.txt` de FBNeo o permite editarlo manualmente (`FT3`, `FT5`, `FT10`, `FT20`, `FT30` o valor personalizado en unranked), mostrando **Match Point** y ganador del set.
+- **Modo Rey de la Mesa (Winner Stays):** Resalta automáticamente quién está jugando en la cola, marca al perdedor como jugado al finalizar el set o entrar un nuevo retador, registra la racha de victorias del Rey e incluye interruptores en ajustes para activar o desactivar cada función.
+
+##### 📄 Archivos `.txt` Dinámicos para OBS Studio y Software de Stream
+Cerberus genera archivos `.txt` en tiempo real dentro de `<Fightcade>\emulator\fbneo\fightcade\` (carpeta creada automáticamente tras abrir una partida al menos una vez):
+
+| Archivo | Contenido / Formato | Uso en el Overlay |
+| :--- | :--- | :--- |
+| `cerberus_p1score.txt` | `0`, `1`, `6`... | Marcador total del Jugador 1 (`FBNeo + Offset`). Con Offset `0`, muestra el marcador normal. |
+| `cerberus_p2score.txt` | `0`, `1`, `4`... | Marcador total del Jugador 2 (`FBNeo + Offset`). Con Offset `0`, muestra el marcador normal. |
+| `cerberus_vs.txt` | `FT10`, `FT30`, `VS` | Etiqueta del formato activo (detectado de `vs.txt` o meta FT manual). |
+| `cerberus_queue.txt` | `1. NickA`<br>`2. NickB` | Lista de espera de la cola (excluye a quienes están jugando y los ya jugados). |
+| `cerberus_next.txt` | `NickA` (o vacío) | Siguiente retador en la cola. |
+| `cerberus_king.txt` | `NickGanador` (o vacío) | Rey de la Mesa actual (modo Winner Stays). |
+| `cerberus_streak.txt` | `0`, `1`, `5`... | Racha de victorias consecutivas del Rey actual. |
+
+**Cómo usarlo en OBS Studio (o Streamlabs, vMix, etc.):**
+1. Añade una fuente **Texto (GDI+)** (o **Texto (FreeType 2)**) en tu escena.
+2. Marca **Leer desde archivo** y selecciona el `.txt` deseado en `<Fightcade>\emulator\fbneo\fightcade\`.
+3. Combina `cerberus_p1score.txt` y `cerberus_p2score.txt` con los archivos nativos `p1name.txt` y `p2name.txt`: con Offset en `0` siempre reflejan el marcador normal, y si el emulador se cierra a mitad de serie solo ajustas el Offset en el panel sin tocar OBS.
 
 #### 💬 Mejoras de Chat y Lista Lateral
 - **Información Visual Ampliada**: Banderas, rangos de letras (S, A, B, C, D, E), medallas numéricas de clasificación e insignias de conexión.
@@ -709,7 +771,11 @@ Los ajustes se guardan en `cerberus_config.json` en el directorio de plugins:
     "streamerNick": "", // Nickname del streamer para evitar auto-ingreso
     "autoReply": false, // Anunciar nuevos integrantes en el chat
     "promoEnabled": false, // Activar bot promocional
-    "promoMessage": "[LIVE] ¡Entra a la cola escribiendo !join!" // Mensaje promocional
+    "promoMessage": "[LIVE] ¡Entra a la cola escribiendo !join!", // Mensaje promocional
+    "streamScoreEnabled": true, // Generar archivos .txt dinámicos del marcador
+    "autoResetOffsetOnNewMatch": true, // Reiniciar offset al cambiar de rival
+    "winnerStaysEnabled": true, // Modo Rey de la Mesa (Winner Stays)
+    "exportQueueTxt": true // Exportar cerberus_queue.txt y cerberus_next.txt
   },
   "performance": {
     "lowPowerOnBlur": true // Reduce consumo de CPU/GPU al desenfocar la ventana

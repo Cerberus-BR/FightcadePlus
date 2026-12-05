@@ -19,18 +19,21 @@ A powerful, high-performance plugin injected directly into your Fightcade client
 ## 🗺️ Navigation / Navegação / Navegación
 
 - 🇺🇸 **[English Documentation](#-english)**
+  - [FBNeo Guard (v3.0.0)](#-fbneo-guard-v300--anti-cheat--fair-play)
   - [Features](#-features)
   - [Custom Challenge Audios](#-custom-challenger-audio-20-tracks)
   - [Installation](#-download--installation)
   - [Advanced Configuration](#-advanced-configuration-reference)
   - [Support](#-support)
 - 🇧🇷 **[Documentação em Português](#-português)**
+  - [FBNeo Guard (v3.0.0)](#-fbneo-guard-v300--anti-cheat-e-fair-play)
   - [Funcionalidades](#-funcionalidades)
   - [Sons de Desafio Customizados](#-sons-de-desafio-customizados-20-faixas)
   - [Instalação](#-download-e-instalação)
   - [Configurações Avançadas](#-referência-de-configuração-avançada)
   - [Apoie o Projeto](#-apoio)
 - 🇪🇸 **[Documentación en Español](#-español)**
+  - [FBNeo Guard (v3.0.0)](#-fbneo-guard-v300--anti-cheat-y-fair-play)
   - [Características](#-características)
   - [Sonidos de Desafío Personalizados](#-sonidos-de-desafío-personalizados-20-pistas)
   - [Instalación](#-descarga-e-instalación)
@@ -50,6 +53,19 @@ A powerful, high-performance plugin injected directly into your Fightcade client
 ---
 
 ### 🚀 Features
+
+#### 🛡️ FBNeo Guard (v3.0.0) — Anti-Freeze, Anti-Lag & Fair Play
+- **Why it exists:** In standard Fightcade FBNeo, players can intentionally freeze the match or induce lag spikes by dragging/holding the window title bar (Windows modal loop), opening menus or right-clicking, holding `ALT`, spamming fullscreen toggles (`Alt+Enter` / double-click), or Alt+Tabbing — in addition to hidden Runahead or external memory tools. **FBNeo Guard** (`emulator/fbneo/d3d9.dll`) is a lightweight, open-source proxy DLL for `fcadefbneo.exe` that blocks these freeze/lag exploits while keeping matches running smoothly at 60 FPS, without interfering with offline play or spectators.
+- **Key Features:**
+  - **Anti-Freeze Window Dragging (60 FPS):** Blocks Windows' native modal move/resize freeze loop (`WM_ENTERSIZEMOVE`, `SC_MOVE`/`SC_SIZE`) and replaces it with a non-blocking top drag bar during ranked matches so moving the window never stalls the match.
+  - **Menu & Right-Click Freeze Block:** Disables native menu bar, right-click context menus, loose `ALT` menu triggers, and menu shortcuts during ranked play so players cannot pause or stutter the emulator.
+  - **Anti-Lag Fullscreen Cooldown & Focus Alerts:** Enforces a 5-second cooldown on fullscreen/windowed toggling (blocking `Alt+Enter`/double-click lag spam) and notifies the opponent via OSD/chat on display-mode changes, focus loss (`Alt+Tab`), Print Screen, or emulator close (plus double-`ESC` exit confirmation).
+  - **P2P Guard Handshake & Lobby Badges:** Verifies if both players have Guard active (`Match Protected • Anti-Cheat Active`), warns when an opponent plays without Guard, and syncs via `guard_events.jsonl` to show the cyan **Guard** ring + shield or amber **Runahead** (`»`) badge on avatars.
+  - **Runahead Rejection & Anti-Cheat (Code 104):** Optional **Reject Runahead** in FBNeo's menu closes matches against `ra1`/`ra2` in 10s (hold **SHIFT** to cancel), monitors against unauthorized memory tools (such as Cheat Engine), and supports optional protection in unranked matches (**Enable guard in unranked matches**).
+- **How to Use:**
+  1. **Install:** Included and checked by default in `Setup-FightcadePlus-3.0.0.exe` (**Install/update FBNeo Guard Anti-Cheat**) and pre-bundled in the portable `.zip` at `emulator/fbneo/d3d9.dll`.
+  2. **Play:** Launch ranked matches normally — Guard activates automatically in EN, PT, or ES (does not interfere with offline play or spectators).
+  3. **Configure in FBNeo:** Optionally enable **Reject Runahead** or **Enable guard in unranked matches** in the emulator menu. If Windows SmartScreen blocks `emulator/fbneo/d3d9.dll`, right-click it > **Properties** > check **Unblock** (or allow in Windows Security).
 
 #### 👤 Personal Profile Card & Ranking Deltas
 - **Dedicated Hover Profile Card (👤)**: Hovering over your own username in the sidebar opens an exclusive golden profile card displaying your current Rank, estimated Elo, rank-up threshold goals, and recent leaderboard position history.
@@ -266,6 +282,19 @@ O **Fightcade Plus** eleva sua experiência no Fightcade adicionando melhorias d
 
 ### 🚀 Funcionalidades
 
+#### 🛡️ FBNeo Guard (v3.0.0) — Anti-Freeze, Anti-Lag e Fair Play
+- **Por que existe:** No FBNeo padrão do Fightcade, jogadores mal-intencionados conseguem travar a partida ou gerar lags intencionais segurando/arrastando a barra da janela (loop modal do Windows), abrindo menus ou botão direito, pressionando `ALT`, dando spam de tela cheia (`Alt+Enter` / duplo clique) ou saindo com `Alt+Tab` — além de usar Runahead oculto ou ferramentas externas. O **FBNeo Guard** (`emulator/fbneo/d3d9.dll`) é uma DLL proxy leve e de código aberto para o `fcadefbneo.exe` que bloqueia esses abusos de travamento e lag mantendo o jogo em 60 FPS, sem afetar o modo offline nem espectadores.
+- **Funcionalidades:**
+  - **Anti-Freeze ao Arrastar Janela (60 FPS):** Bloqueia o loop modal nativo do Windows (`WM_ENTERSIZEMOVE`, `SC_MOVE`/`SC_SIZE`) e o substitui por uma barra superior não-bloqueante nas ranqueadas, garantindo que mover a janela nunca trave a partida.
+  - **Bloqueio de Menus e Botão Direito (Anti-Travamento):** Desativa barra de menus nativa, menu de contexto do botão direito, tecla `ALT` solta e atalhos de menu durante partidas ranqueadas para impedir pausas ou engasgos no emulador.
+  - **Anti-Lag na Troca de Tela & Alertas de Foco:** Impõe cooldown de 5 segundos na alternância tela cheia/janela (impedindo spam de `Alt+Enter`/duplo clique) e avisa o oponente na tela e no chat ao trocar o modo de tela, perder foco (`Alt+Tab`), tirar Print Screen ou fechar o emulador (com confirmação em duplo `ESC`).
+  - **Handshake P2P & Selos no Lobby:** Verifica automaticamente se ambos usam o Guard (`Partida Protegida • Anti-Cheat Ativo`), avisa quando o oponente está sem Guard e sincroniza via `guard_events.jsonl` para exibir o anel ciano + escudo do **Guard** ou o selo âmbar **Runahead** (`»`) nos avatares.
+  - **Rejeição de Runahead & Anti-Cheat (Código 104):** A opção **Rejeitar Runahead** no menu do FBNeo fecha partidas contra `ra1`/`ra2` em 10s (segure **SHIFT** para cancelar), monitora ferramentas de memória não autorizadas (como Cheat Engine) e oferece proteção opcional em casuais (**Ativar Guard em partidas unranked**).
+- **Como Usar:**
+  1. **Instalar:** Já vem incluído e marcado por padrão no `Setup-FightcadePlus-3.0.0.exe` (**Instalar/atualizar FBNeo Guard Anti-Cheat**) e pronto nos pacotes portáteis `.zip` em `emulator/fbneo/d3d9.dll`.
+  2. **Jogar:** Entre em partidas ranqueadas normalmente — o Guard ativa sozinho em PT, EN ou ES (não interfere em jogo offline nem no modo espectador).
+  3. **Configurar no FBNeo:** Opcionalmente ative **Rejeitar Runahead** ou **Ativar Guard em partidas unranked** no menu do emulador. Se o Windows SmartScreen bloquear `emulator/fbneo/d3d9.dll`, clique com o botão direito > **Propriedades** > marque **Desbloquear** (ou permita na Segurança do Windows).
+
 #### 👤 Perfil Próprio & Indicadores de Variação de Ranking
 - **Card de Perfil Contextual (👤)**: Ao passar o mouse sobre seu próprio nick na barra lateral, abre um card exclusivo com seu Rank, Elo estimado, meta de pontuação para a próxima patente e histórico recente.
 - **Sincronização Direcionada (Top 999)**: A opção "🔄 Sincronizar Meu Ranking" faz uma busca individual página a página até encontrar o seu usuário, parando imediatamente e preservando o cache da sala.
@@ -480,6 +509,19 @@ Os parâmetros ficam salvos em `cerberus_config.json` no diretório de plugins:
 ---
 
 ### 🚀 Características
+
+#### 🛡️ FBNeo Guard (v3.0.0) — Anti-Freeze, Anti-Lag y Fair Play
+- **Por qué existe:** En el FBNeo estándar de Fightcade, jugadores malintencionados pueden congelar la partida o provocar lag intencional sosteniendo/arrastrando la ventana (bucle modal de Windows), abriendo menús o clic derecho, pulsando `ALT`, haciendo spam de pantalla completa (`Alt+Enter` / doble clic) o usando `Alt+Tab` — además de Runahead oculto o herramientas externas. **FBNeo Guard** (`emulator/fbneo/d3d9.dll`) es una DLL proxy ligera y de código abierto para `fcadefbneo.exe` que bloquea estos abusos manteniendo el juego a 60 FPS, sin interferir con el modo offline ni con espectadores.
+- **Funcionalidades:**
+  - **Anti-Freeze al Arrastrar Ventana (60 FPS):** Bloquea el bucle modal nativo de Windows (`WM_ENTERSIZEMOVE`, `SC_MOVE`/`SC_SIZE`) y lo reemplaza por una barra superior no bloqueante en clasificatorias para que mover la ventana nunca congele la partida.
+  - **Bloqueo de Menús y Clic Derecho (Anti-Congelamiento):** Desactiva la barra de menús nativa, menús contextuales de clic derecho, la tecla `ALT` suelta y atajos de menú en clasificatorias para evitar pausas o tirones en el emulador.
+  - **Anti-Lag en Pantalla Completa y Alertas de Foco:** Aplica un cooldown de 5 segundos al alternar pantalla completa/ventana (evitando spam de `Alt+Enter`/doble clic) y avisa al rival en pantalla y chat ante cambios de pantalla, pérdida de foco (`Alt+Tab`), Print Screen o cierre del emulador (con doble `ESC` de confirmación).
+  - **Handshake P2P e Insignias en el Lobby:** Verifica automáticamente si ambos tienen Guard activo (`Partida Protegida • Anti-Cheat Activo`), avisa si el rival juega sin Guard y sincroniza mediante `guard_events.jsonl` el anillo cian + escudo de **Guard** o el sello ámbar **Runahead** (`»`) en los avatares.
+  - **Rechazo de Runahead y Anti-Cheat (Código 104):** La opción **Rechazar Runahead** en el menú de FBNeo cierra partidas contra `ra1`/`ra2` en 10s (mantén **SHIFT** para cancelar), supervisa herramientas de memoria no autorizadas (como Cheat Engine) y ofrece protección opcional en casuales (**Activar Guard en partidas unranked**).
+- **Cómo Usarlo:**
+  1. **Instalar:** Incluido y marcado por defecto en `Setup-FightcadePlus-3.0.0.exe` (**Instalar/actualizar FBNeo Guard Anti-Cheat**) y preincluido en los paquetes portátiles `.zip` en `emulator/fbneo/d3d9.dll`.
+  2. **Jugar:** Inicia partidas clasificatorias normalmente — Guard se activa solo en ES, PT o EN (no interfiere con juego offline ni espectadores).
+  3. **Configurar en FBNeo:** Opcionalmente activa **Rechazar Runahead** o **Activar Guard en partidas unranked** en el menú del emulador. Si Windows SmartScreen bloquea `emulator/fbneo/d3d9.dll`, haz clic derecho > **Propiedades** > marca **Desbloquear** (o permítela en Seguridad de Windows).
 
 #### 👤 Perfil Propio y Variación de Rango
 - **Tarjeta de Perfil Contextual (👤)**: Al pasar el cursor sobre tu propio nick en la barra lateral, abre una tarjeta exclusiva con tu Rango, Elo estimado, metas para el próximo rango e historial reciente.

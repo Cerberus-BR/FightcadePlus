@@ -881,7 +881,7 @@
                     <button type="button" class="lang-btn" data-lang="es">ES</button>
                 </div>
 
-                <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/Setup-FightcadePlus-3.0.0.exe" class="nav-dl" data-i18n="downloadBtn">Download</a>
+                <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/Setup-FightcadePlus-3.0.1.exe" class="nav-dl" data-i18n="downloadBtn">Download</a>
             </div>
         </div>
     </header>
@@ -892,12 +892,12 @@
             <p class="hero-sub" data-i18n="heroDesc">FBNeo Guard anti-freeze em 60 FPS, Radar de Elo, filtros por FT, país e ping, além de fila e placar .txt para lives.</p>
 
             <div class="hero-cta-wrap">
-                <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/Setup-FightcadePlus-3.0.0.exe" class="btn-primary" data-i18n="heroDownload">Download Setup v3.0.0 (.exe)</a>
+                <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/Setup-FightcadePlus-3.0.1.exe" class="btn-primary" data-i18n="heroDownload">Download Setup v3.0.1 (.exe)</a>
 
                 <div class="hero-links">
-                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip" data-i18n="heroDownloadZip">Portátil (.zip)</a>
+                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1.zip" data-i18n="heroDownloadZip">Portátil (.zip)</a>
                     <span aria-hidden="true">·</span>
-                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip" data-i18n="heroDownloadZipLite">Portátil Lite (.zip)</a>
+                    <a href="https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1-Lite.zip" data-i18n="heroDownloadZipLite">Portátil Lite (.zip)</a>
                     <span aria-hidden="true">·</span>
                     <a href="#smartscreen" data-i18n="heroSmartscreenHint">Ajuda do Windows SmartScreen</a>
                 </div>
@@ -1079,6 +1079,16 @@
                                 <td data-i18n="streamersTxtP2">Placar total do P2 (FBNeo + Offset). Em Offset 0, exibe o placar normal.</td>
                             </tr>
                             <tr>
+                                <td><code>cerberus_p1name.txt</code></td>
+                                <td><span class="txt-sample">KyoBR</span></td>
+                                <td data-i18n="streamersTxtP1Name">Nick do P1 (Auto do p1name.txt ou editado manualmente; volta ao Auto ao trocar de luta).</td>
+                            </tr>
+                            <tr>
+                                <td><code>cerberus_p2name.txt</code></td>
+                                <td><span class="txt-sample">IoriJP</span></td>
+                                <td data-i18n="streamersTxtP2Name">Nick do P2 (Auto do p2name.txt ou editado manualmente; volta ao Auto ao trocar de luta).</td>
+                            </tr>
+                            <tr>
                                 <td><code>cerberus_vs.txt</code></td>
                                 <td><span class="txt-sample">FT10</span></td>
                                 <td data-i18n="streamersTxtVs">Formato ativo detectado do vs.txt ou definido manualmente.</td>
@@ -1150,7 +1160,7 @@
                         </div>
                         <div class="hairline-row">
                             <h3 data-i18n="smartscreenCard2Title">2. Desbloquear Setup ou d3d9.dll nas Propriedades</h3>
-                            <p data-i18n="smartscreenCard2Desc">Clique com o botão direito em <code>Setup-FightcadePlus-3.0.0.exe</code> ou em <code>emulator/fbneo/d3d9.dll</code> > Propriedades > marque Desbloquear > Aplicar e OK.</p>
+                            <p data-i18n="smartscreenCard2Desc">Clique com o botão direito em <code>Setup-FightcadePlus-3.0.1.exe</code> ou em <code>emulator/fbneo/d3d9.dll</code> > Propriedades > marque Desbloquear > Aplicar e OK.</p>
                         </div>
                         <div class="hairline-row">
                             <h3 data-i18n="smartscreenCard3Title">3. Ajuste opcional na Segurança do Windows</h3>
@@ -1290,7 +1300,7 @@
                 downloadBtn: "Download",
                 heroTitle: "Fightcade 2 sem travamentos, lag intencional ou caos no lobby.",
                 heroDesc: "FBNeo Guard anti-freeze em 60 FPS, Radar de Elo, filtros por FT, país e ping, além de fila e placar .txt para lives.",
-                heroDownload: "Download Setup v3.0.0 (.exe)",
+                heroDownload: "Download Setup v3.0.1 (.exe)",
                 heroDownloadZip: "Portátil (.zip)",
                 heroDownloadZipLite: "Portátil Lite (.zip)",
                 heroSmartscreenHint: "Ajuda do Windows SmartScreen",
@@ -1336,19 +1346,21 @@
                 featEcoTitle: "Modo Eco e proteção de foco",
                 featEcoDesc: "Reduz o uso de CPU e GPU do Electron quando o Fightcade fica em segundo plano, liberando recursos para o emulador e para a stream.",
                 streamersTitle: "Ferramentas de live e overlays dinâmicos (.txt)",
-                streamersDesc: "Gerencie fila pelo chat (<code>!join</code>), placar com Offset, Meta de FT, Rei da Mesa e 7 arquivos .txt atualizados ao vivo em <code>emulator/fbneo/fightcade/</code> para OBS Studio, Streamlabs ou vMix.",
+                streamersDesc: "Gerencie fila pelo chat (<code>!join</code>), placar com Offset, nicks editáveis, Meta de FT, Rei da Mesa e 9 arquivos .txt atualizados ao vivo em <code>emulator/fbneo/fightcade/</code> para OBS Studio, Streamlabs ou vMix.",
                 streamersStep1Title: '<span class="step-num">1.</span> Ative no painel',
                 streamersStep1Desc: "Abra ⚙️ Configurações &gt; Fila da Live para ligar a fila, o Placar da Live e o modo Rei da Mesa. Inicie uma partida uma vez para criar a pasta <code>fightcade/</code>.",
                 streamersStep2Title: '<span class="step-num">2.</span> Conecte no OBS Studio',
                 streamersStep2Desc: "Adicione uma fonte <strong>Texto (GDI+)</strong> ou <strong>Texto (FreeType 2)</strong>, marque <strong>Ler do arquivo</strong> e aponte para o <code>cerberus_*.txt</code> desejado.",
                 streamersStep3Title: '<span class="step-num">3.</span> Combine com os nomes',
-                streamersStep3Desc: "Pareie <code>cerberus_p1score.txt</code> e <code>cerberus_p2score.txt</code> com os arquivos nativos <code>p1name.txt</code> e <code>p2name.txt</code>. Com Offset em 0, o placar espelha a luta ao vivo.",
-                streamersTableTitle: "Os 7 arquivos .txt dinâmicos",
+                streamersStep3Desc: "Pareie <code>cerberus_p1score.txt</code> e <code>cerberus_p2score.txt</code> com <code>cerberus_p1name.txt</code> e <code>cerberus_p2name.txt</code>. Em Auto e Offset 0, espelham a luta ao vivo.",
+                streamersTableTitle: "Os 9 arquivos .txt dinâmicos",
                 streamersColFile: "Arquivo",
                 streamersColExample: "Exemplo",
                 streamersColUse: "Uso no overlay",
                 streamersTxtP1: "Placar total do P1 (FBNeo + Offset). Em Offset 0, exibe o placar normal.",
                 streamersTxtP2: "Placar total do P2 (FBNeo + Offset). Em Offset 0, exibe o placar normal.",
+                streamersTxtP1Name: "Nick do P1 (Auto do <code>p1name.txt</code> ou editado manualmente; volta ao Auto ao trocar de luta).",
+                streamersTxtP2Name: "Nick do P2 (Auto do <code>p2name.txt</code> ou editado manualmente; volta ao Auto ao trocar de luta).",
                 streamersTxtVs: "Formato ativo detectado do <code>vs.txt</code> ou definido manualmente.",
                 streamersTxtQueue: "Lista de espera (omite quem está jogando agora e quem já jogou).",
                 streamersTxtNext: "Próximo desafiante da fila (vazio quando não há espera).",
@@ -1369,7 +1381,7 @@
                 smartscreenCard1Title: "1. Executar o instalador em 2 cliques",
                 smartscreenCard1Desc: "Na janela azul do Windows Defender, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.",
                 smartscreenCard2Title: "2. Desbloquear Setup ou d3d9.dll nas Propriedades",
-                smartscreenCard2Desc: "Clique com o botão direito em <code>Setup-FightcadePlus-3.0.0.exe</code> ou em <code>emulator/fbneo/d3d9.dll</code> &gt; <strong>Propriedades</strong> &gt; marque <strong>Desbloquear</strong> &gt; Aplicar e OK.",
+                smartscreenCard2Desc: "Clique com o botão direito em <code>Setup-FightcadePlus-3.0.1.exe</code> ou em <code>emulator/fbneo/d3d9.dll</code> &gt; <strong>Propriedades</strong> &gt; marque <strong>Desbloquear</strong> &gt; Aplicar e OK.",
                 smartscreenCard3Title: "3. Ajuste opcional na Segurança do Windows",
                 smartscreenCard3Desc: "Abra <strong>Segurança do Windows</strong> &gt; <strong>Controle de aplicativos e navegador</strong> &gt; <strong>Proteção baseada em reputação</strong> para permitir ou desativar a verificação.",
                 changelogTitle: "Histórico de versões",
@@ -1406,7 +1418,7 @@
                 downloadBtn: "Download",
                 heroTitle: "Fightcade 2 without freezes, intentional lag, or lobby noise.",
                 heroDesc: "60 FPS anti-freeze FBNeo Guard, Elo Radar, FT/country/ping filters, plus live queue and .txt stream overlays.",
-                heroDownload: "Download Setup v3.0.0 (.exe)",
+                heroDownload: "Download Setup v3.0.1 (.exe)",
                 heroDownloadZip: "Portable (.zip)",
                 heroDownloadZipLite: "Portable Lite (.zip)",
                 heroSmartscreenHint: "Windows SmartScreen help",
@@ -1452,19 +1464,21 @@
                 featEcoTitle: "Eco Mode and focus throttling",
                 featEcoDesc: "Reduces Electron CPU and GPU usage whenever Fightcade loses focus, freeing system resources for your emulator and stream.",
                 streamersTitle: "Streamer tools and dynamic .txt overlays",
-                streamersDesc: "Manage chat queues (<code>!join</code>), Offset scoreboards, FT targets, King of the Hill, and 7 live .txt files in <code>emulator/fbneo/fightcade/</code> for OBS Studio, Streamlabs, or vMix.",
+                streamersDesc: "Manage chat queues (<code>!join</code>), Offset scoreboards, editable nicks, FT targets, King of the Hill, and 9 live .txt files in <code>emulator/fbneo/fightcade/</code> for OBS Studio, Streamlabs, or vMix.",
                 streamersStep1Title: '<span class="step-num">1.</span> Enable in settings',
                 streamersStep1Desc: "Open ⚙️ Settings &gt; Live Queue to toggle the queue, Stream Score, and Winner Stays. Launch a match once so the <code>fightcade/</code> folder exists.",
                 streamersStep2Title: '<span class="step-num">2.</span> Connect in OBS Studio',
                 streamersStep2Desc: "Add a <strong>Text (GDI+)</strong> or <strong>Text (FreeType 2)</strong> source, check <strong>Read from file</strong>, and pick the desired <code>cerberus_*.txt</code>.",
                 streamersStep3Title: '<span class="step-num">3.</span> Pair with player names',
-                streamersStep3Desc: "Pair <code>cerberus_p1score.txt</code> and <code>cerberus_p2score.txt</code> with native <code>p1name.txt</code> and <code>p2name.txt</code>. With Offset at 0, it mirrors the live score.",
-                streamersTableTitle: "The 7 dynamic .txt files",
+                streamersStep3Desc: "Pair <code>cerberus_p1score.txt</code> and <code>cerberus_p2score.txt</code> with <code>cerberus_p1name.txt</code> and <code>cerberus_p2name.txt</code>. In Auto with Offset 0, they mirror the live match.",
+                streamersTableTitle: "The 9 dynamic .txt files",
                 streamersColFile: "File",
                 streamersColExample: "Sample",
                 streamersColUse: "Overlay use",
                 streamersTxtP1: "P1 total score (FBNeo + Offset). Mirrors the normal score when Offset is 0.",
                 streamersTxtP2: "P2 total score (FBNeo + Offset). Mirrors the normal score when Offset is 0.",
+                streamersTxtP1Name: "P1 display name (Auto from <code>p1name.txt</code> or manual override; resets to Auto on new match).",
+                streamersTxtP2Name: "P2 display name (Auto from <code>p2name.txt</code> or manual override; resets to Auto on new match).",
                 streamersTxtVs: "Active format label detected from <code>vs.txt</code> or set manually.",
                 streamersTxtQueue: "Waiting challengers list (excludes active players and played entries).",
                 streamersTxtNext: "Next challenger in line (empty when no one is waiting).",
@@ -1485,7 +1499,7 @@
                 smartscreenCard1Title: "1. Run the installer in 2 clicks",
                 smartscreenCard1Desc: "On the blue Windows Defender prompt, click <strong>More info</strong> and then click <strong>Run anyway</strong>.",
                 smartscreenCard2Title: "2. Unblock Setup or d3d9.dll in Properties",
-                smartscreenCard2Desc: "Right-click <code>Setup-FightcadePlus-3.0.0.exe</code> or <code>emulator/fbneo/d3d9.dll</code> &gt; <strong>Properties</strong> &gt; check <strong>Unblock</strong> &gt; Apply and OK.",
+                smartscreenCard2Desc: "Right-click <code>Setup-FightcadePlus-3.0.1.exe</code> or <code>emulator/fbneo/d3d9.dll</code> &gt; <strong>Properties</strong> &gt; check <strong>Unblock</strong> &gt; Apply and OK.",
                 smartscreenCard3Title: "3. Optional Windows Security toggle",
                 smartscreenCard3Desc: "Open <strong>Windows Security</strong> &gt; <strong>App &amp; browser control</strong> &gt; <strong>Reputation-based protection</strong> to allow or adjust the check.",
                 changelogTitle: "Release history",
@@ -1522,7 +1536,7 @@
                 downloadBtn: "Descargar",
                 heroTitle: "Fightcade 2 sin congelamientos, lag intencional ni caos en el lobby.",
                 heroDesc: "FBNeo Guard anti-freeze a 60 FPS, Radar de Elo, filtros por FT, país y ping, además de cola y marcador .txt para directos.",
-                heroDownload: "Descargar Setup v3.0.0 (.exe)",
+                heroDownload: "Descargar Setup v3.0.1 (.exe)",
                 heroDownloadZip: "Portátil (.zip)",
                 heroDownloadZipLite: "Portátil Lite (.zip)",
                 heroSmartscreenHint: "Ayuda de Windows SmartScreen",
@@ -1568,19 +1582,21 @@
                 featEcoTitle: "Modo Eco y ahorro de foco",
                 featEcoDesc: "Reduce el uso de CPU y GPU de Electron cuando Fightcade pierde el foco, liberando recursos para el emulador y tu directo.",
                 streamersTitle: "Herramientas de directo y overlays dinámicos (.txt)",
-                streamersDesc: "Gestiona cola por chat (<code>!join</code>), marcador con Offset, Meta FT, Rey de la Mesa y 7 archivos .txt en vivo en <code>emulator/fbneo/fightcade/</code> para OBS Studio, Streamlabs o vMix.",
+                streamersDesc: "Gestiona cola por chat (<code>!join</code>), marcador con Offset, nicks editables, Meta FT, Rey de la Mesa y 9 archivos .txt en vivo en <code>emulator/fbneo/fightcade/</code> para OBS Studio, Streamlabs o vMix.",
                 streamersStep1Title: '<span class="step-num">1.</span> Activa en ajustes',
                 streamersStep1Desc: "Abre ⚙️ Ajustes &gt; Cola de Live para activar la cola, el Marcador y Rey de la Mesa. Inicia una partida una vez para crear la carpeta <code>fightcade/</code>.",
                 streamersStep2Title: '<span class="step-num">2.</span> Conecta en OBS Studio',
                 streamersStep2Desc: "Añade una fuente <strong>Texto (GDI+)</strong> o <strong>Texto (FreeType 2)</strong>, marca <strong>Leer desde archivo</strong> y elige el <code>cerberus_*.txt</code> deseado.",
                 streamersStep3Title: '<span class="step-num">3.</span> Combina con los nombres',
-                streamersStep3Desc: "Combina <code>cerberus_p1score.txt</code> y <code>cerberus_p2score.txt</code> con <code>p1name.txt</code> y <code>p2name.txt</code>. Con Offset en 0, refleja el marcador en vivo.",
-                streamersTableTitle: "Los 7 archivos .txt dinámicos",
+                streamersStep3Desc: "Combina <code>cerberus_p1score.txt</code> y <code>cerberus_p2score.txt</code> con <code>cerberus_p1name.txt</code> y <code>cerberus_p2name.txt</code>. En Auto y Offset 0, reflejan la lucha en vivo.",
+                streamersTableTitle: "Los 9 archivos .txt dinámicos",
                 streamersColFile: "Archivo",
                 streamersColExample: "Ejemplo",
                 streamersColUse: "Uso en el overlay",
                 streamersTxtP1: "Marcador total del J1 (FBNeo + Offset). Con Offset 0, muestra el marcador normal.",
                 streamersTxtP2: "Marcador total del J2 (FBNeo + Offset). Con Offset 0, muestra el marcador normal.",
+                streamersTxtP1Name: "Nick del J1 (Auto desde <code>p1name.txt</code> o editado manualmente; vuelve a Auto al cambiar de lucha).",
+                streamersTxtP2Name: "Nick del J2 (Auto desde <code>p2name.txt</code> o editado manualmente; vuelve a Auto al cambiar de lucha).",
                 streamersTxtVs: "Formato activo detectado de <code>vs.txt</code> o definido manualmente.",
                 streamersTxtQueue: "Lista de espera (excluye a quienes juegan ahora y los ya jugados).",
                 streamersTxtNext: "Siguiente retador en la cola (vacío si no hay espera).",
@@ -1601,7 +1617,7 @@
                 smartscreenCard1Title: "1. Ejecutar el instalador en 2 clics",
                 smartscreenCard1Desc: "En la ventana azul de Windows Defender, haz clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>.",
                 smartscreenCard2Title: "2. Desbloquear Setup o d3d9.dll en Propiedades",
-                smartscreenCard2Desc: "Haz clic derecho en <code>Setup-FightcadePlus-3.0.0.exe</code> o en <code>emulator/fbneo/d3d9.dll</code> &gt; <strong>Propiedades</strong> &gt; marca <strong>Desbloquear</strong> &gt; Aplicar y Aceptar.",
+                smartscreenCard2Desc: "Haz clic derecho en <code>Setup-FightcadePlus-3.0.1.exe</code> o en <code>emulator/fbneo/d3d9.dll</code> &gt; <strong>Propiedades</strong> &gt; marca <strong>Desbloquear</strong> &gt; Aplicar y Aceptar.",
                 smartscreenCard3Title: "3. Ajuste opcional en Seguridad de Windows",
                 smartscreenCard3Desc: "Abre <strong>Seguridad de Windows</strong> &gt; <strong>Control de aplicaciones y navegador</strong> &gt; <strong>Protección basada en reputación</strong> para permitir o ajustar la verificación.",
                 changelogTitle: "Historial de versiones",
@@ -1630,6 +1646,31 @@
         };
 
         const changelogTimelineData = [
+            {
+                version: "v3.0.1",
+                date: {
+                    pt: "6 de Dezembro de 2026",
+                    en: "December 6, 2026",
+                    es: "6 de Diciembre de 2026"
+                },
+                changes: {
+                    pt: [
+                        "Nicks editáveis para transmissões (cerberus_p1name.txt e cerberus_p2name.txt): sobrescreva o nick de P1/P2 no painel (ideal para contas alternativas), com suporte a Inverter lados e retorno automático para Auto ao trocar de luta.",
+                        "Ativação automática de bVidSaveOverlayFiles 1 no fcadefbneo.ini ao ligar a Fila da Live (com proteção contra sobrescrita ao fechar o emulador).",
+                        "Painel flutuante de streamers ampliado para 400px, melhorando a leitura de nicks longos, controles de offset e Rei da Mesa."
+                    ],
+                    en: [
+                        "Editable stream player names (cerberus_p1name.txt and cerberus_p2name.txt): override P1/P2 nicks in the panel (ideal for alt accounts), supporting side swap and automatic reset to Auto on new matches.",
+                        "Automatic bVidSaveOverlayFiles 1 enforcement in fcadefbneo.ini whenever Live Queue is active (with protection against emulator-exit overwrites).",
+                        "Wider 400px floating streamer panel for better readability of long nicknames, offset controls, and King of the Hill."
+                    ],
+                    es: [
+                        "Nicks editables para directos (cerberus_p1name.txt y cerberus_p2name.txt): sobrescribe el nick de J1/J2 en el panel (ideal para cuentas secundarias), con soporte para Invertir lados y retorno automático a Auto al cambiar de lucha.",
+                        "Activación automática de bVidSaveOverlayFiles 1 en fcadefbneo.ini al activar la Cola de Live (con protección ante sobrescritura al cerrar el emulador).",
+                        "Panel flotante de streamers ampliado a 400px para mejor lectura de nicks largos, controles de offset y Rey de la Mesa."
+                    ]
+                }
+            },
             {
                 version: "v3.0.0",
                 date: {
@@ -2039,7 +2080,7 @@
             };
             let html = labelMap[lang] || labelMap.en;
             if (stats.latest > 0 && stats.latest !== stats.total) {
-                const tag = stats.latestTag || '3.0.0';
+                const tag = stats.latestTag || '3.0.1';
                 html += ` · v${tag}: <strong>${fmt.format(stats.latest)}</strong>`;
             }
             box.innerHTML = html;
@@ -2069,8 +2110,8 @@
 
                 let total = 0;
                 let latest = 0;
-                let latestTag = '3.0.0';
-                const targetRel = releases.find(r => !r.draft && String(r.tag_name).replace(/^v/i, '') === '3.0.0') || releases.find(r => !r.draft);
+                let latestTag = '3.0.1';
+                const targetRel = releases.find(r => !r.draft && String(r.tag_name).replace(/^v/i, '') === '3.0.1') || releases.find(r => !r.draft);
 
                 releases.forEach(rel => {
                     if (!rel || rel.draft || !Array.isArray(rel.assets)) return;
@@ -2078,7 +2119,7 @@
                 });
 
                 if (targetRel && Array.isArray(targetRel.assets)) {
-                    latestTag = String(targetRel.tag_name || '3.0.0').replace(/^v/i, '');
+                    latestTag = String(targetRel.tag_name || '3.0.1').replace(/^v/i, '');
                     targetRel.assets.forEach(a => { latest += Number(a.download_count || 0); });
                 }
 

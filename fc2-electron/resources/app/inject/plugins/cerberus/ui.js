@@ -2173,7 +2173,7 @@ function injectStyles() {
             border-color: #818cf8 !important;
             box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.25) !important;
         }
-        #cerberusQueueWindow { position: fixed; right: 20px; bottom: 150px; width: 340px; max-height: 540px; background: var(--cerb-surface-panel); border: 1px solid var(--cerb-border); border-radius: 10px; z-index: 10000; color: #f1f5f9; font-family: inherit; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; overflow: hidden; }
+        #cerberusQueueWindow { position: fixed; right: 20px; bottom: 150px; width: 400px; max-height: 580px; background: var(--cerb-surface-panel); border: 1px solid var(--cerb-border); border-radius: 10px; z-index: 10000; color: #f1f5f9; font-family: inherit; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; overflow: hidden; }
         #cerbQueueCount { color: var(--accentColor, #a5b4fc); margin-left: 5px; font-size: 12px; }
         .q-tabs { display: flex; padding: 6px 10px; background: rgba(14, 18, 26, 0.65); border-bottom: 1px solid rgba(255,255,255,0.07); }
         .q-tab { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px 8px; background: transparent; border: none; border-radius: 6px; color: #94a3b8; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.15s var(--cerb-ease), color 0.15s var(--cerb-ease); }
@@ -2184,7 +2184,7 @@ function injectStyles() {
         .q-tab-pane { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
         .q-score-pane { overflow-y: auto; padding: 10px 12px; }
         .q-mini-ribbon { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; background: rgba(10, 14, 22, 0.55); border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11px; color: #cbd5e1; }
-        .q-mini-king { display: flex; align-items: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 195px; font-weight: 600; color: #fde68a; }
+        .q-mini-king { display: flex; align-items: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 245px; font-weight: 600; color: #fde68a; }
         .q-mini-score { font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .q-score-hero { background: rgba(10, 14, 22, 0.72); border: 1px solid rgba(255,255,255,0.09); border-radius: 6px; padding: 12px; text-align: center; }
         .q-score-players { display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
@@ -2227,7 +2227,7 @@ function injectStyles() {
         .q-king-streak { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(251, 146, 60, 0.2); color: #fdba74; font-weight: 700; font-size: 10px; }
         .q-king-reset { background: transparent; border: 1px solid rgba(253, 224, 71, 0.3); color: #fde047; border-radius: 4px; padding: 2px 6px; font-size: 10px; cursor: pointer; margin-left: 6px; }
         .q-king-reset:hover { background: rgba(253, 224, 71, 0.16); }
-        .q-name { font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+        .q-name { font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 210px; }
         .q-name.played { text-decoration: line-through; color: var(--cerb-text-muted); }
         .q-controls { display: flex; }
         .q-controls button + button { margin-left: 4px; }
@@ -2246,7 +2246,12 @@ function injectStyles() {
         .q-obs-summary strong { color: #f8fafc; font-size: 12px; }
         .q-obs-inputs { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
         .q-obs-side { display: flex; align-items: center; background: rgba(14, 18, 26, 0.7); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 2px 4px; }
-        .q-obs-side-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; margin: 0 4px; max-width: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .q-obs-side-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; margin: 0 4px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .q-names-row { display: flex; align-items: center; justify-content: space-between; }
+        .q-name-input { flex: 1; min-width: 0; padding: 5px 8px; background: rgba(14, 18, 26, 0.72); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: #f1f5f9; font-size: 11px; font-weight: 600; outline: none; transition: border-color 0.15s var(--cerb-ease), background-color 0.15s var(--cerb-ease); }
+        .q-name-input::placeholder { color: #94a3b8; font-weight: 500; }
+        .q-name-input:focus { border-color: #38bdf8; }
+        .q-name-input.is-custom { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.1); color: #ffffff; }
         .q-obs-step { background: rgba(255,255,255,0.06); border: none; color: #e2e8f0; width: 20px; height: 22px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; line-height: 1; }
         .q-obs-step:hover { background: rgba(56, 189, 248, 0.25); color: #fff; }
         .q-obs-num { width: 32px; background: transparent; border: none; color: #fff; text-align: center; font-size: 12px; font-weight: 700; outline: none; font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
@@ -4120,6 +4125,17 @@ function createQueuePanel() {
                 <div class="q-ft-progress" id="cerbFtProgress" style="display:none;"><div class="q-ft-progress-fill" id="cerbFtProgressFill"></div></div>
                 <div class="q-status-pill" id="cerbHeroStatus" style="display:none;"></div>
             </div>
+            <div class="q-section" id="cerbNamesBox">
+                <div class="q-section-title">
+                    <span>${t('queue.namesLabel')}</span>
+                    <button type="button" class="q-ft-btn" id="cerbNamesAutoBtn">${t('queue.ftAuto')}</button>
+                </div>
+                <div class="q-names-row">
+                    <input type="text" maxlength="40" class="q-name-input" id="cerbP1NameInput" placeholder="Auto (P1)">
+                    <span class="q-obs-vs">×</span>
+                    <input type="text" maxlength="40" class="q-name-input" id="cerbP2NameInput" placeholder="Auto (P2)">
+                </div>
+            </div>
             <div class="q-section" id="cerbFtBox">
                 <div class="q-section-title"><span>${t('queue.ftTargetLabel')}</span><span class="q-section-meta" id="cerbFtDetectedInfo"></span></div>
                 <div class="q-ft-pills">
@@ -4204,6 +4220,10 @@ function createQueuePanel() {
     document.getElementById('cerbQueueClearBtn').addEventListener('click', () => { if (CerberusData.liveQueue.length === 0 || confirm(t('sync.confirmClear'))) CerberusData.clearQueue(); });
 
     const obsBox = document.getElementById('cerbObsBox');
+    const namesBox = document.getElementById('cerbNamesBox');
+    const namesAutoBtn = document.getElementById('cerbNamesAutoBtn');
+    const p1NameInput = document.getElementById('cerbP1NameInput');
+    const p2NameInput = document.getElementById('cerbP2NameInput');
     const ftBox = document.getElementById('cerbFtBox');
     const scoreHero = document.getElementById('cerbScoreHero');
     const kingBar = document.getElementById('cerbKingBar');
@@ -4262,6 +4282,7 @@ function createQueuePanel() {
         if (miniRibbon) miniRibbon.style.display = (scoreEnabled || kingEnabled) ? 'flex' : 'none';
 
         if (scoreHero) scoreHero.style.display = scoreEnabled ? 'block' : 'none';
+        if (namesBox) namesBox.style.display = scoreEnabled ? 'block' : 'none';
         if (ftBox) ftBox.style.display = scoreEnabled ? 'block' : 'none';
         if (obsBox) obsBox.style.display = scoreEnabled ? 'block' : 'none';
         if (kingBar) kingBar.style.display = kingEnabled ? 'flex' : 'none';
@@ -4335,6 +4356,20 @@ function createQueuePanel() {
             ftCustomInput.value = st.manualFt !== null ? String(st.manualFt) : '';
         }
 
+        if (p1NameInput) {
+            p1NameInput.placeholder = t('queue.namesPh').replace('{name}', st.rawP1Name || 'P1');
+            if (document.activeElement !== p1NameInput) p1NameInput.value = st.manualP1Name || '';
+            p1NameInput.classList.toggle('is-custom', Boolean(st.manualP1Name));
+        }
+        if (p2NameInput) {
+            p2NameInput.placeholder = t('queue.namesPh').replace('{name}', st.rawP2Name || 'P2');
+            if (document.activeElement !== p2NameInput) p2NameInput.value = st.manualP2Name || '';
+            p2NameInput.classList.toggle('is-custom', Boolean(st.manualP2Name));
+        }
+        if (namesAutoBtn) {
+            namesAutoBtn.classList.toggle('active', !st.manualP1Name && !st.manualP2Name);
+        }
+
         obsBreakdown.textContent = `${t('queue.obsRawLabel')} ${st.rawP1}×${st.rawP2} + ${t('queue.obsOffsetLabel')} ${st.offsetP1}×${st.offsetP2}`;
         obsP1Name.textContent = st.p1Name || 'P1';
         obsP1Name.title = st.p1Name || 'P1';
@@ -4352,12 +4387,38 @@ function createQueuePanel() {
         }
         obsMissingWarn.style.display = st.dirExists ? 'none' : 'block';
 
-        const playersKey = `${st.p1Name || ''}|${st.p2Name || ''}|${st.winnerStaysEnabled}`;
+        const playersKey = `${st.rawP1Name || ''}|${st.rawP2Name || ''}|${st.p1Name || ''}|${st.p2Name || ''}|${st.winnerStaysEnabled}`;
         if (lastRenderedPlayersKey && lastRenderedPlayersKey !== playersKey) {
             renderQueueList();
         }
         lastRenderedPlayersKey = playersKey;
     };
+
+    let nameDebounceP1 = null;
+    let nameDebounceP2 = null;
+    if (p1NameInput) {
+        p1NameInput.addEventListener('input', () => {
+            if (nameDebounceP1) clearTimeout(nameDebounceP1);
+            nameDebounceP1 = setTimeout(() => ObsScore.setManualName('p1', p1NameInput.value), 300);
+        });
+        p1NameInput.addEventListener('change', () => {
+            if (nameDebounceP1) { clearTimeout(nameDebounceP1); nameDebounceP1 = null; }
+            ObsScore.setManualName('p1', p1NameInput.value);
+        });
+    }
+    if (p2NameInput) {
+        p2NameInput.addEventListener('input', () => {
+            if (nameDebounceP2) clearTimeout(nameDebounceP2);
+            nameDebounceP2 = setTimeout(() => ObsScore.setManualName('p2', p2NameInput.value), 300);
+        });
+        p2NameInput.addEventListener('change', () => {
+            if (nameDebounceP2) { clearTimeout(nameDebounceP2); nameDebounceP2 = null; }
+            ObsScore.setManualName('p2', p2NameInput.value);
+        });
+    }
+    if (namesAutoBtn) {
+        namesAutoBtn.addEventListener('click', () => ObsScore.resetManualNames());
+    }
 
     panel.querySelectorAll('.q-ft-btn[data-ft]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4399,12 +4460,16 @@ function renderQueueList() {
 
     const winnerStays = ConfigManager.getSetting('liveQueue.winnerStaysEnabled') !== false;
     const st = winnerStays ? StreamScore.getState() : null;
-    const p1L = st && st.p1Name ? st.p1Name.trim().toLowerCase() : '';
-    const p2L = st && st.p2Name ? st.p2Name.trim().toLowerCase() : '';
+    const activeNames = new Set([
+        st && st.p1Name ? st.p1Name.trim().toLowerCase() : '',
+        st && st.p2Name ? st.p2Name.trim().toLowerCase() : '',
+        st && st.rawP1Name ? st.rawP1Name.trim().toLowerCase() : '',
+        st && st.rawP2Name ? st.rawP2Name.trim().toLowerCase() : ''
+    ].filter(n => n && n !== 'p1' && n !== 'p2'));
 
     CerberusData.liveQueue.forEach((player, index) => {
         const nameL = (player.name || '').trim().toLowerCase();
-        const isPlayingNow = winnerStays && !player.played && Boolean(nameL) && ((p1L && p1L !== 'p1' && nameL === p1L) || (p2L && p2L !== 'p2' && nameL === p2L));
+        const isPlayingNow = winnerStays && !player.played && Boolean(nameL) && activeNames.has(nameL);
         const item = document.createElement('div'); item.className = 'q-item';
         if (player.played) item.classList.add('played');
         else if (isPlayingNow) item.classList.add('playing');

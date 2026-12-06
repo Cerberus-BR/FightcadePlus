@@ -5,7 +5,7 @@
 <h1 align="center">FightcadePlus (Plugin)</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-3.0.0-blue?style=for-the-badge" alt="Plugin Version" />
+  <img src="https://img.shields.io/badge/Version-3.0.1-blue?style=for-the-badge" alt="Plugin Version" />
   <img src="https://img.shields.io/badge/Plugin-Fightcade_Plus-red?style=for-the-badge" alt="Fightcade Inject" />
   <img src="https://img.shields.io/badge/Languages-EN%20%7C%20PT%20%7C%20ES-green?style=for-the-badge" alt="Languages" />
 </p>
@@ -63,7 +63,7 @@ A powerful, high-performance plugin injected directly into your Fightcade client
   - **P2P Guard Handshake & Lobby Badges:** Verifies if both players have Guard active (`Match Protected • Anti-Cheat Active`), warns when an opponent plays without Guard, and syncs via `guard_events.jsonl` to show the cyan **Guard** ring + shield or amber **Runahead** (`»`) badge on avatars.
   - **Runahead Rejection & Anti-Cheat (Code 104):** Optional **Reject Runahead** in FBNeo's menu closes matches against `ra1`/`ra2` in 10s (hold **SHIFT** to cancel), monitors against unauthorized memory tools (such as Cheat Engine), and supports optional protection in unranked matches (**Enable guard in unranked matches**).
 - **How to Use:**
-  1. **Install:** Included and checked by default in `Setup-FightcadePlus-3.0.0.exe` (**Install/update FBNeo Guard Anti-Cheat**) and pre-bundled in the portable `.zip` at `emulator/fbneo/d3d9.dll`.
+  1. **Install:** Included and checked by default in `Setup-FightcadePlus-3.0.1.exe` (**Install/update FBNeo Guard Anti-Cheat**) and pre-bundled in the portable `.zip` at `emulator/fbneo/d3d9.dll`.
   2. **Play:** Launch ranked matches normally — Guard activates automatically in EN, PT, or ES (does not interfere with offline play or spectators).
   3. **Configure in FBNeo:** Optionally enable **Reject Runahead** or **Enable guard in unranked matches** in the emulator menu. If Windows SmartScreen blocks `emulator/fbneo/d3d9.dll`, right-click it > **Properties** > check **Unblock** (or allow in Windows Security).
 
@@ -114,6 +114,8 @@ Cerberus generates live `.txt` files inside `<Fightcade>\emulator\fbneo\fightcad
 | :--- | :--- | :--- |
 | `cerberus_p1score.txt` | `0`, `1`, `6`... | Player 1 total score (`FBNeo + Offset`). Mirrors the normal score when Offset is `0`. |
 | `cerberus_p2score.txt` | `0`, `1`, `4`... | Player 2 total score (`FBNeo + Offset`). Mirrors the normal score when Offset is `0`. |
+| `cerberus_p1name.txt` | `KyoBR` | Player 1 display name (`Auto` from `p1name.txt` or manual override; resets to `Auto` on new match). |
+| `cerberus_p2name.txt` | `IoriJP` | Player 2 display name (`Auto` from `p2name.txt` or manual override; resets to `Auto` on new match). |
 | `cerberus_vs.txt` | `FT10`, `FT30`, `VS` | Active format label (auto-detected from `vs.txt` or manual FT override). |
 | `cerberus_queue.txt` | `1. NickA`<br>`2. NickB` | Waiting challengers list (excludes players currently in the match and already-played entries). |
 | `cerberus_next.txt` | `NickA` (or empty) | Next challenger up in the queue. |
@@ -123,7 +125,7 @@ Cerberus generates live `.txt` files inside `<Fightcade>\emulator\fbneo\fightcad
 **How to use in OBS Studio (or Streamlabs, vMix, etc.):**
 1. Add a **Text (GDI+)** source (or **Text (FreeType 2)**) to your scene.
 2. Check **Read from file** and select the desired `.txt` file from `<Fightcade>\emulator\fbneo\fightcade\`.
-3. Pair `cerberus_p1score.txt` / `cerberus_p2score.txt` with Fightcade's native `p1name.txt` / `p2name.txt` — with Offset at `0`, the score always matches the live match, and if an emulator closes mid-set you only set the Offset once without editing OBS sources.
+3. Pair `cerberus_p1score.txt` / `cerberus_p2score.txt` with `cerberus_p1name.txt` / `cerberus_p2name.txt` (or native `p1name.txt` / `p2name.txt`) — with Offset at `0` and names in `Auto`, they mirror the live match, and you can override alt-account nicks on the fly until the next set.
 
 #### 💬 Interface & Chat Upgrades
 - **Visual Decorations**: Country flags, rank letters (S, A, B, C, D, E), numeric position badges, and connection type indicators.
@@ -179,12 +181,12 @@ Replace the default Fightcade challenge bell with one of **20 custom high-qualit
 
 The recommended method is downloading the pre-configured **Fightcade Plus** installer, featuring **automatic ROM installation** when entering game channels!
 
-- 📥 **[Download Installer (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
-- 📦 **[Download Portable Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip)**
+- 📥 **[Download Installer (Setup-FightcadePlus-3.0.1.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1.zip)**
+- 📦 **[Download Portable Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1-Lite.zip)**
 
 #### Setup Steps:
-1. Download and run `Setup-FightcadePlus-3.0.0.exe` with Fightcade closed (or extract `FightcadePlus-3.0.0.zip` / `FightcadePlus-3.0.0-Lite.zip` to any folder).
+1. Download and run `Setup-FightcadePlus-3.0.1.exe` with Fightcade closed (or extract `FightcadePlus-3.0.1.zip` / `FightcadePlus-3.0.1-Lite.zip` to any folder).
 2. Launch Fightcade.
 3. Click the gear icon (**⚙️**) in the user list header to open Cerberus Settings.
 
@@ -199,7 +201,7 @@ The recommended method is downloading the pre-configured **Fightcade Plus** inst
 If Windows Defender SmartScreen shows a blue warning window, this is normal for open-source community installers without costly commercial certificates:
 
 - **Quick Run (10 seconds - Recommended):** Click **"More info"** on the blue SmartScreen prompt, then click **"Run anyway"**.
-- **Unblock via File Properties:** Right-click `Setup-FightcadePlus-3.0.0.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
+- **Unblock via File Properties:** Right-click `Setup-FightcadePlus-3.0.1.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
 - **FBNeo Guard DLL (`emulator/fbneo/d3d9.dll`):** SmartScreen or Windows Defender may also warn or block the Guard DLL. Right-click `emulator/fbneo/d3d9.dll` > **Properties** > check **"Unblock"** > **Apply** > **OK** (or allow it in Windows Security).
 - **Disable SmartScreen in Windows Settings (Optional):** Start Menu > search **Windows Security** > **App & browser control** > **Reputation-based protection settings** > toggle off **"Check apps and files"**.
 
@@ -313,7 +315,7 @@ O **Fightcade Plus** eleva sua experiência no Fightcade adicionando melhorias d
   - **Handshake P2P & Selos no Lobby:** Verifica automaticamente se ambos usam o Guard (`Partida Protegida • Anti-Cheat Ativo`), avisa quando o oponente está sem Guard e sincroniza via `guard_events.jsonl` para exibir o anel ciano + escudo do **Guard** ou o selo âmbar **Runahead** (`»`) nos avatares.
   - **Rejeição de Runahead & Anti-Cheat (Código 104):** A opção **Rejeitar Runahead** no menu do FBNeo fecha partidas contra `ra1`/`ra2` em 10s (segure **SHIFT** para cancelar), monitora ferramentas de memória não autorizadas (como Cheat Engine) e oferece proteção opcional em casuais (**Ativar Guard em partidas unranked**).
 - **Como Usar:**
-  1. **Instalar:** Já vem incluído e marcado por padrão no `Setup-FightcadePlus-3.0.0.exe` (**Instalar/atualizar FBNeo Guard Anti-Cheat**) e pronto nos pacotes portáteis `.zip` em `emulator/fbneo/d3d9.dll`.
+  1. **Instalar:** Já vem incluído e marcado por padrão no `Setup-FightcadePlus-3.0.1.exe` (**Instalar/atualizar FBNeo Guard Anti-Cheat**) e pronto nos pacotes portáteis `.zip` em `emulator/fbneo/d3d9.dll`.
   2. **Jogar:** Entre em partidas ranqueadas normalmente — o Guard ativa sozinho em PT, EN ou ES (não interfere em jogo offline nem no modo espectador).
   3. **Configurar no FBNeo:** Opcionalmente ative **Rejeitar Runahead** ou **Ativar Guard em partidas unranked** no menu do emulador. Se o Windows SmartScreen bloquear `emulator/fbneo/d3d9.dll`, clique com o botão direito > **Propriedades** > marque **Desbloquear** (ou permita na Segurança do Windows).
 
@@ -364,6 +366,8 @@ O Cerberus gera arquivos `.txt` em tempo real dentro de `<Fightcade>\emulator\fb
 | :--- | :--- | :--- |
 | `cerberus_p1score.txt` | `0`, `1`, `6`... | Placar total do Player 1 (`FBNeo + Offset`). Com Offset `0`, exibe o placar normal. |
 | `cerberus_p2score.txt` | `0`, `1`, `4`... | Placar total do Player 2 (`FBNeo + Offset`). Com Offset `0`, exibe o placar normal. |
+| `cerberus_p1name.txt` | `KyoBR` | Nick do Player 1 (`Auto` do `p1name.txt` ou editado manualmente; volta ao `Auto` ao trocar de luta). |
+| `cerberus_p2name.txt` | `IoriJP` | Nick do Player 2 (`Auto` do `p2name.txt` ou editado manualmente; volta ao `Auto` ao trocar de luta). |
 | `cerberus_vs.txt` | `FT10`, `FT30`, `VS` | Rótulo da série ativa (detectado do `vs.txt` ou meta manual de FT). |
 | `cerberus_queue.txt` | `1. NickA`<br>`2. NickB` | Lista de espera da fila (omite quem está jogando no momento e quem já jogou). |
 | `cerberus_next.txt` | `NickA` (ou vazio) | Próximo desafiante da fila. |
@@ -373,7 +377,7 @@ O Cerberus gera arquivos `.txt` em tempo real dentro de `<Fightcade>\emulator\fb
 **Como configurar no OBS Studio (ou Streamlabs, vMix, etc.):**
 1. Adicione uma fonte **Texto (GDI+)** (ou **Texto (FreeType 2)**) na sua cena.
 2. Marque a opção **Ler do arquivo** e aponte para o `.txt` desejado em `<Fightcade>\emulator\fbneo\fightcade\`.
-3. Combine `cerberus_p1score.txt` e `cerberus_p2score.txt` com os arquivos nativos `p1name.txt` e `p2name.txt` — com o Offset em `0`, eles exibem sempre o placar normal da luta, e se o emulador fechar no meio da série basta ajustar o Offset no painel sem mexer no OBS.
+3. Combine `cerberus_p1score.txt` e `cerberus_p2score.txt` com `cerberus_p1name.txt` e `cerberus_p2name.txt` (ou os nativos `p1name.txt` / `p2name.txt`) — em `Auto` e Offset `0`, espelham a luta ao vivo, permitindo renomear contas alternativas durante o set sem mexer no OBS.
 
 #### 💬 Melhorias no Chat e Lista Lateral
 - **Detalhamento Visual**: Bandeiras de países, letras de patentes (S, A, B, C, D, E), medalhas numéricas de ranking e tipo de conexão.
@@ -429,12 +433,12 @@ Substitua o som de sino padrão por **20 falas e efeitos sonoros exclusivos de a
 
 A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, que já inclui **instalador automático de ROMs** ao entrar nas salas!
 
-- 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
-- 📦 **[Baixar Versão Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip)**
+- 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-3.0.1.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1.zip)**
+- 📦 **[Baixar Versão Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1-Lite.zip)**
 
 #### Passo a Passo:
-1. Baixe e execute o `Setup-FightcadePlus-3.0.0.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.0.0.zip` / `FightcadePlus-3.0.0-Lite.zip` em qualquer pasta).
+1. Baixe e execute o `Setup-FightcadePlus-3.0.1.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.0.1.zip` / `FightcadePlus-3.0.1-Lite.zip` em qualquer pasta).
 2. Inicie o Fightcade normalmente.
 3. Clique no ícone de engrenagem (**⚙️**) no topo da lista de usuários para abrir o Cerberus Settings!
 
@@ -449,7 +453,7 @@ A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, 
 Se o Windows Defender SmartScreen exibir um aviso azul, isso é normal para executáveis independentes de código aberto que não possuem certificados comerciais pagos:
 
 - **Executar na Hora (10 segundos - Recomendado):** Na tela azul do SmartScreen, clique no link **"Mais informações"** e depois no botão **"Executar assim mesmo"**.
-- **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-3.0.0.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
+- **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-3.0.1.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
 - **DLL do FBNeo Guard (`emulator/fbneo/d3d9.dll`):** O SmartScreen ou Windows Defender também pode exibir aviso ou bloquear a DLL do Guard. Clique com o botão direito em `emulator/fbneo/d3d9.dll` > **Propriedades** > marque **"Desbloquear"** > **Aplicar** > **OK** (ou permita na Segurança do Windows).
 - **Desativar nas Configurações do Windows (Opcional):** Iniciar > busque por **Segurança do Windows** > **Controle de aplicativos e navegador** > **Configurações de proteção baseada em reputação** > desative **"Verificar aplicativos e arquivos"**.
 
@@ -563,7 +567,7 @@ Os parâmetros ficam salvos em `cerberus_config.json` no diretório de plugins:
   - **Handshake P2P e Insignias en el Lobby:** Verifica automáticamente si ambos tienen Guard activo (`Partida Protegida • Anti-Cheat Activo`), avisa si el rival juega sin Guard y sincroniza mediante `guard_events.jsonl` el anillo cian + escudo de **Guard** o el sello ámbar **Runahead** (`»`) en los avatares.
   - **Rechazo de Runahead y Anti-Cheat (Código 104):** La opción **Rechazar Runahead** en el menú de FBNeo cierra partidas contra `ra1`/`ra2` en 10s (mantén **SHIFT** para cancelar), supervisa herramientas de memoria no autorizadas (como Cheat Engine) y ofrece protección opcional en casuales (**Activar Guard en partidas unranked**).
 - **Cómo Usarlo:**
-  1. **Instalar:** Incluido y marcado por defecto en `Setup-FightcadePlus-3.0.0.exe` (**Instalar/actualizar FBNeo Guard Anti-Cheat**) y preincluido en los paquetes portátiles `.zip` en `emulator/fbneo/d3d9.dll`.
+  1. **Instalar:** Incluido y marcado por defecto en `Setup-FightcadePlus-3.0.1.exe` (**Instalar/actualizar FBNeo Guard Anti-Cheat**) y preincluido en los paquetes portátiles `.zip` en `emulator/fbneo/d3d9.dll`.
   2. **Jugar:** Inicia partidas clasificatorias normalmente — Guard se activa solo en ES, PT o EN (no interfiere con juego offline ni espectadores).
   3. **Configurar en FBNeo:** Opcionalmente activa **Rechazar Runahead** o **Activar Guard en partidas unranked** en el menú del emulador. Si Windows SmartScreen bloquea `emulator/fbneo/d3d9.dll`, haz clic derecho > **Propiedades** > marca **Desbloquear** (o permítela en Seguridad de Windows).
 
@@ -614,6 +618,8 @@ Cerberus genera archivos `.txt` en tiempo real dentro de `<Fightcade>\emulator\f
 | :--- | :--- | :--- |
 | `cerberus_p1score.txt` | `0`, `1`, `6`... | Marcador total del Jugador 1 (`FBNeo + Offset`). Con Offset `0`, muestra el marcador normal. |
 | `cerberus_p2score.txt` | `0`, `1`, `4`... | Marcador total del Jugador 2 (`FBNeo + Offset`). Con Offset `0`, muestra el marcador normal. |
+| `cerberus_p1name.txt` | `KyoBR` | Nick del Jugador 1 (`Auto` desde `p1name.txt` o editado manualmente; vuelve a `Auto` al cambiar de lucha). |
+| `cerberus_p2name.txt` | `IoriJP` | Nick del Jugador 2 (`Auto` desde `p2name.txt` o editado manualmente; vuelve a `Auto` al cambiar de lucha). |
 | `cerberus_vs.txt` | `FT10`, `FT30`, `VS` | Etiqueta del formato activo (detectado de `vs.txt` o meta FT manual). |
 | `cerberus_queue.txt` | `1. NickA`<br>`2. NickB` | Lista de espera de la cola (excluye a quienes están jugando y los ya jugados). |
 | `cerberus_next.txt` | `NickA` (o vacío) | Siguiente retador en la cola. |
@@ -623,7 +629,7 @@ Cerberus genera archivos `.txt` en tiempo real dentro de `<Fightcade>\emulator\f
 **Cómo usarlo en OBS Studio (o Streamlabs, vMix, etc.):**
 1. Añade una fuente **Texto (GDI+)** (o **Texto (FreeType 2)**) en tu escena.
 2. Marca **Leer desde archivo** y selecciona el `.txt` deseado en `<Fightcade>\emulator\fbneo\fightcade\`.
-3. Combina `cerberus_p1score.txt` y `cerberus_p2score.txt` con los archivos nativos `p1name.txt` y `p2name.txt`: con Offset en `0` siempre reflejan el marcador normal, y si el emulador se cierra a mitad de serie solo ajustas el Offset en el panel sin tocar OBS.
+3. Combina `cerberus_p1score.txt` y `cerberus_p2score.txt` con `cerberus_p1name.txt` y `cerberus_p2name.txt` (o los nativos `p1name.txt` / `p2name.txt`): en `Auto` y Offset `0` reflejan la lucha en vivo, permitiéndote renombrar cuentas secundarias sin tocar OBS.
 
 #### 💬 Mejoras de Chat y Lista Lateral
 - **Información Visual Ampliada**: Banderas, rangos de letras (S, A, B, C, D, E), medallas numéricas de clasificación e insignias de conexión.
@@ -679,12 +685,12 @@ Remplaza el timbre predeterminado por **20 voces y efectos exclusivos de alta ca
 
 El método recomendado es descargar el instalador integrado de **Fightcade Plus**, ¡el cual incluye **instalación automática de ROMs** al unirte a cualquier sala de juego!
 
-- 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-3.0.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0.zip)**
-- 📦 **[Descargar Versión Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.0/FightcadePlus-3.0.0-Lite.zip)**
+- 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-3.0.1.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1.zip)**
+- 📦 **[Descargar Versión Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.0.1/FightcadePlus-3.0.1-Lite.zip)**
 
 #### Pasos para la Configuración:
-1. Descarga y ejecuta `Setup-FightcadePlus-3.0.0.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.0.0.zip` / `FightcadePlus-3.0.0-Lite.zip` en cualquier carpeta).
+1. Descarga y ejecuta `Setup-FightcadePlus-3.0.1.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.0.1.zip` / `FightcadePlus-3.0.1-Lite.zip` en cualquier carpeta).
 2. Abre Fightcade con normalidad.
 3. Pulsa el icono de engranaje (**⚙️**) en la cabecera de la lista para configurar tus preferencias en Cerberus Settings.
 
@@ -699,7 +705,7 @@ El método recomendado es descargar el instalador integrado de **Fightcade Plus*
 Si Windows Defender SmartScreen muestra un aviso azul, esto es habitual en instaladores independientes de código abierto sin certificados comerciales de pago:
 
 - **Ejecución Rápida (10 segundos - Recomendado):** En la pantalla azul de SmartScreen, haz clic en **"Más información"** y luego en el botón **"Ejecutar de todas formas"**.
-- **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-3.0.0.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
+- **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-3.0.1.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
 - **DLL de FBNeo Guard (`emulator/fbneo/d3d9.dll`):** SmartScreen o Windows Defender también puede mostrar un aviso o bloquear la DLL de Guard. Haz clic derecho en `emulator/fbneo/d3d9.dll` > **Propiedades** > marca **"Desbloquear"** > **Aplicar** > **Aceptar** (o permítela en Seguridad de Windows).
 - **Desactivar en Ajustes de Windows (Opcional):** Menú Inicio > busca **Seguridad de Windows** > **Control de aplicaciones y navegador** > **Configuración de protección basada en reputación** > desactiva **"Comprobar aplicaciones y archivos"**.
 

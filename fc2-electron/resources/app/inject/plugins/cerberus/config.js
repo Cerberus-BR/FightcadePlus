@@ -27,6 +27,7 @@ const ConfigManager = {
             runtimeConfig.pingFilter = { ...defaultConfig.pingFilter, ...(runtimeConfig.pingFilter || {}) };
             runtimeConfig.performance = { ...defaultConfig.performance, ...(runtimeConfig.performance || {}) };
             runtimeConfig.fbneoUi = { ...defaultConfig.fbneoUi, ...(runtimeConfig.fbneoUi || {}) };
+            runtimeConfig.onboarding = { ...defaultConfig.onboarding, ...(runtimeConfig.onboarding || {}) };
         } else { 
             runtimeConfig = JSON.parse(JSON.stringify(defaultConfig)); 
             fullConfigCache = { cerberus: runtimeConfig }; 
@@ -98,32 +99,70 @@ const ConfigManager = {
             }
         }
         
-        if (pathStr === 'liveQueue.enabled') {
-            const StreamScore = require('./stream_score.js');
-            if (value === true) {
-                StreamScore.start();
-            } else {
-                StreamScore.stop();
-                window.CerberusState.lastUIRenderSignature = ''; 
-                window.CerberusState.liveMasterOn = false;
-                window.CerberusState.replyQueue = [];
-                if (window.CerberusState.promoBotInterval) {
-                    clearInterval(window.CerberusState.promoBotInterval);
-                    window.CerberusState.promoBotInterval = null;
+        if (pathStr === 'liveQueue.enabled' || pathStr.startsWith('liveQueue.')) {
+            const getLoadedModule = (relPath) => {
+                try {
+                    const resolved = require.resolve(relPath);
+                    return require.cache[resolved]?.exports || null;
+                } catch (_) { return null; }
+            };
+
+            const syncStreamingRuntime = (lq) => {
+                const enabled = lq?.enabled === true;
+                const needsScore = enabled && (
+                    lq.streamScoreEnabled === true ||
+                    lq.winnerStaysEnabled === true ||
+                    lq.exportQueueTxt === true ||
+                    lq.obsOverlayEnabled === true
+                );
+                const needsOverlay = enabled && lq.obsOverlayEnabled === true;
+
+                if (needsScore) require('./stream_score.js').start();
+                else getLoadedModule('./stream_score.js')?.stop();
+
+                if (needsOverlay) require('./obs_overlay.js').start();
+                else getLoadedModule('./obs_overlay.js')?.stop();
+
+                if (typeof window !== 'undefined' && typeof window.CerberusSyncLiveReplyTimer === 'function') {
+                    window.CerberusSyncLiveReplyTimer(enabled);
                 }
+            };
+
+            if (pathStr === 'liveQueue.enabled') {
+                syncStreamingRuntime(runtimeConfig.liveQueue);
+                if (value !== true) {
+                    if (typeof window !== 'undefined' && window.CerberusState) {
+                        window.CerberusState.lastUIRenderSignature = '';
+                        window.CerberusState.liveMasterOn = false;
+                        window.CerberusState.replyQueue = [];
+                        if (window.CerberusState.promoBotInterval) {
+                            clearInterval(window.CerberusState.promoBotInterval);
+                            window.CerberusState.promoBotInterval = null;
+                        }
+                    }
+                }
+            } else if (runtimeConfig.liveQueue?.enabled === true) {
+                syncStreamingRuntime(runtimeConfig.liveQueue);
+                try {
+                    getLoadedModule('./stream_score.js')?.syncNow();
+                } catch (_) { }
+                try {
+                    const obsOverlay = getLoadedModule('./obs_overlay.js');
+                    if (obsOverlay) {
+                        if (pathStr === 'liveQueue.obsOverlayPort' && obsOverlay.isRunning()) {
+                            obsOverlay.stop();
+                            obsOverlay.start();
+                        } else {
+                            obsOverlay.broadcast();
+                        }
+                    }
+                } catch (_) { }
+                try {
+                    if (typeof document !== 'undefined' && document.getElementById('cerberusQueueWindow')) {
+                        require('./ui.js').renderQueueList();
+                    }
+                } catch (_) { }
             }
-        } else if (pathStr.startsWith('liveQueue.')) {
-            try {
-                const StreamScore = require('./stream_score.js');
-                if (runtimeConfig.liveQueue?.enabled === true) {
-                    StreamScore.syncNow();
-                }
-            } catch (_) { }
-            try {
-                if (document.getElementById('cerberusQueueWindow')) {
-                    require('./ui.js').renderQueueList();
-                }
-            } catch (_) { }
         }
         
         if (pathStr === 'countryFilter.enabled' || pathStr === 'countryFilter.autoReject' || pathStr === 'chatUserInfo.hideNegativeMessages' || pathStr === 'chatUserInfo.autoRejectNegative' || pathStr.startsWith('pingFilter.') || pathStr === 'rankings.minRankToAccept' || pathStr === 'rankings.autoRejectBelowMin' || pathStr.startsWith('ftFilter.')) { 

@@ -87,7 +87,7 @@ const PLAYER_FT_OPTIONS = ['2', '3', '5', '10', '20', 'casual'];
 const VALID_PLAYER_FT_IDS = new Set(PLAYER_FT_OPTIONS);
 
 const CerberusData = {
-    blockedCountriesSet: new Set(), positive: new Set(), negative: new Set(), selectedTheme: 'bretema', lastUpdateCheck: 0, latestVersion: null, downloadUrl: null, remoteNotices: [], liveQueue: [], queueTimestamp: 0, dismissedMotds: new Set(), userPositionHistory: {}, playerNotes: {}, playerTags: {}, playerFtFilters: {},
+    blockedCountriesSet: new Set(), positive: new Set(), negative: new Set(), selectedTheme: 'bretema', lastUpdateCheck: 0, latestVersion: null, downloadUrl: null, dismissedUpdateVersion: null, remoteNotices: [], liveQueue: [], queueTimestamp: 0, dismissedMotds: new Set(), restoredMotds: new Set(), userPositionHistory: {}, playerNotes: {}, playerTags: {}, playerFtFilters: {},
 
     load() {
         const data = safeLoadJSON(dataPath, null);
@@ -100,7 +100,7 @@ const CerberusData = {
             this.positive = new Set((data.positive || []).map(_normRepKey).filter(Boolean));
             this.negative = new Set((data.negative || []).map(_normRepKey).filter(Boolean));
             this.selectedTheme = data.selectedTheme || 'bretema';
-            this.lastUpdateCheck = data.lastUpdateCheck || 0; this.latestVersion = data.latestVersion || null; this.downloadUrl = data.downloadUrl || null; this.queueTimestamp = data.queueTimestamp || 0;
+            this.lastUpdateCheck = data.lastUpdateCheck || 0; this.latestVersion = data.latestVersion || null; this.downloadUrl = data.downloadUrl || null; this.dismissedUpdateVersion = (typeof data.dismissedUpdateVersion === 'string') ? data.dismissedUpdateVersion : null; this.queueTimestamp = data.queueTimestamp || 0;
             this.remoteNotices = Array.isArray(data.remoteNotices) ? data.remoteNotices : [];
             this.userPositionHistory = (data.userPositionHistory && typeof data.userPositionHistory === 'object' && !Array.isArray(data.userPositionHistory)) ? data.userPositionHistory : {};
             this.playerNotes = (data.playerNotes && typeof data.playerNotes === 'object' && !Array.isArray(data.playerNotes)) ? data.playerNotes : {};
@@ -108,13 +108,23 @@ const CerberusData = {
             this.playerFtFilters = (data.playerFtFilters && typeof data.playerFtFilters === 'object' && !Array.isArray(data.playerFtFilters)) ? data.playerFtFilters : {};
             if (Date.now() - this.queueTimestamp > 43200000) { this.liveQueue = []; this.queueTimestamp = Date.now(); } else { this.liveQueue = data.liveQueue || []; }
             this.dismissedMotds = new Set();
+            this.restoredMotds = new Set();
         }
     },
     save() {
         clearTimeout(dataSaveTimeout);
         dataSaveTimeout = setTimeout(() => {
-            atomicWriteJSON(dataPath, { blockedCountries: [...this.blockedCountriesSet], positive: [...this.positive], negative: [...this.negative], selectedTheme: this.selectedTheme, lastUpdateCheck: this.lastUpdateCheck, latestVersion: this.latestVersion, downloadUrl: this.downloadUrl, remoteNotices: this.remoteNotices, liveQueue: this.liveQueue, queueTimestamp: this.queueTimestamp, userPositionHistory: this.userPositionHistory, playerNotes: this.playerNotes, playerTags: this.playerTags, playerFtFilters: this.playerFtFilters, lastUpdated: new Date().toISOString() }).catch(() => { });
+            atomicWriteJSON(dataPath, { blockedCountries: [...this.blockedCountriesSet], positive: [...this.positive], negative: [...this.negative], selectedTheme: this.selectedTheme, lastUpdateCheck: this.lastUpdateCheck, latestVersion: this.latestVersion, downloadUrl: this.downloadUrl, dismissedUpdateVersion: this.dismissedUpdateVersion, remoteNotices: this.remoteNotices, liveQueue: this.liveQueue, queueTimestamp: this.queueTimestamp, userPositionHistory: this.userPositionHistory, playerNotes: this.playerNotes, playerTags: this.playerTags, playerFtFilters: this.playerFtFilters, lastUpdated: new Date().toISOString() }).catch(() => { });
         }, 500);
+    },
+    notifyQueueFilesIfNeeded() {
+        try {
+            const { ConfigManager } = require('./config.js');
+            if (ConfigManager.getSetting('liveQueue.enabled') !== true) return;
+            const needsSync = ConfigManager.getSetting('liveQueue.exportQueueTxt') === true ||
+                ConfigManager.getSetting('liveQueue.obsOverlayEnabled') === true;
+            if (needsSync) require('./stream_score.js').syncQueueFiles();
+        } catch (_) { }
     },
     addQueue(playerName) {
         const { ConfigManager } = require('./config.js');
@@ -123,14 +133,14 @@ const CerberusData = {
         if (!playerName || playerName.trim() === '') return false; const name = playerName.trim(); const limit = ConfigManager.getSetting('liveQueue.limit') || 20;
         if (this.liveQueue.length >= limit || this.liveQueue.some(q => q.name.toLowerCase() === name.toLowerCase()) || this.isNegative(name)) return false;
         this.liveQueue.push({ name: name, played: false }); this.queueTimestamp = Date.now(); this.save(); renderQueueList();
-        try { require('./stream_score.js').syncQueueFiles(); } catch (_) { }
+        this.notifyQueueFilesIfNeeded();
         return true;
     },
     removeQueue(index) {
         const { renderQueueList } = require('./ui.js');
         if (!Number.isInteger(index) || index < 0 || index >= this.liveQueue.length) return;
         this.liveQueue.splice(index, 1); this.queueTimestamp = Date.now(); this.save(); renderQueueList();
-        try { require('./stream_score.js').syncQueueFiles(); } catch (_) { }
+        this.notifyQueueFilesIfNeeded();
     },
     togglePlayedQueue(index) {
         const { renderQueueList } = require('./ui.js');
@@ -138,7 +148,7 @@ const CerberusData = {
         this.liveQueue[index].played = !this.liveQueue[index].played;
         if (this.liveQueue[index].played) { const item = this.liveQueue.splice(index, 1)[0]; this.liveQueue.push(item); }
         this.queueTimestamp = Date.now(); this.save(); renderQueueList();
-        try { require('./stream_score.js').syncQueueFiles(); } catch (_) { }
+        this.notifyQueueFilesIfNeeded();
     },
     markPlayedByName(playerName) {
         if (!playerName || typeof playerName !== 'string') return false;
@@ -152,7 +162,7 @@ const CerberusData = {
         this.queueTimestamp = Date.now();
         this.save();
         try { require('./ui.js').renderQueueList(); } catch (_) { }
-        try { require('./stream_score.js').syncQueueFiles(); } catch (_) { }
+        this.notifyQueueFilesIfNeeded();
         return true;
     },
     moveQueue(index, direction) {
@@ -162,12 +172,12 @@ const CerberusData = {
         const newIndex = index + direction;
         if (newIndex < 0 || newIndex >= this.liveQueue.length) return;
         const temp = this.liveQueue[index]; this.liveQueue[index] = this.liveQueue[newIndex]; this.liveQueue[newIndex] = temp; this.queueTimestamp = Date.now(); this.save(); renderQueueList();
-        try { require('./stream_score.js').syncQueueFiles(); } catch (_) { }
+        this.notifyQueueFilesIfNeeded();
     },
     clearQueue() {
         const { renderQueueList } = require('./ui.js');
         this.liveQueue = []; this.queueTimestamp = Date.now(); this.save(); renderQueueList();
-        try { require('./stream_score.js').syncQueueFiles(); } catch (_) { }
+        this.notifyQueueFilesIfNeeded();
     },
     blockCountry(code) {
         const { invalidateCountryFilterCache } = require('./chat.js');
@@ -196,9 +206,10 @@ const CerberusData = {
     isPositive(userId) { const k = _normRepKey(userId); return k ? this.positive.has(k) : false; },
     isNegative(userId) { const k = _normRepKey(userId); return k ? this.negative.has(k) : false; },
     setTheme(theme) { this.selectedTheme = theme; this.save(); },
-    isMotdDismissed(gameId) { return this.dismissedMotds.has(gameId || 'global'); },
-    dismissMotd(gameId) { this.dismissedMotds.add(gameId || 'global'); },
-    restoreMotd(gameId) { this.dismissedMotds.delete(gameId || 'global'); },
+    isMotdDismissed(gameId) { return !this.restoredMotds.has(gameId || 'global'); },
+    dismissMotd(gameId) { const k = gameId || 'global'; this.restoredMotds.delete(k); this.dismissedMotds.add(k); },
+    restoreMotd(gameId) { const k = gameId || 'global'; this.dismissedMotds.delete(k); this.restoredMotds.add(k); },
+    dismissUpdateVersion(ver) { this.dismissedUpdateVersion = ver ? String(ver) : null; this.save(); },
     recordUserPosition(gameId, username, position, rankLetter, elo) {
         if (!gameId || !username || typeof position !== 'number' || position <= 0) return false;
         const key = `${String(gameId).toLowerCase()}:${String(username).toLowerCase().trim()}`;

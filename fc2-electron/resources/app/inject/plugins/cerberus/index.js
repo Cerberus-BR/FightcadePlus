@@ -6,7 +6,7 @@ function init(FCADE) {
     const { CerberusData } = require('./state.js');
     const { ConfigManager } = require('./config.js');
     const { RankCache } = require('./api.js');
-    const { injectStyles, createControlPanel, createQueuePanel, createSimulatorPanel, applyTheme, injectHeaderButtons, injectSidebarSearch, injectUIEnhancements, onChannelSwitch, unlockColorThemes } = require('./ui.js');
+    const { injectStyles, createControlPanel, createQueuePanel, createSimulatorPanel, applyTheme, injectHeaderButtons, injectSidebarSearch, injectUIEnhancements, injectUpdateBanners, onChannelSwitch, unlockColorThemes } = require('./ui.js');
     const { connectToChannelWhenAvailable, setupAudioSilencer, checkForUpdates, executeChatMacro, blockAnalyticsAndTagManager, t } = require('./utils.js');
     const { updateFilterShield, attachMultiObservers, setupChatMessageInterceptor } = require('./chat.js');
     const { setupChallengeInterceptor } = require('./challenge.js');
@@ -95,9 +95,19 @@ function init(FCADE) {
         connectToChannelWhenAvailable(FCADE, runtimeConfig.autoJoin);
     }
 
+    window.CerberusSyncLiveReplyTimer = (en) => syncLiveReplyQueueTimer(FCADE, en);
+
     if (runtimeConfig.liveQueue?.enabled === true) {
         createQueuePanel();
-        require('./stream_score.js').start();
+        syncLiveReplyQueueTimer(FCADE, true);
+        const lq = runtimeConfig.liveQueue;
+        const needsScore = lq.streamScoreEnabled === true || lq.winnerStaysEnabled === true || lq.exportQueueTxt === true || lq.obsOverlayEnabled === true;
+        if (needsScore) require('./stream_score.js').start();
+        if (lq.obsOverlayEnabled === true) {
+            require('./obs_overlay.js').start();
+        }
+    } else {
+        syncLiveReplyQueueTimer(FCADE, false);
     }
     if (runtimeConfig.rankings?.enableSimulator === true) createSimulatorPanel();
 
@@ -135,6 +145,10 @@ function init(FCADE) {
             if (activeCw && !activeCw.querySelector('.chatWrapper .cerb-fabs-container')) {
                 injectUIEnhancements();
             }
+            if (activeCw) {
+                const activeChatWrapper = activeCw.querySelector('.chatWrapper');
+                if (activeChatWrapper) injectUpdateBanners(activeChatWrapper);
+            }
             if (rtCfg.chatUserInfo?.unlockColorThemes !== false &&
                 document.querySelector('.frontendOptions select.selectValue[disabled], .frontendOptions .option .title[disabled]')) {
                 unlockColorThemes();
@@ -142,9 +156,23 @@ function init(FCADE) {
         } catch (e) {}
     }, 10000);
     
-    // [CERBERUS] Live Queue Timer: Runs only when liveQueue has pending replies
-    if (window.cerbReplyQueueInterval) clearInterval(window.cerbReplyQueueInterval);
-    
+    // [CERBERUS] Theme Fix: Timeout increased from 2.5s to 5s to wait for HTML construction
+    setTimeout(() => applyTheme(CerberusData.selectedTheme), 5000);
+
+    scheduleAutoSync(FCADE);
+    observeChannelSwitches(FCADE);
+    injectUpdateBanners();
+    checkForUpdates().then(() => { injectUpdateBanners(); });
+    setupPowerSaver(FCADE);
+}
+
+function syncLiveReplyQueueTimer(FCADE, enabled) {
+    if (window.cerbReplyQueueInterval) {
+        clearInterval(window.cerbReplyQueueInterval);
+        window.cerbReplyQueueInterval = null;
+    }
+    if (enabled !== true) return;
+
     window.cerbReplyQueueInterval = setInterval(() => {
         const replyQueue = window.CerberusState?.replyQueue;
         if (!replyQueue || replyQueue.length === 0) return;
@@ -158,25 +186,17 @@ function init(FCADE) {
         if (window.CerberusState.liveMasterOn && rtCfg.liveQueue?.autoReply) {
             const currentChannel = FCADE.activeChannelId;
             const validEntries = replyQueue.filter(q => q.channelId === currentChannel);
-            
+
             window.CerberusState.replyQueue = replyQueue.filter(q => q.channelId !== currentChannel);
 
             if (validEntries.length > 0) {
                 const names = validEntries.map(q => q.name).join(', ');
-                const msg1 = `${t('queue.welcome')} ${names}`; 
+                const msg1 = `${t('queue.welcome')} ${names}`;
                 let queueStr = CerberusData.liveQueue.filter(p => !p.played).map((p, i) => `${i + 1}. ${p.name}`).join(', ');
                 executeChatMacro(queueStr ? [msg1, `${t('queue.currentQueue')} ${queueStr}`] : [msg1]);
             }
         }
     }, 15000);
-
-    // [CERBERUS] Theme Fix: Timeout increased from 2.5s to 5s to wait for HTML construction
-    setTimeout(() => applyTheme(CerberusData.selectedTheme), 5000);
-
-    scheduleAutoSync(FCADE);
-    observeChannelSwitches(FCADE);
-    checkForUpdates();
-    setupPowerSaver(FCADE);
 }
 
 function scheduleAutoSync(FCADE) {

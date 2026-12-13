@@ -1,6 +1,6 @@
 // cerberus/stream_score.js
 // Monitora p1score/p2score/p1name/p2name/vs.txt do FBNeo para gerar placar com Offset,
-// detecção de FT / Match Point / Vencedor, auto-avanço Rei da Mesa e exportação em .txt.
+// detecção de FT / Match Point / Vencedor, auto-avanço Campeão Atual e exportação em .txt.
 
 const fs = require('fs');
 const path = require('path');
@@ -74,10 +74,11 @@ function getLiveQueueCfg() {
         if (cfg && typeof cfg === 'object') return cfg;
     } catch (_) { }
     return {
-        streamScoreEnabled: true,
-        autoResetOffsetOnNewMatch: true,
-        winnerStaysEnabled: true,
-        exportQueueTxt: true
+        streamScoreEnabled: false,
+        autoResetOffsetOnNewMatch: false,
+        winnerStaysEnabled: false,
+        exportQueueTxt: false,
+        obsOverlayEnabled: false
     };
 }
 
@@ -214,7 +215,15 @@ function notifyListeners() {
 
 function syncQueueFiles() {
     const cfg = getLiveQueueCfg();
-    if (cfg.exportQueueTxt === false) return;
+    if (cfg.obsOverlayEnabled === true) {
+        try {
+            const resolved = require.resolve('./obs_overlay.js');
+            const cached = require.cache[resolved]?.exports;
+            if (cached && typeof cached.broadcast === 'function') cached.broadcast();
+        } catch (_) { }
+    }
+
+    if (cfg.exportQueueTxt !== true) return;
 
     const dir = resolveObsDir();
     if (!fs.existsSync(dir)) return;
@@ -273,14 +282,14 @@ function handleMatchTransition(rawP1Name, rawP2Name, cfg) {
     state.manualP1Name = null;
     state.manualP2Name = null;
 
-    if (cfg.autoResetOffsetOnNewMatch !== false) {
+    if (cfg.autoResetOffsetOnNewMatch === true) {
         state.offsetP1 = 0;
         state.offsetP2 = 0;
         state.lastResumeCandidate = null;
     }
     state.setWinnerRecorded = false;
 
-    if (cfg.winnerStaysEnabled !== false) {
+    if (cfg.winnerStaysEnabled === true) {
         let markFn = null;
         try {
             const { CerberusData } = require('./state.js');
@@ -397,7 +406,7 @@ function syncNow() {
         state.matchPointSide = null;
     }
 
-    if (state.winnerSide && !state.setWinnerRecorded && cfg.winnerStaysEnabled !== false && isRealPlayerPair(rawP1Name, rawP2Name)) {
+    if (state.winnerSide && !state.setWinnerRecorded && cfg.winnerStaysEnabled === true && isRealPlayerPair(rawP1Name, rawP2Name)) {
         const effWinNick = state.winnerSide === 'p1' ? effP1Name : effP2Name;
         const rawLoseNick = state.winnerSide === 'p1' ? rawP2Name : rawP1Name;
         const effLoseNick = state.winnerSide === 'p1' ? effP2Name : effP1Name;
@@ -428,7 +437,7 @@ function syncNow() {
         };
     }
 
-    if (cfg.streamScoreEnabled !== false) {
+    if (cfg.streamScoreEnabled === true) {
         writeIfChanged(dir, 'cerberus_p1score.txt', String(state.totalP1), 'lastWrittenP1');
         writeIfChanged(dir, 'cerberus_p2score.txt', String(state.totalP2), 'lastWrittenP2');
         writeIfChanged(dir, 'cerberus_p1name.txt', effP1Name, 'lastWrittenP1Name');
@@ -436,7 +445,7 @@ function syncNow() {
         writeIfChanged(dir, 'cerberus_vs.txt', state.vsDisplay, 'lastWrittenVs');
     }
 
-    if (cfg.winnerStaysEnabled !== false) {
+    if (cfg.winnerStaysEnabled === true) {
         writeIfChanged(dir, 'cerberus_king.txt', state.kingName || '', 'lastWrittenKing');
         writeIfChanged(dir, 'cerberus_streak.txt', String(state.kingStreak || 0), 'lastWrittenStreak');
     }
@@ -641,10 +650,10 @@ function getState() {
         kingName: state.kingName,
         kingStreak: state.kingStreak,
         hadNonZeroRaw: state.hadNonZeroRaw,
-        streamScoreEnabled: cfg.streamScoreEnabled !== false,
-        autoResetOffsetOnNewMatch: cfg.autoResetOffsetOnNewMatch !== false,
-        winnerStaysEnabled: cfg.winnerStaysEnabled !== false,
-        exportQueueTxt: cfg.exportQueueTxt !== false,
+        streamScoreEnabled: cfg.streamScoreEnabled === true,
+        autoResetOffsetOnNewMatch: cfg.autoResetOffsetOnNewMatch === true,
+        winnerStaysEnabled: cfg.winnerStaysEnabled === true,
+        exportQueueTxt: cfg.exportQueueTxt === true,
         lastResumeCandidate: state.lastResumeCandidate ? { ...state.lastResumeCandidate } : null
     };
 }

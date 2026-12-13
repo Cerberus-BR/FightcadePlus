@@ -195,6 +195,32 @@ function attachSidebarTooltip(sidebar, FCADE) {
     sidebar.addEventListener('focusin', onHoverBadge);
 }
 
+function pushNegativesToBottom(vm) {
+    if (!vm) return;
+    try {
+        const { CerberusData, normalizeUsername } = _deps();
+        if (!CerberusData || typeof CerberusData.isNegative !== 'function') return;
+        const partition = (arr) => {
+            if (!Array.isArray(arr) || arr.length < 2) return arr;
+            const normal = [];
+            const negative = [];
+            for (let i = 0; i < arr.length; i++) {
+                const u = arr[i];
+                const raw = u?.id || u?.name;
+                const key = raw ? normalizeUsername(raw) : '';
+                if (key && CerberusData.isNegative(key)) negative.push(u);
+                else normal.push(u);
+            }
+            if (negative.length === 0 || normal.length === 0) return arr;
+            return normal.concat(negative);
+        };
+        vm.usersOnline = partition(vm.usersOnline);
+        vm.usersAway = partition(vm.usersAway);
+    } catch (err) {
+        console.error('[Cerberus] Error sorting negative users:', err);
+    }
+}
+
 function hookUsersListVm(element) {
     if (!element) return null;
     let toolbar = null;
@@ -222,7 +248,9 @@ function hookUsersListVm(element) {
         }
         vm._cerbPendingRebuild = false;
         try {
-            return origRebuild.apply(this, arguments);
+            const res = origRebuild.apply(this, arguments);
+            pushNegativesToBottom(this);
+            return res;
         } catch (err) {
             console.error('[Cerberus] Error in rebuildUsersLists:', err);
         }
@@ -233,12 +261,14 @@ function hookUsersListVm(element) {
             vm._cerbPendingRebuild = false;
             try {
                 origRebuild.call(vm);
+                pushNegativesToBottom(vm);
             } catch (err) {
                 console.error('[Cerberus] Error in flush rebuildUsersLists:', err);
             }
         }
     };
 
+    pushNegativesToBottom(vm);
     return vm;
 }
 
@@ -1878,7 +1908,25 @@ function reprocessUserMessages(userKey, hideNegative) {
         match.querySelectorAll('.playerName').forEach(name => { if (normalizeUsername(name.textContent) === userKey) { applyReputationStyleMatch(name, userKey); hasUser = true; } });
         if (hasUser) { match.style.display = ''; match.removeAttribute('data-country-blocked'); match.removeAttribute('data-cerberus-processed'); match.removeAttribute('data-cerb-identity'); }
     });
-    if (ConfigManager.getRuntimeConfig() && window.CerberusFCADE) { if (cw) { fullChatScanScoped(cw, window.CerberusFCADE, ConfigManager.getRuntimeConfig()); updateSidebarScope(cw.querySelector('.usersListWrapper'), window.CerberusFCADE, ConfigManager.getRuntimeConfig()); } }
+    document.querySelectorAll('.usersListToolbar').forEach(toolbar => {
+        const vm = hookUsersListVm(toolbar);
+        if (vm && typeof vm.rebuildUsersLists === 'function') {
+            vm.rebuildUsersLists();
+        }
+    });
+    if (ConfigManager.getRuntimeConfig() && window.CerberusFCADE && cw) {
+        fullChatScanScoped(cw, window.CerberusFCADE, ConfigManager.getRuntimeConfig());
+        const sidebarEl = cw.querySelector('.usersListWrapper');
+        if (sidebarEl) {
+            updateSidebarScope(sidebarEl, window.CerberusFCADE, ConfigManager.getRuntimeConfig());
+            requestAnimationFrame(() => {
+                const freshCfg = ConfigManager.getRuntimeConfig();
+                if (freshCfg && window.CerberusFCADE) {
+                    updateSidebarScope(sidebarEl, window.CerberusFCADE, freshCfg);
+                }
+            });
+        }
+    }
 }
 
 function setupChatMessageInterceptor(FCADE) {
@@ -1967,6 +2015,55 @@ function setupChatMessageInterceptor(FCADE) {
             enumerable: true
         });
     } catch (e) {}
+
+    if (typeof FCADE.onNewNotification === 'function' && !FCADE.onNewNotification._cerbMentionPatched) {
+        const origOnNewNotification = FCADE.onNewNotification;
+        const wrappedOnNewNotification = function(notification) {
+            try {
+                if (notification && notification.type === 'mention') {
+                    const { CerberusData, normalizeUsername } = _deps();
+                    const rawUser = typeof notification.user === 'string'
+                        ? notification.user
+                        : (notification.user?.id || notification.user?.name);
+                    if (rawUser) {
+                        const userKey = normalizeUsername(rawUser);
+                        if (userKey && CerberusData.isNegative(userKey)) return;
+                    }
+                }
+            } catch (e) {}
+            return origOnNewNotification.apply(this, arguments);
+        };
+        wrappedOnNewNotification._cerbMentionPatched = true;
+        FCADE.onNewNotification = wrappedOnNewNotification;
+
+        const patchChildListener = (vm) => {
+            if (!vm) return;
+            if (Array.isArray(vm._events?.['new-notification'])) {
+                for (let i = 0; i < vm._events['new-notification'].length; i++) {
+                    if (vm._events['new-notification'][i] === origOnNewNotification) {
+                        vm._events['new-notification'][i] = wrappedOnNewNotification;
+                    }
+                }
+            }
+            if (vm.$listeners && vm.$listeners['new-notification'] === origOnNewNotification) {
+                vm.$listeners['new-notification'] = wrappedOnNewNotification;
+            }
+            if (vm.$vnode?.componentOptions?.listeners && vm.$vnode.componentOptions.listeners['new-notification'] === origOnNewNotification) {
+                vm.$vnode.componentOptions.listeners['new-notification'] = wrappedOnNewNotification;
+            }
+        };
+
+        try {
+            if (Array.isArray(FCADE.$children)) {
+                FCADE.$children.forEach(patchChildListener);
+            }
+            if (Array.isArray(FCADE.channels) && typeof FCADE.getChannelComponentById === 'function') {
+                FCADE.channels.forEach(ch => {
+                    if (ch?.id) patchChildListener(FCADE.getChannelComponentById(ch.id));
+                });
+            }
+        } catch (_) {}
+    }
 }
 
 module.exports = { updateFilterShield, unfilterAllMessages, unfilterAllUsers, invalidateCountryFilterCache, attachMultiObservers, processCollectedWrappers, fullChatScanScoped, checkAndProcessWrapper, updateSidebarScope, reprocessUserMessages, setupChatMessageInterceptor, hookUsersListVm, flushAllUsersListRebuilds, flushEcoSuspendedViews };

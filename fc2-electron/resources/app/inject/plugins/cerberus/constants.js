@@ -45,10 +45,30 @@ const defaultConfig = {
         enabled: false, keyword: '!join', limit: 10, streamerNick: '',
         autoReply: false, promoEnabled: false,
         promoMessage: '`[AO VIVO]` *Venham jogar e participar da live!*\nDigite: `!join` no chat para entrar na fila.\nAssista em: `https://www.youtube.com/channel/UCHLOCrvPfeS8J4T8k5qpYwQ`',
-        streamScoreEnabled: true,
-        autoResetOffsetOnNewMatch: true,
-        winnerStaysEnabled: true,
-        exportQueueTxt: true
+        streamScoreEnabled: false,
+        autoResetOffsetOnNewMatch: false,
+        winnerStaysEnabled: false,
+        exportQueueTxt: false,
+        obsOverlayEnabled: false,
+        obsOverlayTheme: 'arcade_cyber',
+        obsOverlayPort: 47391,
+        obsOverlayShowSubbar: false,
+        obsOverlayAutoHide: false,
+        obsOverlayCustomLabel: '',
+        obsFrameCamRatio: '16:9',
+        obsFrameMiddleMode: 'queue',
+        obsFrameCustomSubMode: 'text',
+        obsFrameCustomHeader: 'AVISOS DA LIVE',
+        obsFrameCustomPill: 'INFO',
+        obsFrameCustomText: '',
+        obsFrameCamName: '',
+        obsFrameBrandTitle: 'FIGHTCADEPLUS',
+        obsFrameBrandSub: 'STREAM EDITION',
+        obsFrameSocial1: '',
+        obsFrameSocial2: '',
+        obsFrameSocial3: '',
+        obsFrameFooterText: '',
+        obsFrameHideLogo: false
     },
     performance: {
         lowPowerOnBlur: true
@@ -57,11 +77,14 @@ const defaultConfig = {
         rank: 'original',
         background: 'original',
         font: 'original'
+    },
+    onboarding: {
+        settingsHintDismissed: false
     }
 };
 
 module.exports = {
-    CURRENT_VERSION: "3.0.1",
+    CURRENT_VERSION: "3.1.2",
     AVAILABLE_COUNTRIES,
     COUNTRY_NAME_TO_CODE,
     defaultConfig

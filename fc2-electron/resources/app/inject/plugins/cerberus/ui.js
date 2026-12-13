@@ -362,6 +362,14 @@ function injectStyles() {
         .q-live-btn.off { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.5); }
         .q-live-btn.off:hover { background: rgba(239, 68, 68, 0.3); }
         .cerb-motd-update-notice { background: rgba(245, 158, 11, 0.12); border-left: 3px solid #f59e0b; padding: 10px 15px; margin-top: 15px; border-radius: 6px; color: #fef3c7; font-size: 13px; display: inline-block; width: calc(100% - 10px); box-sizing: border-box; line-height: 1.4; }
+        .chatWrapper.cerb-has-update-banner .chatContent { top: 34px !important; }
+        .cerb-update-banner { position: absolute; top: 0; left: 0; right: 0; height: 34px; z-index: 15; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px; box-sizing: border-box; background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.16)); border-bottom: 1px solid rgba(251, 191, 36, 0.35); color: #fde68a; font-size: 12px; }
+        .cerb-update-info { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cerb-update-link { font-weight: 600; text-decoration: underline; cursor: pointer; flex-shrink: 0; }
+        .cerb-update-link.download { color: #4ade80; }
+        .cerb-update-link.details { color: #93c5fd; }
+        .cerb-update-close { background: transparent; border: none; color: #fde68a; opacity: 0.75; cursor: pointer; font-size: 13px; line-height: 1; padding: 2px 6px; flex-shrink: 0; }
+        .cerb-update-close:hover { opacity: 1; color: #ffffff; }
         .cerb-motd-remote-notice { padding: 10px 15px; margin-top: 10px; border-radius: 4px; font-size: 13px; display: inline-block; width: calc(100% - 10px); box-sizing: border-box; line-height: 1.4; word-break: break-word; }
         .cerb-motd-remote-notice.info { background: rgba(56, 189, 248, 0.15); border-left: 4px solid #38bdf8; color: #bae6fd; }
         .cerb-motd-remote-notice.warning { background: rgba(251, 191, 36, 0.15); border-left: 4px solid #fbbf24; color: #fef08a; }
@@ -430,7 +438,8 @@ function injectStyles() {
             left: 50%;
             transform: translate(-50%, -50%);
             width: 490px;
-            max-width: 95vw;
+            max-width: calc(100vw - 16px);
+            max-height: calc(100vh - 24px);
             background: var(--cerb-surface-panel);
             border: 1px solid var(--cerb-border);
             border-radius: 12px;
@@ -1750,7 +1759,8 @@ function injectStyles() {
         #cerberusPanel {
             position: fixed;
             width: 480px;
-            max-height: 85vh;
+            max-width: calc(100vw - 16px);
+            max-height: min(85vh, calc(100vh - 24px));
             background: var(--cerb-surface-panel);
             border: 1px solid var(--cerb-border);
             border-radius: 10px;
@@ -1806,15 +1816,15 @@ function injectStyles() {
         
         #cerberusPanel .tabs {
             display: flex;
+            flex-wrap: wrap;
             background: rgba(14, 18, 26, 0.5);
-            padding: 6px 12px;
+            padding: 4px 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
-        #cerberusPanel .tab + .tab {
-            margin-left: 6px;
-        }
         #cerberusPanel .tab {
-            padding: 6px 10px;
+            margin: 2px;
+            padding: 6px 9px;
+            white-space: nowrap;
             background: transparent;
             border: none;
             border-radius: 6px;
@@ -2107,6 +2117,125 @@ function injectStyles() {
             font-size: 13px;
             color: #e2e8f0;
         }
+        .cerb-label-with-help {
+            display: inline-flex;
+            align-items: center;
+            min-width: 0;
+        }
+        .cerb-help-btn,
+        .modern-toggle span.cerb-help-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 15px;
+            height: 15px;
+            margin-left: 6px;
+            border-radius: 50%;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 0;
+            flex-shrink: 0;
+            cursor: pointer;
+            opacity: 0.48;
+            transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .modern-toggle:hover .cerb-help-btn,
+        .cerb-card-header:hover .cerb-help-btn,
+        .cerb-help-btn:hover,
+        .cerb-help-btn.is-open,
+        .modern-toggle span.cerb-help-btn:hover,
+        .modern-toggle span.cerb-help-btn.is-open {
+            opacity: 1;
+            color: #e0e7ff;
+            border-color: rgba(129, 140, 248, 0.65);
+            background: rgba(99, 102, 241, 0.22);
+        }
+        .cerb-disabled .cerb-help-btn {
+            pointer-events: auto;
+        }
+        #cerbHelpPopover {
+            position: fixed;
+            z-index: 100001;
+            max-width: 265px;
+            padding: 8px 11px;
+            border-radius: 8px;
+            background: rgba(13, 17, 26, 0.96);
+            border: 1px solid rgba(129, 140, 248, 0.45);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+            color: #e2e8f0;
+            font-size: 11.5px;
+            line-height: 1.45;
+            pointer-events: auto;
+            display: none;
+            backdrop-filter: blur(8px);
+        }
+        @keyframes cerbGearPulse {
+            0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
+            70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+        .cerb-settings-btn.cerb-onboarding-pulse {
+            opacity: 1 !important;
+            border-radius: 50%;
+            color: #38bdf8;
+            animation: cerbGearPulse 1.8s infinite;
+        }
+        #cerbOnboardingHint {
+            position: fixed;
+            z-index: 99998;
+            width: 248px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(13, 17, 26, 0.97);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.72);
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.4;
+            backdrop-filter: blur(8px);
+        }
+        #cerbOnboardingHint .cerb-onboarding-arrow {
+            position: absolute;
+            top: -6px;
+            width: 10px;
+            height: 10px;
+            background: rgba(13, 17, 26, 0.97);
+            border-left: 1px solid rgba(56, 189, 248, 0.55);
+            border-top: 1px solid rgba(56, 189, 248, 0.55);
+            transform: rotate(45deg);
+        }
+        #cerbOnboardingHint .cerb-onboarding-title {
+            font-weight: 700;
+            font-size: 12.5px;
+            color: #38bdf8;
+            margin-bottom: 4px;
+        }
+        #cerbOnboardingHint .cerb-onboarding-body {
+            color: #cbd5e1;
+            font-size: 11.5px;
+            margin-bottom: 8px;
+        }
+        #cerbOnboardingHint .cerb-onboarding-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        #cerbOnboardingHint .cerb-onboarding-ok {
+            background: linear-gradient(135deg, #0284c7, #6366f1);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #cerbOnboardingHint .cerb-onboarding-ok:hover {
+            filter: brightness(1.1);
+        }
         
         .switch {
             position: relative;
@@ -2173,7 +2302,7 @@ function injectStyles() {
             border-color: #818cf8 !important;
             box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.25) !important;
         }
-        #cerberusQueueWindow { position: fixed; right: 20px; bottom: 150px; width: 400px; max-height: 580px; background: var(--cerb-surface-panel); border: 1px solid var(--cerb-border); border-radius: 10px; z-index: 10000; color: #f1f5f9; font-family: inherit; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; overflow: hidden; }
+        #cerberusQueueWindow { position: fixed; right: 20px; bottom: 72px; width: 400px; max-width: calc(100vw - 16px); max-height: min(580px, calc(100vh - 24px)); background: var(--cerb-surface-panel); border: 1px solid var(--cerb-border); border-radius: 10px; z-index: 10000; color: #f1f5f9; font-family: inherit; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); display: flex; flex-direction: column; overflow: hidden; }
         #cerbQueueCount { color: var(--accentColor, #a5b4fc); margin-left: 5px; font-size: 12px; }
         .q-tabs { display: flex; padding: 6px 10px; background: rgba(14, 18, 26, 0.65); border-bottom: 1px solid rgba(255,255,255,0.07); }
         .q-tab { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px 8px; background: transparent; border: none; border-radius: 6px; color: #94a3b8; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.15s var(--cerb-ease), color 0.15s var(--cerb-ease); }
@@ -2264,6 +2393,12 @@ function injectStyles() {
         .q-obs-resume-btn { flex: 1; background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.4); color: #7dd3fc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .q-obs-resume-btn:hover { background: rgba(56, 189, 248, 0.28); color: #fff; }
         .q-obs-warn { margin-top: 5px; font-size: 10px; color: #fbbf24; line-height: 1.3; }
+        .q-overlay-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: rgba(148,163,184,0.16); color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+        .q-overlay-badge.online { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+        .q-overlay-row { display: flex; align-items: center; margin-top: 6px; }
+        .q-overlay-row > * + * { margin-left: 5px; }
+        .q-overlay-url { flex: 1; min-width: 0; padding: 4px 7px; background: rgba(14, 18, 26, 0.78); border: 1px solid rgba(255,255,255,0.12); border-radius: 5px; color: #7dd3fc; font-size: 11px; font-family: monospace; outline: none; }
+        .q-overlay-label-clear { padding: 4px 8px; }
         .q-clear-btn { background: transparent; border: 1px solid rgba(239,68,68,0.4); color: #f87171; padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 500; cursor: pointer; transition: background-color 0.15s var(--cerb-ease), border-color 0.15s var(--cerb-ease); }
         .q-clear-btn:hover { background: rgba(239,68,68,0.2); }
         #cerberusPanel .content::-webkit-scrollbar, .q-list::-webkit-scrollbar { width: 6px; }
@@ -3344,15 +3479,16 @@ function createControlPanel() {
     if (document.getElementById('cerberusPanel')) return;
     const panel = document.createElement('div'); panel.id = 'cerberusPanel';
     panel.style.display = 'none';
-    panel.innerHTML = `<div class="header" id="cerberusHeader"><div class="title"><span>${t('panelTitle')}</span></div><button type="button" class="closeBtn" id="cerbPanelCloseBtn" aria-label="Close">×</button></div><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="false" class="tab" data-tab="countries" id="countriesTabBtn">${t('tabs.countries')}</button><button type="button" role="tab" aria-selected="true" class="tab active" data-tab="settings">${t('tabs.settings')}</button><button type="button" role="tab" aria-selected="false" class="tab" data-tab="appearance">${t('tabs.appearance')}</button><button type="button" role="tab" aria-selected="false" class="tab" data-tab="about">${t('tabs.about')}</button></div><div class="content"><div id="countriesTab" class="tab-content" style="display:none;"></div><div id="settingsTab" class="tab-content" style="display:block;"></div><div id="appearanceTab" class="tab-content" style="display:none;"></div><div id="aboutTab" class="tab-content" style="display:none;"></div></div>`;
+    panel.innerHTML = `<div class="header" id="cerberusHeader"><div class="title"><span>${t('panelTitle')}</span></div><button type="button" class="closeBtn" id="cerbPanelCloseBtn" aria-label="Close">×</button></div><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="false" class="tab" data-tab="countries" id="countriesTabBtn">${t('tabs.countries')}</button><button type="button" role="tab" aria-selected="true" class="tab active" data-tab="settings">${t('tabs.settings')}</button><button type="button" role="tab" aria-selected="false" class="tab" data-tab="streamers">${t('tabs.streamers')}</button><button type="button" role="tab" aria-selected="false" class="tab" data-tab="appearance">${t('tabs.appearance')}</button><button type="button" role="tab" aria-selected="false" class="tab" data-tab="about">${t('tabs.about')}</button></div><div class="content"><div id="countriesTab" class="tab-content" style="display:none;"></div><div id="settingsTab" class="tab-content" style="display:block;"></div><div id="streamersTab" class="tab-content" style="display:none;"></div><div id="appearanceTab" class="tab-content" style="display:none;"></div><div id="aboutTab" class="tab-content" style="display:none;"></div></div>`;
     const targetParent = document.getElementById('app') || document.body;
     targetParent.appendChild(panel); makeDraggable(panel, 'cerberusHeader');
 
-    document.getElementById('cerbPanelCloseBtn').addEventListener('click', () => panel.style.display = 'none');
+    document.getElementById('cerbPanelCloseBtn').addEventListener('click', () => { hideHelpPopover(); panel.style.display = 'none'; });
     if (!window._cerbEscBound) {
         window._cerbEscBound = true;
         document.addEventListener('keydown', (e) => {
             if (e.key !== 'Escape') return;
+            hideHelpPopover();
             const qWin = document.getElementById('cerberusQueueWindow');
             if (qWin && qWin.style.display !== 'none') { qWin.style.display = 'none'; return; }
             const cPan = document.getElementById('cerberusPanel');
@@ -3363,6 +3499,7 @@ function createControlPanel() {
     panel.querySelectorAll('.tab').forEach(tab => {
         tab.addEventListener('click', () => {
             if (tab.classList.contains('disabled')) return;
+            hideHelpPopover();
             panel.querySelectorAll('.tab').forEach(tb => {
                 tb.classList.remove('active');
                 tb.setAttribute('aria-selected', 'false');
@@ -3372,23 +3509,102 @@ function createControlPanel() {
             tab.setAttribute('aria-selected', 'true');
             document.getElementById(tab.dataset.tab + 'Tab').style.display = 'block';
             if (tab.dataset.tab === 'countries') updateCountryList();
+            if (tab.dataset.tab === 'streamers') refreshStreamersTabStatus();
             if (tab.dataset.tab === 'appearance') createAppearanceTab();
+            requestAnimationFrame(() => clampFloatingWindow(panel));
         });
     });
-    createCountriesTab(); createSettingsTab(); createAppearanceTab(); createAboutTab(); updateCountryTabVisibility(ConfigManager.getSetting('countryFilter.enabled') === true);
+    createCountriesTab(); createSettingsTab(); createStreamersTab(); createAppearanceTab(); createAboutTab(); updateCountryTabVisibility(ConfigManager.getSetting('countryFilter.enabled') === true);
+    bindHelpPopoverEvents(panel);
+}
+
+const FLOATING_WINDOW_IDS = ['cerberusPanel', 'cerberusQueueWindow', 'cerberusSimulatorWindow'];
+
+function clampFloatingWindow(element, { centerIfUnpositioned = false } = {}) {
+    if (!element || element.style.display === 'none') return;
+    const PAD = 8;
+    const vw = window.innerWidth || document.documentElement.clientWidth || 800;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 600;
+    const rect = element.getBoundingClientRect();
+    const w = rect.width || element.offsetWidth || 400;
+    const h = rect.height || element.offsetHeight || 300;
+    const maxX = Math.max(PAD, vw - w - PAD);
+    const maxY = Math.max(PAD, vh - h - PAD);
+
+    let x = rect.left;
+    let y = rect.top;
+    if (centerIfUnpositioned && !element.dataset.cerbPositioned) {
+        x = (vw - w) / 2;
+        y = (vh - h) / 2;
+    }
+
+    const clampedX = Math.round(Math.max(PAD, Math.min(x, maxX)));
+    const clampedY = Math.round(Math.max(PAD, Math.min(y, maxY)));
+
+    element.style.top = '0';
+    element.style.left = '0';
+    element.style.right = 'auto';
+    element.style.bottom = 'auto';
+    element.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0)`;
+    element.dataset.cerbPositioned = '1';
+}
+
+function bindFloatingWindowResizeGuard() {
+    if (window._cerbFloatingResizeBound) return;
+    window._cerbFloatingResizeBound = true;
+    let rafId = null;
+    window.addEventListener('resize', () => {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+            rafId = null;
+            FLOATING_WINDOW_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.style.display !== 'none') clampFloatingWindow(el);
+            });
+        });
+    });
 }
 
 function makeDraggable(element, headerId) {
     const header = document.getElementById(headerId); if (!header) return;
+    bindFloatingWindowResizeGuard();
+    const PAD = 8;
     let isDragging = false; let currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
-    const setTranslate = (x, y) => { element.style.transform = `translate3d(${x}px, ${y}px, 0)`; element.style.top = element.style.left = '0'; };
-    if (headerId === 'cerberusHeader') { xOffset = Math.max(0, (window.innerWidth - 480) / 2); yOffset = Math.max(0, (window.innerHeight - 500) / 2); setTranslate(xOffset, yOffset); }
+    const setTranslate = (x, y) => {
+        element.style.top = '0';
+        element.style.left = '0';
+        element.style.right = 'auto';
+        element.style.bottom = 'auto';
+        element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        element.dataset.cerbPositioned = '1';
+    };
     header.addEventListener("mousedown", (e) => {
         if ((e.target === header || header.contains(e.target)) && e.target.tagName !== 'BUTTON') {
-            const rect = element.getBoundingClientRect(); xOffset = rect.left; yOffset = rect.top; initialX = e.clientX - xOffset; initialY = e.clientY - yOffset; isDragging = true;
-            const drag = (ev) => { if (!isDragging) return; ev.preventDefault(); currentX = Math.max(0, Math.min(ev.clientX - initialX, window.innerWidth - (element.offsetWidth || 480))); currentY = Math.max(0, Math.min(ev.clientY - initialY, window.innerHeight - (element.offsetHeight || 500))); xOffset = currentX; yOffset = currentY; setTranslate(currentX, currentY); if (element.id === 'cerberusQueueWindow') { element.style.right = element.style.bottom = 'auto'; } };
-            const dragEnd = () => { isDragging = false; document.removeEventListener("mouseup", dragEnd); document.removeEventListener("mousemove", drag); };
-            document.addEventListener("mouseup", dragEnd); document.addEventListener("mousemove", drag);
+            const rect = element.getBoundingClientRect();
+            xOffset = rect.left; yOffset = rect.top;
+            initialX = e.clientX - xOffset; initialY = e.clientY - yOffset;
+            isDragging = true;
+            const drag = (ev) => {
+                if (!isDragging) return;
+                ev.preventDefault();
+                const w = element.offsetWidth || rect.width || 400;
+                const h = element.offsetHeight || rect.height || 300;
+                const maxX = Math.max(PAD, window.innerWidth - w - PAD);
+                const maxY = Math.max(PAD, window.innerHeight - h - PAD);
+                currentX = Math.round(Math.max(PAD, Math.min(ev.clientX - initialX, maxX)));
+                currentY = Math.round(Math.max(PAD, Math.min(ev.clientY - initialY, maxY)));
+                xOffset = currentX; yOffset = currentY;
+                setTranslate(currentX, currentY);
+            };
+            const dragEnd = () => {
+                isDragging = false;
+                document.removeEventListener("mouseup", dragEnd);
+                document.removeEventListener("mousemove", drag);
+                window.removeEventListener("blur", dragEnd);
+            };
+            document.addEventListener("mouseup", dragEnd);
+            document.addEventListener("mousemove", drag);
+            window.addEventListener("blur", dragEnd);
         }
     });
 }
@@ -3434,6 +3650,226 @@ function createModernToggle(checked, onChange) {
     const span = document.createElement('span'); span.className = 'slider'; label.appendChild(input); label.appendChild(span); return label;
 }
 
+let cerbHelpPopoverState = { activeBtn: null, pinned: false, showTimer: null, hideTimer: null };
+
+function renderHelpIcon(settingKey) {
+    const helpId = String(settingKey || '').replace(/\./g, '_');
+    const lookup = 'settingsHelp.' + helpId;
+    const text = t(lookup);
+    if (!text || text === lookup) return '';
+    return `<span role="button" tabindex="0" class="cerb-help-btn" data-help-key="${escapeHtml(helpId)}" aria-label="Help">?</span>`;
+}
+
+function wrapLabelWithHelp(label, settingKey) {
+    return `<span class="cerb-label-with-help"><span>${label}</span>${renderHelpIcon(settingKey)}</span>`;
+}
+
+function hideHelpPopover() {
+    clearTimeout(cerbHelpPopoverState.showTimer);
+    clearTimeout(cerbHelpPopoverState.hideTimer);
+    cerbHelpPopoverState.showTimer = null;
+    cerbHelpPopoverState.hideTimer = null;
+    if (cerbHelpPopoverState.activeBtn) {
+        cerbHelpPopoverState.activeBtn.classList.remove('is-open');
+        cerbHelpPopoverState.activeBtn = null;
+    }
+    cerbHelpPopoverState.pinned = false;
+    const pop = document.getElementById('cerbHelpPopover');
+    if (pop) pop.style.display = 'none';
+}
+
+function showHelpPopover(btn, { pinned = false } = {}) {
+    if (!btn || !btn.dataset || !btn.dataset.helpKey) return;
+    const text = t('settingsHelp.' + btn.dataset.helpKey);
+    if (!text || text === 'settingsHelp.' + btn.dataset.helpKey) return;
+
+    clearTimeout(cerbHelpPopoverState.hideTimer);
+    let pop = document.getElementById('cerbHelpPopover');
+    if (!pop) {
+        pop = document.createElement('div');
+        pop.id = 'cerbHelpPopover';
+        pop.addEventListener('mouseenter', () => clearTimeout(cerbHelpPopoverState.hideTimer));
+        pop.addEventListener('mouseleave', () => {
+            if (!cerbHelpPopoverState.pinned) {
+                clearTimeout(cerbHelpPopoverState.hideTimer);
+                cerbHelpPopoverState.hideTimer = setTimeout(hideHelpPopover, 140);
+            }
+        });
+        document.body.appendChild(pop);
+    }
+
+    if (cerbHelpPopoverState.activeBtn && cerbHelpPopoverState.activeBtn !== btn) {
+        cerbHelpPopoverState.activeBtn.classList.remove('is-open');
+    }
+    cerbHelpPopoverState.activeBtn = btn;
+    cerbHelpPopoverState.pinned = Boolean(pinned);
+    btn.classList.add('is-open');
+
+    pop.textContent = text;
+    pop.style.display = 'block';
+    pop.style.visibility = 'hidden';
+
+    const btnRect = btn.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const vw = window.innerWidth || document.documentElement.clientWidth || 800;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 600;
+
+    let top = btnRect.top - popRect.height - 8;
+    if (top < 8) top = Math.min(vh - popRect.height - 8, btnRect.bottom + 8);
+    let left = btnRect.left + (btnRect.width / 2) - (popRect.width / 2);
+    left = Math.max(8, Math.min(left, vw - popRect.width - 8));
+
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.visibility = 'visible';
+}
+
+function bindHelpPopoverEvents(panel) {
+    if (!panel || panel.dataset.cerbHelpBound === '1') return;
+    panel.dataset.cerbHelpBound = '1';
+
+    panel.addEventListener('mousedown', (e) => {
+        const btn = e.target.closest('.cerb-help-btn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+    });
+
+    panel.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cerb-help-btn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (cerbHelpPopoverState.pinned && cerbHelpPopoverState.activeBtn === btn) {
+            hideHelpPopover();
+        } else {
+            showHelpPopover(btn, { pinned: true });
+        }
+    });
+
+    panel.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const btn = e.target.closest('.cerb-help-btn');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (cerbHelpPopoverState.pinned && cerbHelpPopoverState.activeBtn === btn) {
+            hideHelpPopover();
+        } else {
+            showHelpPopover(btn, { pinned: true });
+        }
+    });
+
+    panel.addEventListener('mouseover', (e) => {
+        const btn = e.target.closest('.cerb-help-btn');
+        if (!btn || cerbHelpPopoverState.pinned) return;
+        clearTimeout(cerbHelpPopoverState.hideTimer);
+        clearTimeout(cerbHelpPopoverState.showTimer);
+        cerbHelpPopoverState.showTimer = setTimeout(() => showHelpPopover(btn, { pinned: false }), 120);
+    });
+
+    panel.addEventListener('mouseout', (e) => {
+        const btn = e.target.closest('.cerb-help-btn');
+        if (!btn || cerbHelpPopoverState.pinned) return;
+        const related = e.relatedTarget;
+        if (related && (related.closest?.('#cerbHelpPopover') || related === btn)) return;
+        clearTimeout(cerbHelpPopoverState.showTimer);
+        clearTimeout(cerbHelpPopoverState.hideTimer);
+        cerbHelpPopoverState.hideTimer = setTimeout(hideHelpPopover, 140);
+    });
+
+    const contentEl = panel.querySelector('.content');
+    if (contentEl) {
+        contentEl.addEventListener('scroll', () => hideHelpPopover(), { passive: true });
+    }
+
+    if (!window._cerbHelpDocBound) {
+        window._cerbHelpDocBound = true;
+        document.addEventListener('click', (e) => {
+            if (!cerbHelpPopoverState.activeBtn) return;
+            if (e.target.closest?.('.cerb-help-btn') || e.target.closest?.('#cerbHelpPopover')) return;
+            hideHelpPopover();
+        });
+    }
+}
+
+function dismissSettingsOnboardingHint() {
+    const { ConfigManager } = require('./config.js');
+    if (ConfigManager.getSetting('onboarding.settingsHintDismissed') !== true) {
+        ConfigManager.updateSetting('onboarding.settingsHintDismissed', true);
+    }
+    document.querySelectorAll('.cerb-settings-btn.cerb-onboarding-pulse').forEach(btn => {
+        btn.classList.remove('cerb-onboarding-pulse');
+    });
+    const hint = document.getElementById('cerbOnboardingHint');
+    if (hint) hint.remove();
+}
+
+function syncSettingsOnboardingHint() {
+    const { ConfigManager } = require('./config.js');
+    const { getActiveChannelWrapper } = require('./utils.js');
+
+    if (ConfigManager.getSetting('onboarding.settingsHintDismissed') === true) {
+        document.querySelectorAll('.cerb-settings-btn.cerb-onboarding-pulse').forEach(btn => btn.classList.remove('cerb-onboarding-pulse'));
+        const old = document.getElementById('cerbOnboardingHint');
+        if (old) old.remove();
+        return;
+    }
+
+    document.querySelectorAll('.cerb-settings-btn.cerb-onboarding-pulse').forEach(btn => btn.classList.remove('cerb-onboarding-pulse'));
+    const cw = getActiveChannelWrapper();
+    const btn = cw ? cw.querySelector('.usersOnlineTitle .cerb-settings-btn') : null;
+    const rect = btn ? btn.getBoundingClientRect() : null;
+    if (!btn || !rect || rect.width === 0 || rect.height === 0) {
+        const hint = document.getElementById('cerbOnboardingHint');
+        if (hint) hint.style.display = 'none';
+        return;
+    }
+
+    btn.classList.add('cerb-onboarding-pulse');
+
+    let hint = document.getElementById('cerbOnboardingHint');
+    if (!hint) {
+        hint = document.createElement('div');
+        hint.id = 'cerbOnboardingHint';
+        hint.innerHTML = `<div class="cerb-onboarding-arrow"></div><div class="cerb-onboarding-title"></div><div class="cerb-onboarding-body"></div><div class="cerb-onboarding-actions"><button type="button" class="cerb-onboarding-ok"></button></div>`;
+        hint.querySelector('.cerb-onboarding-ok').addEventListener('click', (e) => {
+            e.stopPropagation();
+            dismissSettingsOnboardingHint();
+        });
+        document.body.appendChild(hint);
+    }
+
+    hint.querySelector('.cerb-onboarding-title').textContent = t('onboarding.settingsHintTitle');
+    hint.querySelector('.cerb-onboarding-body').textContent = t('onboarding.settingsHintBody');
+    hint.querySelector('.cerb-onboarding-ok').textContent = t('onboarding.settingsHintOk');
+    hint.style.display = 'block';
+
+    const boxW = hint.offsetWidth || 248;
+    const boxH = hint.offsetHeight || 110;
+    const vw = window.innerWidth || document.documentElement.clientWidth || 800;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 600;
+    const top = Math.round(Math.max(8, Math.min(vh - boxH - 8, rect.bottom + 10)));
+    const left = Math.round(Math.max(8, Math.min(rect.right - boxW + 8, vw - boxW - 8)));
+    hint.style.top = `${top}px`;
+    hint.style.left = `${left}px`;
+
+    const arrow = hint.querySelector('.cerb-onboarding-arrow');
+    if (arrow) {
+        const arrowLeft = Math.round(Math.max(12, Math.min(boxW - 22, (rect.left + rect.width / 2) - left - 5)));
+        arrow.style.left = `${arrowLeft}px`;
+    }
+
+    if (!window._cerbOnboardingResizeBound) {
+        window._cerbOnboardingResizeBound = true;
+        window.addEventListener('resize', () => {
+            if (ConfigManager.getSetting('onboarding.settingsHintDismissed') !== true) {
+                syncSettingsOnboardingHint();
+            }
+        });
+    }
+}
+
 function createSettingsTab() {
     const { ConfigManager } = require('./config.js');
     const tab = document.getElementById('settingsTab');
@@ -3448,40 +3884,40 @@ function createSettingsTab() {
     const createMasterSection = (masterKey, title, childrenId, items) => {
         const enabled = ConfigManager.getSetting(masterKey) === true;
         const headerToggle = `<label class="switch"><input type="checkbox" data-setting="${masterKey}" data-master-for="${childrenId}" ${enabled ? 'checked' : ''}><span class="slider"></span></label>`;
-        const header = `<div class="cerb-card-header"><h4 class="cerb-card-title">${title}</h4>${headerToggle}</div>`;
+        const header = `<div class="cerb-card-header"><h4 class="cerb-card-title">${wrapLabelWithHelp(title, masterKey)}</h4>${headerToggle}</div>`;
         return `<div class="cerb-settings-card">${header}<div id="${childrenId}" class="cerb-section-children ${enabled ? '' : 'cerb-disabled'}">${items}</div></div>`;
     };
 
     const settingToggle = (key, label) => {
         const val = ConfigManager.getSetting(key) === true;
-        return `<label class="modern-toggle" style="cursor: pointer; user-select: none;"><span>${label}</span><span class="switch"><input type="checkbox" data-setting="${key}" ${val ? 'checked' : ''}><span class="slider"></span></span></label>`;
+        return `<label class="modern-toggle" style="cursor: pointer; user-select: none;">${wrapLabelWithHelp(label, key)}<span class="switch"><input type="checkbox" data-setting="${key}" ${val ? 'checked' : ''}><span class="slider"></span></span></label>`;
     };
 
     const settingInput = (key, label, type = "text") => {
         let val = ConfigManager.getSetting(key) ?? '';
         if (type === 'textarea') {
             const displayVal = String(val).replace(/\\n/g, '\n');
-            return `<div class="modern-toggle" style="flex-direction: column; align-items: stretch;"><span style="margin-bottom: 6px;">${label}</span><textarea data-setting="${key}" rows="3" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 6px 8px; border-radius: 6px; outline: none; width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit; font-size: 12px; line-height: 1.4;">${escapeHtml(displayVal)}</textarea></div>`;
+            return `<div class="modern-toggle" style="flex-direction: column; align-items: stretch;"><span style="margin-bottom: 6px;">${wrapLabelWithHelp(label, key)}</span><textarea data-setting="${key}" rows="3" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 6px 8px; border-radius: 6px; outline: none; width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit; font-size: 12px; line-height: 1.4;">${escapeHtml(displayVal)}</textarea></div>`;
         }
-        return `<div class="modern-toggle"><span>${label}</span><input type="${type}" ${type === 'number' ? 'min="1"' : ''} data-setting="${key}" value="${escapeHtml(val)}" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 6px; outline: none; width: 90px; text-align: center; font-size: 12px;"></div>`;
+        return `<div class="modern-toggle">${wrapLabelWithHelp(label, key)}<input type="${type}" ${type === 'number' ? 'min="1"' : ''} data-setting="${key}" value="${escapeHtml(val)}" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 6px; outline: none; width: 90px; text-align: center; font-size: 12px;"></div>`;
     };
 
     const settingSelect = (key, label, options) => {
         const currentVal = ConfigManager.getSetting(key) || options[0].value;
         const optsHtml = options.map(opt => `<option value="${opt.value}" ${currentVal == opt.value ? 'selected' : ''}>${opt.text}</option>`).join('');
-        return `<div class="modern-toggle"><span>${label}</span><select data-setting="${key}" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 6px; outline: none; font-size: 12px; cursor: pointer;">${optsHtml}</select></div>`;
+        return `<div class="modern-toggle">${wrapLabelWithHelp(label, key)}<select data-setting="${key}" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 6px; outline: none; font-size: 12px; cursor: pointer;">${optsHtml}</select></div>`;
     };
 
     const blurToggle = () => {
         const isAll = ConfigManager.getSetting('chatUserInfo.blurMode') === 'all';
-        return `<label class="modern-toggle" style="cursor: pointer; user-select: none;"><span>${t('settings.blurMode')}</span><span class="switch"><input type="checkbox" data-setting="chatUserInfo.blurMode" data-blur-toggle="true" ${isAll ? 'checked' : ''}><span class="slider"></span></span></label>`;
+        return `<label class="modern-toggle" style="cursor: pointer; user-select: none;">${wrapLabelWithHelp(t('settings.blurMode'), 'chatUserInfo.blurMode')}<span class="switch"><input type="checkbox" data-setting="chatUserInfo.blurMode" data-blur-toggle="true" ${isAll ? 'checked' : ''}><span class="slider"></span></span></label>`;
     };
 
     const selectedLang = ConfigManager.getSetting('language') || 'auto';
     const langSelect = `
         <div class="cerb-settings-card">
             <div class="modern-toggle" style="padding: 10px 14px;">
-                <span style="font-weight: 600; color: #fff;">${t('settings.language')}</span>
+                <span style="font-weight: 600; color: #fff;">${wrapLabelWithHelp(t('settings.language'), 'language')}</span>
                 <select id="cerbLangSelect" data-setting="language" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.14); padding: 5px 10px; border-radius: 6px; outline: none; font-size: 12px; cursor: pointer;">
                     <option value="auto" ${selectedLang === 'auto' ? 'selected' : ''}>🌐 ${t('settings.languageAuto') || 'Auto'}</option>
                     <option value="en" ${selectedLang === 'en' ? 'selected' : ''}>🇺🇸 English</option>
@@ -3497,7 +3933,7 @@ function createSettingsTab() {
     const isAudioDisabled = soundPref === 'native' || soundPref === 'silent';
     const customAudioSelect = `
         <div class="modern-toggle" style="flex-direction: column; align-items: stretch;">
-            <span style="margin-bottom: 6px;">${t('settings.challengeSound')}</span>
+            <span style="margin-bottom: 6px;">${wrapLabelWithHelp(t('settings.challengeSound'), 'chatUserInfo.challengeSound')}</span>
             <div style="display: flex; width: 100%;">
                 <select id="cerbAudioSelect" data-setting="chatUserInfo.challengeSound" style="flex: 1; margin-right: 6px; background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 5px 8px; border-radius: 6px; outline: none; font-size: 12px;">
                     <option value="native" ${soundPref === 'native' ? 'selected' : ''}>${t('settings.soundNative')}</option>
@@ -3539,16 +3975,6 @@ function createSettingsTab() {
 
     tab.innerHTML = langSelect +
         autoJoinBlock +
-        createMasterSection('liveQueue.enabled', t('settings.liveQueue'), 'cerbLiveQueueChildren',
-            settingInput('liveQueue.keyword', t('settings.queueKeyword')) +
-            settingInput('liveQueue.limit', t('settings.queueLimit'), 'number') +
-            settingToggle('liveQueue.autoReply', t('settings.queueReply')) +
-            settingToggle('liveQueue.promoEnabled', t('settings.queuePromoEnable')) +
-            settingInput('liveQueue.promoMessage', t('settings.queuePromo'), 'textarea') +
-            settingToggle('liveQueue.streamScoreEnabled', t('settings.queueStreamScore')) +
-            settingToggle('liveQueue.autoResetOffsetOnNewMatch', t('settings.queueAutoResetOffset')) +
-            settingToggle('liveQueue.winnerStaysEnabled', t('settings.queueWinnerStays')) +
-            settingToggle('liveQueue.exportQueueTxt', t('settings.queueExportTxt'))) +
         createMasterSection('rankings.masterEnabled', t('settings.rankingsApi'), 'cerbRankingsChildren',
             settingToggle('rankings.enableElo', t('settings.enableElo')) +
             settingSelect('rankings.defaultFt', t('settings.defaultFt'), [
@@ -3594,7 +4020,7 @@ function createSettingsTab() {
         createMasterSection('ftFilter.enabled', t('settings.ftFilter'), 'cerbFtFilterChildren',
             settingToggle('ftFilter.autoReject', t('settings.autoRejectFt')) +
             `<div class="modern-toggle" style="flex-direction: column; align-items: stretch; padding: 10px 14px;">
-                <span style="font-size: 11px; font-weight: 600; color: #cbd5e1; margin-bottom: 8px;">${t('settings.ftAllowList')}</span>
+                <span style="font-size: 11px; font-weight: 600; color: #cbd5e1; margin-bottom: 8px;">${wrapLabelWithHelp(t('settings.ftAllowList'), 'ftFilter.allowList')}</span>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 8px; gap: 8px;">
                     <label style="display: flex; align-items: center; font-size: 11px; cursor: pointer; color: #f8fafc;">
                         <input type="checkbox" data-setting="ftFilter.allowFt2" style="margin-right: 6px;" ${ConfigManager.getSetting('ftFilter.allowFt2') !== false ? 'checked' : ''}> FT2
@@ -3633,7 +4059,7 @@ function createSettingsTab() {
                 { value: 'custom19', text: t('settings.favSoundCoin') },
                 { value: 'silent', text: t('settings.favSoundSilent') }
             ])) +
-        createSection(t('settings.privacy'), blurToggle() + settingToggle('chatUserInfo.unlockColorThemes', t('settings.unlockThemes'))) +
+        createSection(t('settings.privacy'), settingToggle('chatUserInfo.unlockColorThemes', t('settings.unlockThemes'))) +
         createSection(t('settings.performance'),
             settingToggle('performance.lowPowerOnBlur', t('settings.lowPowerOnBlur')) +
             `<div style="font-size: 11px; color: #94a3b8; opacity: 0.85; margin: 4px 14px 10px 14px; line-height: 1.35;">${t('settings.lowPowerDesc')}</div>`);
@@ -3671,8 +4097,11 @@ function createSettingsTab() {
                     const activeTab = panel.querySelector('.tab.active')?.dataset.tab || 'settings';
                     panel.remove(); createControlPanel();
                     const newPanel = document.getElementById('cerberusPanel');
-                    newPanel.style.top = oldTop; newPanel.style.left = oldLeft; newPanel.style.transform = oldTransform; newPanel.style.display = 'flex';
+                    newPanel.style.top = oldTop; newPanel.style.left = oldLeft; newPanel.style.transform = oldTransform;
+                    if (oldTransform) newPanel.dataset.cerbPositioned = '1';
+                    newPanel.style.display = 'flex';
                     const newTabBtn = newPanel.querySelector(`.tab[data-tab="${activeTab}"]`); if (newTabBtn) newTabBtn.click();
+                    clampFloatingWindow(newPanel, { centerIfUnpositioned: !oldTransform });
                 }
                 hideProfilePopups();
                 if (window.CerberusState) window.CerberusState.lastUIRenderSignature = '';
@@ -3683,7 +4112,7 @@ function createSettingsTab() {
                     if (ConfigManager.getSetting('liveQueue.enabled')) {
                         createQueuePanel();
                         const newQ = document.getElementById('cerberusQueueWindow');
-                        if (newQ && wasQueueOpen) { newQ.style.display = 'flex'; renderQueueList(); }
+                        if (newQ && wasQueueOpen) { newQ.style.display = 'flex'; renderQueueList(); clampFloatingWindow(newQ); }
                     }
                 }
                 const simPanel = document.getElementById('cerberusSimulatorWindow');
@@ -3693,12 +4122,13 @@ function createSettingsTab() {
                     if (ConfigManager.getSetting('rankings.enableSimulator') === true) {
                         createSimulatorPanel();
                         const newSim = document.getElementById('cerberusSimulatorWindow');
-                        if (newSim && wasSimOpen) newSim.style.display = 'flex';
+                        if (newSim && wasSimOpen) { newSim.style.display = 'flex'; clampFloatingWindow(newSim, { centerIfUnpositioned: true }); }
                     }
                 }
                 document.querySelectorAll('.cerb-player-search-input').forEach(inp => { inp.placeholder = t('sidebar.search'); });
                 document.querySelectorAll('.cerb-player-search-clear').forEach(btn => { btn.title = t('sidebar.clearSearch') || 'Clear search'; });
                 document.querySelectorAll('.cerb-settings-btn').forEach(btn => { btn.title = t('btnTitle'); });
+                if (document.getElementById('cerbOnboardingHint')) syncSettingsOnboardingHint();
                 const { RankCache } = require('./api.js');
                 const activeGid = window.CerberusFCADE ? getActiveGameId(window.CerberusFCADE) : null;
                 const remSyncMs = activeGid ? (1800000 - (Date.now() - (RankCache.data[activeGid]?.lastUpdate || 0))) : 0;
@@ -3836,6 +4266,336 @@ function createSettingsTab() {
         });
     }
 
+}
+
+function refreshStreamersTabStatus() {
+    const statusBadge = document.getElementById('cerbStreamersObsStatus');
+    const urlInput = document.getElementById('cerbStreamersObsUrl');
+    const copyBtn = document.getElementById('cerbStreamersObsCopyBtn');
+    const previewBtn = document.getElementById('cerbStreamersObsPreviewBtn');
+    const frameUrlInput = document.getElementById('cerbStreamersFrameUrl');
+    const frameCopyBtn = document.getElementById('cerbStreamersFrameCopyBtn');
+    const framePreviewBtn = document.getElementById('cerbStreamersFramePreviewBtn');
+    if (!statusBadge && !urlInput && !frameUrlInput) return;
+
+    let running = false;
+    let url = '';
+    let frameUrl = '';
+    try {
+        const { ConfigManager } = require('./config.js');
+        if (ConfigManager.getSetting('liveQueue.enabled') === true && ConfigManager.getSetting('liveQueue.obsOverlayEnabled') === true) {
+            const ObsOverlay = require('./obs_overlay.js');
+            running = ObsOverlay.isRunning();
+            url = running ? ObsOverlay.getUrl() : '';
+            frameUrl = running ? ObsOverlay.getFrameUrl() : '';
+        }
+    } catch (_) {}
+
+    if (statusBadge) {
+        statusBadge.textContent = running ? 'Online' : t('queue.obsOffline');
+        statusBadge.classList.toggle('online', running);
+    }
+    if (urlInput && document.activeElement !== urlInput) urlInput.value = url;
+    if (copyBtn) copyBtn.disabled = !running;
+    if (previewBtn) previewBtn.disabled = !running;
+    if (frameUrlInput && document.activeElement !== frameUrlInput) frameUrlInput.value = frameUrl;
+    if (frameCopyBtn) frameCopyBtn.disabled = !running;
+    if (framePreviewBtn) framePreviewBtn.disabled = !running;
+}
+
+function createStreamersTab() {
+    const { ConfigManager } = require('./config.js');
+    const tab = document.getElementById('streamersTab');
+    if (!tab) return;
+
+    const liveEnabled = ConfigManager.getSetting('liveQueue.enabled') === true;
+
+    const createMasterSection = (masterKey, title, childrenId, items) => {
+        const enabled = ConfigManager.getSetting(masterKey) === true;
+        const headerToggle = `<label class="switch"><input type="checkbox" data-setting="${masterKey}" data-master-for="${childrenId}" ${enabled ? 'checked' : ''}><span class="slider"></span></label>`;
+        const header = `<div class="cerb-card-header"><h4 class="cerb-card-title">${wrapLabelWithHelp(title, masterKey)}</h4>${headerToggle}</div>`;
+        return `<div class="cerb-settings-card">${header}<div id="${childrenId}" class="cerb-section-children ${enabled ? '' : 'cerb-disabled'}">${items}</div></div>`;
+    };
+
+    const createCard = (title, items, { liveDep = false, headerExtra = '' } = {}) => {
+        const header = `<div class="cerb-card-header"><h4 class="cerb-card-title">${title}</h4>${headerExtra}</div>`;
+        const depAttr = liveDep ? ' data-live-dep="true"' : '';
+        const disCls = (liveDep && !liveEnabled) ? ' cerb-disabled' : '';
+        return `<div class="cerb-settings-card">${header}<div${depAttr} class="cerb-section-children${disCls}">${items}</div></div>`;
+    };
+
+    const settingToggle = (key, label) => {
+        const val = ConfigManager.getSetting(key) === true;
+        return `<label class="modern-toggle" style="cursor: pointer; user-select: none;">${wrapLabelWithHelp(label, key)}<span class="switch"><input type="checkbox" data-setting="${key}" ${val ? 'checked' : ''}><span class="slider"></span></span></label>`;
+    };
+
+    const settingInput = (key, label, type = 'text', extraAttrs = '') => {
+        const val = ConfigManager.getSetting(key) ?? '';
+        if (type === 'textarea') {
+            const displayVal = String(val).replace(/\\n/g, '\n');
+            return `<div class="modern-toggle" style="flex-direction: column; align-items: stretch;"><span style="margin-bottom: 6px;">${wrapLabelWithHelp(label, key)}</span><textarea data-setting="${key}" rows="3" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 6px 8px; border-radius: 6px; outline: none; width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit; font-size: 12px; line-height: 1.4;">${escapeHtml(displayVal)}</textarea></div>`;
+        }
+        const numAttrs = type === 'number' ? (extraAttrs || 'min="1"') : extraAttrs;
+        const widthPx = type === 'number' ? '90px' : '155px';
+        const align = type === 'number' ? 'center' : 'left';
+        return `<div class="modern-toggle">${wrapLabelWithHelp(label, key)}<input type="${type}" ${numAttrs} data-setting="${key}" value="${escapeHtml(val)}" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 6px; outline: none; width: ${widthPx}; text-align: ${align}; font-size: 12px;"></div>`;
+    };
+
+    const settingSelect = (key, label, options) => {
+        const currentVal = ConfigManager.getSetting(key) || options[0].value;
+        const optsHtml = options.map(opt => `<option value="${opt.value}" ${currentVal == opt.value ? 'selected' : ''}>${opt.text}</option>`).join('');
+        return `<div class="modern-toggle">${wrapLabelWithHelp(label, key)}<select data-setting="${key}" style="background: rgba(14, 18, 26, 0.65); color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 4px 8px; border-radius: 6px; outline: none; font-size: 12px; cursor: pointer;">${optsHtml}</select></div>`;
+    };
+
+    const blurToggle = () => {
+        const isAll = ConfigManager.getSetting('chatUserInfo.blurMode') === 'all';
+        return `<label class="modern-toggle" style="cursor: pointer; user-select: none;">${wrapLabelWithHelp(t('settings.blurMode'), 'chatUserInfo.blurMode')}<span class="switch"><input type="checkbox" data-setting="chatUserInfo.blurMode" data-blur-toggle="true" ${isAll ? 'checked' : ''}><span class="slider"></span></span></label>`;
+    };
+
+    const obsUrlRow = `
+        <div class="modern-toggle" style="flex-direction: column; align-items: stretch;">
+            <div class="q-overlay-row" style="margin-top: 0;">
+                <input type="text" readonly class="q-overlay-url" id="cerbStreamersObsUrl" value="">
+                <button type="button" class="q-obs-act-btn" id="cerbStreamersObsCopyBtn">${t('queue.obsCopyUrl')}</button>
+                <button type="button" class="q-obs-act-btn" id="cerbStreamersObsPreviewBtn">${t('queue.obsPreviewBtn')}</button>
+            </div>
+            <div class="q-overlay-row" style="margin-top: 6px;">
+                <input type="text" readonly class="q-overlay-url" id="cerbStreamersFrameUrl" value="">
+                <button type="button" class="q-obs-act-btn" id="cerbStreamersFrameCopyBtn">${t('queue.obsCopyUrl')}</button>
+                <button type="button" class="q-obs-act-btn" id="cerbStreamersFramePreviewBtn">${t('queue.obsPreviewBtn')}</button>
+            </div>
+        </div>
+    `;
+
+    const midMode = ConfigManager.getSetting('liveQueue.obsFrameMiddleMode') || 'queue';
+    const customSub = ConfigManager.getSetting('liveQueue.obsFrameCustomSubMode') || 'text';
+    const frameCustomGroup = `
+        <div id="cerbFrameCustomGroup" style="display:${midMode === 'custom' ? 'block' : 'none'}; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 4px; padding-top: 4px;">
+            ${settingSelect('liveQueue.obsFrameCustomSubMode', t('settings.frameCustomSubMode'), [
+                { value: 'text', text: t('settings.frameSubText') },
+                { value: 'image', text: t('settings.frameSubImage') },
+                { value: 'cutout', text: t('settings.frameSubCutout') }
+            ])}
+            ${settingInput('liveQueue.obsFrameCustomHeader', t('settings.frameCustomHeader'))}
+            ${settingInput('liveQueue.obsFrameCustomPill', t('settings.frameCustomPill'))}
+            <div id="cerbFrameCustomTextRow" style="display:${customSub === 'text' ? 'block' : 'none'};">
+                ${settingInput('liveQueue.obsFrameCustomText', t('settings.frameCustomText'), 'textarea')}
+            </div>
+            <div id="cerbFrameCustomBannerRow" class="modern-toggle" style="display:${customSub === 'image' ? 'flex' : 'none'};">
+                ${wrapLabelWithHelp(t('settings.frameSubImage'), 'liveQueue.obsFrameBanner')}
+                <div style="display:flex;">
+                    <input type="file" id="cerbFrameBannerFile" accept="image/*" style="display:none;">
+                    <button type="button" class="q-obs-act-btn" id="cerbFrameChooseBannerBtn">${t('settings.frameChooseBanner')}</button>
+                    <button type="button" class="q-obs-act-btn" id="cerbFrameRemoveBannerBtn" style="margin-left:6px;">${t('settings.frameRemoveBanner')}</button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const frameAssetsRow = `
+        <div class="modern-toggle" style="justify-content: flex-end; flex-wrap: wrap;">
+            <input type="file" id="cerbFrameLogoFile" accept="image/*" style="display:none;">
+            <button type="button" class="q-obs-act-btn" id="cerbFrameChooseLogoBtn" style="margin:2px 0 2px 6px;">${t('settings.frameChooseLogo')}</button>
+            <button type="button" class="q-obs-act-btn" id="cerbFrameResetLogoBtn" style="margin:2px 0 2px 6px;">${t('settings.frameResetLogo')}</button>
+            <button type="button" class="q-obs-act-btn" id="cerbFrameOpenAssetsBtn" style="margin:2px 0 2px 6px;">${t('settings.frameOpenAssetsDir')}</button>
+        </div>
+    `;
+
+    tab.innerHTML =
+        createMasterSection('liveQueue.enabled', t('settings.liveQueue'), 'cerbLiveQueueChildren',
+            settingInput('liveQueue.keyword', t('settings.queueKeyword')) +
+            settingInput('liveQueue.limit', t('settings.queueLimit'), 'number') +
+            settingToggle('liveQueue.autoReply', t('settings.queueReply')) +
+            settingToggle('liveQueue.promoEnabled', t('settings.queuePromoEnable')) +
+            settingInput('liveQueue.promoMessage', t('settings.queuePromo'), 'textarea')) +
+        createCard(t('settings.streamersScoreCard'),
+            settingToggle('liveQueue.streamScoreEnabled', t('settings.queueStreamScore')) +
+            settingToggle('liveQueue.autoResetOffsetOnNewMatch', t('settings.queueAutoResetOffset')) +
+            settingToggle('liveQueue.winnerStaysEnabled', t('settings.queueWinnerStays')) +
+            settingToggle('liveQueue.exportQueueTxt', t('settings.queueExportTxt')),
+            { liveDep: true }) +
+        createCard(t('settings.streamersObsCard'),
+            settingToggle('liveQueue.obsOverlayEnabled', t('settings.queueObsOverlay')) +
+            settingSelect('liveQueue.obsOverlayTheme', t('settings.queueObsOverlayTheme'), [
+                { value: 'arcade_cyber', text: t('settings.obsThemeArcadeCyber') },
+                { value: 'evo_broadcast', text: t('settings.obsThemeEvoBroadcast') }
+            ]) +
+            settingInput('liveQueue.obsOverlayPort', t('settings.queueObsOverlayPort'), 'number', 'min="1024" max="65530"') +
+            settingToggle('liveQueue.obsOverlayShowSubbar', t('settings.queueObsOverlaySubbar')) +
+            settingToggle('liveQueue.obsOverlayAutoHide', t('settings.queueObsOverlayAutoHide')) +
+            obsUrlRow,
+            { liveDep: true, headerExtra: `<span class="q-overlay-badge" id="cerbStreamersObsStatus">${t('queue.obsOffline')}</span>` }) +
+        createCard(t('settings.streamersFrameCard'),
+            settingSelect('liveQueue.obsFrameCamRatio', t('settings.frameCamRatio'), [
+                { value: '16:9', text: '16:9 (520×292)' },
+                { value: '4:3', text: '4:3 (520×390)' }
+            ]) +
+            settingSelect('liveQueue.obsFrameMiddleMode', t('settings.frameMiddleMode'), [
+                { value: 'queue', text: t('settings.frameModeQueue') },
+                { value: 'chat', text: t('settings.frameModeChat') },
+                { value: 'custom', text: t('settings.frameModeCustom') }
+            ]) +
+            frameCustomGroup +
+            settingInput('liveQueue.obsFrameCamName', t('settings.frameCamName')) +
+            settingInput('liveQueue.obsFrameBrandTitle', t('settings.frameBrandTitle')) +
+            settingInput('liveQueue.obsFrameBrandSub', t('settings.frameBrandSub')) +
+            settingInput('liveQueue.obsFrameSocial1', t('settings.frameSocial1')) +
+            settingInput('liveQueue.obsFrameSocial2', t('settings.frameSocial2')) +
+            settingInput('liveQueue.obsFrameSocial3', t('settings.frameSocial3')) +
+            settingInput('liveQueue.obsFrameFooterText', t('settings.frameFooterText')) +
+            settingToggle('liveQueue.obsFrameHideLogo', t('settings.frameHideLogo')) +
+            frameAssetsRow,
+            { liveDep: true }) +
+        createCard(t('settings.streamersPrivacyCard'), blurToggle());
+
+    tab.querySelectorAll('input[data-setting], select[data-setting], textarea[data-setting]').forEach(input => {
+        const handleChange = (e) => {
+            const key = e.target.getAttribute('data-setting');
+            let val = e.target.value;
+            if (e.target.dataset.blurToggle) val = e.target.checked ? 'all' : 'none';
+            else if (e.target.type === 'checkbox') val = e.target.checked;
+            else if (e.target.type === 'number') {
+                val = parseInt(e.target.value, 10);
+                if (key === 'liveQueue.obsOverlayPort') {
+                    if (isNaN(val) || val < 1024 || val > 65530) return;
+                } else if (isNaN(val) || val < 1) {
+                    return;
+                }
+            } else if (e.target.tagName === 'TEXTAREA') {
+                if (key === 'liveQueue.promoMessage') {
+                    val = e.target.value.split(String.fromCharCode(10)).slice(0, 3).join(String.fromCharCode(92) + 'n');
+                } else {
+                    val = e.target.value.split(String.fromCharCode(10)).slice(0, 6).join('\n');
+                }
+            }
+
+            ConfigManager.updateSetting(key, val);
+
+            if (key === 'liveQueue.obsFrameMiddleMode') {
+                const grp = document.getElementById('cerbFrameCustomGroup');
+                if (grp) grp.style.display = val === 'custom' ? 'block' : 'none';
+            }
+            if (key === 'liveQueue.obsFrameCustomSubMode') {
+                const txtRow = document.getElementById('cerbFrameCustomTextRow');
+                const imgRow = document.getElementById('cerbFrameCustomBannerRow');
+                if (txtRow) txtRow.style.display = val === 'text' ? 'block' : 'none';
+                if (imgRow) imgRow.style.display = val === 'image' ? 'flex' : 'none';
+            }
+
+            if (key === 'liveQueue.enabled') {
+                const children = document.getElementById('cerbLiveQueueChildren');
+                if (children) children.classList.toggle('cerb-disabled', !val);
+                tab.querySelectorAll('[data-live-dep="true"]').forEach(el => {
+                    el.classList.toggle('cerb-disabled', !val);
+                });
+            }
+            if (key === 'liveQueue.enabled' || key === 'liveQueue.obsOverlayEnabled' || key === 'liveQueue.obsOverlayPort') {
+                setTimeout(refreshStreamersTabStatus, 180);
+            }
+        };
+
+        input.addEventListener('change', handleChange);
+        if (input.type === 'text' || input.type === 'number' || input.tagName === 'TEXTAREA') {
+            let inputDebounce = null;
+            input.addEventListener('input', (e) => {
+                clearTimeout(inputDebounce);
+                inputDebounce = setTimeout(() => handleChange(e), 500);
+            });
+        }
+    });
+
+    tab.querySelectorAll('textarea[data-setting="liveQueue.promoMessage"]').forEach(textarea => {
+        textarea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && textarea.value.split('\n').length >= 3) {
+                e.preventDefault();
+            }
+        });
+        textarea.addEventListener('input', (e) => {
+            const lines = e.target.value.split('\n');
+            if (lines.length > 3) e.target.value = lines.slice(0, 3).join('\n');
+        });
+    });
+
+    const wireUrlControls = (inputId, copyId, previewId, urlGetter, copiedText, origText) => {
+        const inp = document.getElementById(inputId);
+        const cBtn = document.getElementById(copyId);
+        const pBtn = document.getElementById(previewId);
+        if (inp) inp.addEventListener('click', () => { if (inp.value) inp.select(); });
+        if (cBtn) {
+            cBtn.addEventListener('click', () => {
+                let u = '';
+                try { u = urlGetter(); } catch (_) {}
+                if (!u) return;
+                try {
+                    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(u);
+                    else { inp?.select(); document.execCommand('copy'); }
+                } catch (_) {}
+                cBtn.textContent = copiedText;
+                setTimeout(() => { cBtn.textContent = origText; }, 1400);
+            });
+        }
+        if (pBtn) {
+            pBtn.addEventListener('click', () => {
+                let u = '';
+                try { u = urlGetter(); } catch (_) {}
+                if (!u) return;
+                const previewUrl = `${u}?preview=1`;
+                try {
+                    const { shell } = require('electron');
+                    if (shell && typeof shell.openExternal === 'function') {
+                        shell.openExternal(previewUrl);
+                        return;
+                    }
+                } catch (_) {}
+                window.open(previewUrl, '_blank');
+            });
+        }
+    };
+
+    wireUrlControls('cerbStreamersObsUrl', 'cerbStreamersObsCopyBtn', 'cerbStreamersObsPreviewBtn', () => require('./obs_overlay.js').getUrl(), t('queue.obsCopied'), t('queue.obsCopyUrl'));
+    wireUrlControls('cerbStreamersFrameUrl', 'cerbStreamersFrameCopyBtn', 'cerbStreamersFramePreviewBtn', () => require('./obs_overlay.js').getFrameUrl(), t('queue.obsCopied'), t('queue.obsCopyUrl'));
+
+    const bindAssetUpload = (btnId, inputId, kind) => {
+        const btn = document.getElementById(btnId);
+        const inp = document.getElementById(inputId);
+        if (!btn || !inp) return;
+        btn.addEventListener('click', () => inp.click());
+        inp.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const pathMod = require('path');
+            const ext = pathMod.extname(file.name || '') || '.png';
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const buf = Buffer.from(reader.result);
+                    require('./obs_overlay.js').saveCustomAsset(kind, buf, ext);
+                } catch (_) {}
+            };
+            reader.readAsArrayBuffer(file);
+            inp.value = '';
+        });
+    };
+
+    bindAssetUpload('cerbFrameChooseLogoBtn', 'cerbFrameLogoFile', 'logo');
+    bindAssetUpload('cerbFrameChooseBannerBtn', 'cerbFrameBannerFile', 'banner');
+    document.getElementById('cerbFrameResetLogoBtn')?.addEventListener('click', () => {
+        try { require('./obs_overlay.js').deleteCustomAsset('logo'); } catch (_) {}
+    });
+    document.getElementById('cerbFrameRemoveBannerBtn')?.addEventListener('click', () => {
+        try { require('./obs_overlay.js').deleteCustomAsset('banner'); } catch (_) {}
+    });
+    document.getElementById('cerbFrameOpenAssetsBtn')?.addEventListener('click', () => {
+        try {
+            const fs = require('fs');
+            const dir = require('./obs_overlay.js').resolveAssetsDir();
+            fs.mkdirSync(dir, { recursive: true });
+            const { shell } = require('electron');
+            if (shell && typeof shell.openPath === 'function') shell.openPath(dir);
+        } catch (_) {}
+    });
+
+    refreshStreamersTabStatus();
 }
 
 function createAppearanceTab() {
@@ -4077,6 +4837,7 @@ function createAboutTab() {
 
         const updateContainer = document.getElementById('cerbUpdateContainer');
         if (success) {
+            injectUpdateBanners();
             if (isNewerVersion(CerberusData.latestVersion, CURRENT_VERSION)) {
                 updateContainer.innerHTML = renderUpdateAlert();
             } else {
@@ -4090,7 +4851,13 @@ function createAboutTab() {
 
 function createQueuePanel() {
     const { CerberusData, PLAYER_TAG_DEFS } = require('./state.js');
+    const { ConfigManager } = require('./config.js');
+    if (ConfigManager.getSetting('liveQueue.enabled') !== true) return;
     const ObsScore = require('./stream_score.js');
+    const getObsOverlay = () => (
+        ConfigManager.getSetting('liveQueue.enabled') === true &&
+        ConfigManager.getSetting('liveQueue.obsOverlayEnabled') === true
+    ) ? require('./obs_overlay.js') : null;
     if (document.getElementById('cerberusQueueWindow')) return;
     if (window._cerbObsUnsub) { window._cerbObsUnsub(); window._cerbObsUnsub = null; }
     const panel = document.createElement('div'); panel.id = 'cerberusQueueWindow'; panel.style.display = 'none';
@@ -4167,6 +4934,21 @@ function createQueuePanel() {
                 <div class="q-king-actions">
                     <button type="button" class="q-king-reset" id="cerbKingIncBtn">+1</button>
                     <button type="button" class="q-king-reset" id="cerbKingResetBtn" title="${t('queue.resetStreak')}">↺</button>
+                </div>
+            </div>
+            <div class="q-section" id="cerbObsOverlaySection">
+                <div class="q-section-title">
+                    <span>${t('queue.obsOverlaySection')}</span>
+                    <span class="q-overlay-badge" id="cerbObsOverlayStatus">${t('queue.obsOffline')}</span>
+                </div>
+                <div class="q-overlay-row">
+                    <input type="text" readonly class="q-overlay-url" id="cerbObsUrlInput" value="">
+                    <button type="button" class="q-obs-act-btn" id="cerbObsCopyBtn">${t('queue.obsCopyUrl')}</button>
+                    <button type="button" class="q-obs-act-btn" id="cerbObsPreviewBtn">${t('queue.obsPreviewBtn')}</button>
+                </div>
+                <div class="q-overlay-row">
+                    <input type="text" maxlength="16" class="q-name-input" id="cerbObsLabelInput" placeholder="${t('queue.obsLabelPh')}">
+                    <button type="button" class="q-obs-act-btn q-overlay-label-clear" id="cerbObsLabelClearBtn" title="${t('queue.obsResetBtn')}">×</button>
                 </div>
             </div>
         </div>
@@ -4252,6 +5034,13 @@ function createQueuePanel() {
     const obsP2Input = document.getElementById('cerbObsP2Input');
     const obsResumeBtn = document.getElementById('cerbObsResumeBtn');
     const obsMissingWarn = document.getElementById('cerbObsMissingWarn');
+    const obsOverlaySection = document.getElementById('cerbObsOverlaySection');
+    const obsOverlayStatus = document.getElementById('cerbObsOverlayStatus');
+    const obsUrlInput = document.getElementById('cerbObsUrlInput');
+    const obsCopyBtn = document.getElementById('cerbObsCopyBtn');
+    const obsPreviewBtn = document.getElementById('cerbObsPreviewBtn');
+    const obsLabelInput = document.getElementById('cerbObsLabelInput');
+    const obsLabelClearBtn = document.getElementById('cerbObsLabelClearBtn');
     let lastRenderedPlayersKey = '';
 
     const switchQTab = (tabName) => {
@@ -4266,6 +5055,7 @@ function createQueuePanel() {
         if (pQ) pQ.style.display = tabName === 'queue' ? 'flex' : 'none';
         if (pS) pS.style.display = tabName === 'score' ? 'block' : 'none';
         if (tabName === 'score') ObsScore.syncNow();
+        requestAnimationFrame(() => clampFloatingWindow(panel));
     };
 
     panel.querySelectorAll('.q-tab[data-qtab]').forEach(btn => {
@@ -4275,10 +5065,11 @@ function createQueuePanel() {
     const renderObsState = (st) => {
         if (!st || !document.getElementById('cerberusQueueWindow')) return;
 
-        const scoreEnabled = st.streamScoreEnabled !== false;
-        const kingEnabled = st.winnerStaysEnabled !== false;
-        if (tabScoreBtn) tabScoreBtn.style.display = (scoreEnabled || kingEnabled) ? 'flex' : 'none';
-        if (!scoreEnabled && !kingEnabled && window.CerberusState.queueActiveTab === 'score') switchQTab('queue');
+        const scoreEnabled = st.streamScoreEnabled === true;
+        const kingEnabled = st.winnerStaysEnabled === true;
+        const overlayEnabled = ConfigManager.getSetting('liveQueue.obsOverlayEnabled') === true;
+        if (tabScoreBtn) tabScoreBtn.style.display = (scoreEnabled || kingEnabled || overlayEnabled) ? 'flex' : 'none';
+        if (!scoreEnabled && !kingEnabled && !overlayEnabled && window.CerberusState.queueActiveTab === 'score') switchQTab('queue');
         if (miniRibbon) miniRibbon.style.display = (scoreEnabled || kingEnabled) ? 'flex' : 'none';
 
         if (scoreHero) scoreHero.style.display = scoreEnabled ? 'block' : 'none';
@@ -4387,6 +5178,27 @@ function createQueuePanel() {
         }
         obsMissingWarn.style.display = st.dirExists ? 'none' : 'block';
 
+        if (obsOverlaySection) {
+            obsOverlaySection.style.display = overlayEnabled ? 'block' : 'none';
+            const ov = overlayEnabled ? getObsOverlay() : null;
+            const running = Boolean(ov && ov.isRunning());
+            const url = running ? ov.getUrl() : '';
+            if (obsOverlayStatus) {
+                obsOverlayStatus.textContent = running ? 'Online' : t('queue.obsOffline');
+                obsOverlayStatus.classList.toggle('online', running);
+            }
+            if (obsUrlInput && document.activeElement !== obsUrlInput) {
+                obsUrlInput.value = url;
+            }
+            if (obsCopyBtn) obsCopyBtn.disabled = !running;
+            if (obsPreviewBtn) obsPreviewBtn.disabled = !running;
+            if (obsLabelInput && document.activeElement !== obsLabelInput) {
+                const customLbl = ConfigManager.getSetting('liveQueue.obsOverlayCustomLabel') || '';
+                obsLabelInput.value = customLbl;
+                obsLabelInput.classList.toggle('is-custom', Boolean(customLbl));
+            }
+        }
+
         const playersKey = `${st.rawP1Name || ''}|${st.rawP2Name || ''}|${st.p1Name || ''}|${st.p2Name || ''}|${st.winnerStaysEnabled}`;
         if (lastRenderedPlayersKey && lastRenderedPlayersKey !== playersKey) {
             renderQueueList();
@@ -4443,8 +5255,68 @@ function createQueuePanel() {
     document.getElementById('cerbObsResetBtn')?.addEventListener('click', () => ObsScore.resetOffsets());
     obsResumeBtn?.addEventListener('click', () => ObsScore.resumeLastScore());
 
+    if (obsUrlInput) {
+        obsUrlInput.addEventListener('click', () => { if (obsUrlInput.value) obsUrlInput.select(); });
+    }
+    if (obsCopyBtn) {
+        obsCopyBtn.addEventListener('click', () => {
+            const url = getObsOverlay()?.getUrl() || '';
+            if (!url) return;
+            try {
+                if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url);
+                else { obsUrlInput?.select(); document.execCommand('copy'); }
+            } catch (_) {}
+            const prev = t('queue.obsCopyUrl');
+            obsCopyBtn.textContent = t('queue.obsCopied');
+            setTimeout(() => { obsCopyBtn.textContent = prev; }, 1400);
+        });
+    }
+    if (obsPreviewBtn) {
+        obsPreviewBtn.addEventListener('click', () => {
+            const url = getObsOverlay()?.getUrl() || '';
+            if (!url) return;
+            const previewUrl = `${url}?preview=1`;
+            try {
+                const { shell } = require('electron');
+                if (shell && typeof shell.openExternal === 'function') {
+                    shell.openExternal(previewUrl);
+                    return;
+                }
+            } catch (_) {}
+            window.open(previewUrl, '_blank');
+        });
+    }
+    let obsLabelDebounce = null;
+    if (obsLabelInput) {
+        obsLabelInput.addEventListener('input', () => {
+            if (obsLabelDebounce) clearTimeout(obsLabelDebounce);
+            obsLabelDebounce = setTimeout(() => {
+                ConfigManager.updateSetting('liveQueue.obsOverlayCustomLabel', obsLabelInput.value.trim());
+            }, 250);
+        });
+        obsLabelInput.addEventListener('change', () => {
+            if (obsLabelDebounce) { clearTimeout(obsLabelDebounce); obsLabelDebounce = null; }
+            ConfigManager.updateSetting('liveQueue.obsOverlayCustomLabel', obsLabelInput.value.trim());
+        });
+    }
+    if (obsLabelClearBtn) {
+        obsLabelClearBtn.addEventListener('click', () => {
+            if (obsLabelInput) obsLabelInput.value = '';
+            ConfigManager.updateSetting('liveQueue.obsOverlayCustomLabel', '');
+        });
+    }
+
     window._cerbObsUnsub = ObsScore.subscribe(renderObsState);
-    if (!ObsScore.isRunning()) ObsScore.start();
+    const needsScore = ConfigManager.getSetting('liveQueue.streamScoreEnabled') === true ||
+        ConfigManager.getSetting('liveQueue.winnerStaysEnabled') === true ||
+        ConfigManager.getSetting('liveQueue.exportQueueTxt') === true ||
+        ConfigManager.getSetting('liveQueue.obsOverlayEnabled') === true;
+    if (needsScore && !ObsScore.isRunning()) ObsScore.start();
+    const ov = getObsOverlay();
+    if (ov && !ov.isRunning()) {
+        ov.start();
+        setTimeout(() => renderObsState(ObsScore.getState()), 200);
+    }
     renderObsState(ObsScore.getState());
     renderQueueList();
 }
@@ -4452,14 +5324,14 @@ function createQueuePanel() {
 function renderQueueList() {
     const { CerberusData, PLAYER_TAG_DEFS } = require('./state.js');
     const { ConfigManager } = require('./config.js');
-    const StreamScore = require('./stream_score.js');
+    if (ConfigManager.getSetting('liveQueue.enabled') !== true) return;
     const listEl = document.getElementById('cerbQueueList'); const countEl = document.getElementById('cerbQueueCount');
     if (!listEl || !countEl) return;
     listEl.innerHTML = ''; const limit = ConfigManager.getSetting('liveQueue.limit') || 20; countEl.innerText = `(${CerberusData.liveQueue.length}/${limit})`;
     if (CerberusData.liveQueue.length === 0) { listEl.innerHTML = `<div class="q-empty">${t('queue.empty')}</div>`; return; }
 
-    const winnerStays = ConfigManager.getSetting('liveQueue.winnerStaysEnabled') !== false;
-    const st = winnerStays ? StreamScore.getState() : null;
+    const winnerStays = ConfigManager.getSetting('liveQueue.winnerStaysEnabled') === true;
+    const st = winnerStays ? require('./stream_score.js').getState() : null;
     const activeNames = new Set([
         st && st.p1Name ? st.p1Name.trim().toLowerCase() : '',
         st && st.p2Name ? st.p2Name.trim().toLowerCase() : '',
@@ -6056,9 +6928,11 @@ function injectHeaderButtons(FCADE) {
         Object.assign(btn.style, { cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', marginLeft: 'auto', marginRight: '8px', opacity: '0.8', transition: 'opacity 0.2s' });
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            dismissSettingsOnboardingHint();
             const panel = document.getElementById('cerberusPanel');
             if (panel) {
                 panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+                if (panel.style.display === 'flex') clampFloatingWindow(panel, { centerIfUnpositioned: true });
             }
         });
         headerTitle.appendChild(btn);
@@ -6090,6 +6964,8 @@ function injectHeaderButtons(FCADE) {
             setSyncBtnState(existingSyncBtn, isLocked, remainingMs);
         }
     } else if (existingSyncBtn) existingSyncBtn.remove();
+
+    syncSettingsOnboardingHint();
 }
 
 function injectSidebarSearch() {
@@ -6278,7 +7154,7 @@ function injectUIEnhancements() {
                 const panel = document.getElementById('cerberusQueueWindow');
                 if (panel) {
                     panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
-                    if (panel.style.display === 'flex') renderQueueList();
+                    if (panel.style.display === 'flex') { renderQueueList(); clampFloatingWindow(panel); }
                 }
             });
             fabsContainer.appendChild(queueBtn);
@@ -6302,6 +7178,7 @@ function injectUIEnhancements() {
                 const panel = document.getElementById('cerberusSimulatorWindow');
                 if (panel) {
                     panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+                    if (panel.style.display === 'flex') clampFloatingWindow(panel, { centerIfUnpositioned: true });
                 }
             });
             fabsContainer.appendChild(simBtn);
@@ -6316,28 +7193,88 @@ function injectUIEnhancements() {
     updateMotdNotices(chatWrapper);
 }
 
+function injectUpdateBanners(targetChatWrapper) {
+    const { CerberusData } = require('./state.js');
+    const { isNewerVersion, getResolvedLanguage } = require('./utils.js');
+
+    const latestVer = CerberusData.latestVersion;
+    const isActive = Boolean(
+        latestVer &&
+        isNewerVersion(latestVer, CURRENT_VERSION) &&
+        CerberusData.dismissedUpdateVersion !== latestVer
+    );
+
+    const chatWrappers = targetChatWrapper
+        ? [targetChatWrapper]
+        : Array.from(document.querySelectorAll('.chatWrapper'));
+
+    if (!isActive) {
+        if (!targetChatWrapper) {
+            document.querySelectorAll('.cerb-update-banner').forEach(el => el.remove());
+        }
+        chatWrappers.forEach(cw => {
+            if (!cw) return;
+            cw.classList.remove('cerb-has-update-banner');
+            const existing = cw.querySelector('.cerb-update-banner');
+            if (existing) existing.remove();
+        });
+        return;
+    }
+
+    const currentLang = getResolvedLanguage();
+    const dlUrl = isSafeHttpsUrl(CerberusData.downloadUrl) ? CerberusData.downloadUrl.trim() : 'https://cerberus-br.github.io/FightcadePlus';
+    const safeVer = escapeHtml(latestVer);
+    const safeDlUrl = escapeHtml(dlUrl);
+    const safeHomeUrl = escapeHtml('https://cerberus-br.github.io/FightcadePlus');
+    const dismissLabel = escapeHtml(t('motd.dismissUpdate'));
+
+    chatWrappers.forEach(cw => {
+        if (!cw) return;
+        cw.classList.add('cerb-has-update-banner');
+        let banner = cw.querySelector('.cerb-update-banner');
+        if (banner && banner.dataset.version === latestVer && banner.dataset.lang === currentLang) return;
+
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.className = 'cerb-update-banner';
+            cw.insertBefore(banner, cw.firstChild);
+        }
+        banner.dataset.version = latestVer;
+        banner.dataset.lang = currentLang;
+        banner.innerHTML = `
+            <div class="cerb-update-info">
+                <span>\u2B06\uFE0F <b>${escapeHtml(t('motd.updateAvail'))} v${safeVer}</b></span>
+                <a class="cerb-update-link download" href="${safeDlUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('motd.download'))}</a>
+                <a class="cerb-update-link details" href="${safeHomeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('motd.moreDetails'))}</a>
+            </div>
+            <button type="button" class="cerb-update-close" title="${dismissLabel}" aria-label="${dismissLabel}">\u2715</button>
+        `;
+        const closeBtn = banner.querySelector('.cerb-update-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                CerberusData.dismissUpdateVersion(latestVer);
+                injectUpdateBanners();
+            });
+        }
+    });
+}
+
 function updateMotdNotices(chatWrapper, activeGameId) {
     if (!chatWrapper) return;
+    injectUpdateBanners(chatWrapper);
+
     const motdWrapper = chatWrapper.querySelector('.messageWrapper.motd');
     if (!motdWrapper) return;
 
     const { CerberusData, PLAYER_TAG_DEFS } = require('./state.js');
-    const { isNewerVersion, resolveNoticeLocale, getActiveGameId } = require('./utils.js');
+    const { resolveNoticeLocale, getActiveGameId } = require('./utils.js');
     const { ConfigManager } = require('./config.js');
 
     const blocksContainer = motdWrapper.querySelector('.blocksContainer') || motdWrapper;
 
-    // 1. Version Update Notice
-    if (CerberusData.latestVersion && isNewerVersion(CerberusData.latestVersion, CURRENT_VERSION) && motdWrapper.dataset.cerbUpdateAdded !== "true") {
-        const updateNotice = document.createElement('div');
-        updateNotice.className = 'cerb-motd-update-notice';
-        const dlUrl = isSafeHttpsUrl(CerberusData.downloadUrl) ? CerberusData.downloadUrl.trim() : 'https://cerberus-br.github.io/FightcadePlus';
-        updateNotice.innerHTML = `<b>${t('motd.updateAvail')} ${escapeHtml(CerberusData.latestVersion)}</b> <a href="${escapeHtml(dlUrl)}" target="_blank" rel="noopener noreferrer" style="color: #4ade80; text-decoration: underline; margin-left: 10px;">Download</a> <a href="https://cerberus-br.github.io/FightcadePlus" target="_blank" rel="noopener noreferrer" style="color: #a3bffa; text-decoration: underline; margin-left: 10px;">${t('motd.moreDetails')}</a>`;
-        blocksContainer.appendChild(updateNotice);
-        motdWrapper.dataset.cerbUpdateAdded = "true";
-    }
-
-    // 2. Remote Notices from version.json
+    // Remote Notices from version.json
     blocksContainer.querySelectorAll('.cerb-motd-remote-notice').forEach(el => el.remove());
 
     if (Array.isArray(CerberusData.remoteNotices) && CerberusData.remoteNotices.length > 0) {
@@ -6379,8 +7316,9 @@ function onChannelSwitch(FCADE) {
     const { ConfigManager } = require('./config.js');
     const { attachMultiObservers, fullChatScanScoped, updateSidebarScope, updateFilterShield } = require('./chat.js');
 
-    // Hide any open profile popup from the previous channel
+    // Hide any open profile popup or help tooltip from the previous channel
     hideProfilePopups();
+    hideHelpPopover();
 
     // Reset sidebar search to avoid cross-room filter leaking
     window.CerberusState.sidebarSearchTerm = '';
@@ -6415,7 +7353,7 @@ module.exports = {
     injectStyles, createControlPanel, createQueuePanel, renderQueueList, createSimulatorPanel,
     applyReputationStyleChat, applyReputationStyleList, applyReputationStyleMatch,
     addReputationControlsToElement, unlockColorThemes, applyTheme, formatSyncRemaining, setSyncBtnState,
-    injectHeaderButtons, injectSidebarSearch, injectUIEnhancements, updateMotdNotices, onChannelSwitch, createFlagElement,
+    injectHeaderButtons, injectSidebarSearch, injectUIEnhancements, injectUpdateBanners, updateMotdNotices, onChannelSwitch, createFlagElement,
     createPingElement, createRankElement, createPingTextElement, updatePingTextElement, getPingVisualInfo, resolvePingNetType, createStatusElement, createRankBadge, createPositionDeltaElement, createTagDotElement, updateTagDotElement, syncGuardAvatarIndicator,
     getRankBadgeIcon, getRankBadgeText,
     applyDevBadge, createChatTriggerElement, openSelfProfileMenu, openPlayerProfileCard,

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerberus OBS — Arcade Cyber</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Orbitron:wght@700;900&display=swap');
+
+  :root {
+    --p1-neon: #00E5FF;
+    --p1-glow: rgba(0, 229, 255, 0.55);
+    --p2-neon: #FF2A6D;
+    --p2-glow: rgba(255, 42, 109, 0.55);
+    --gold: #FFB800;
+    --gold-glow: rgba(255, 184, 0, 0.55);
+    --obsidian: rgba(8, 12, 22, 0.92);
+    --obsidian-deep: rgba(5, 8, 16, 0.96);
+    --font-ui: 'Chakra Petch', 'Bahnschrift', 'Segoe UI', sans-serif;
+    --font-num: 'Orbitron', 'Chakra Petch', 'Bahnschrift', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-ui);
+    color: #F8FAFC;
+    user-select: none;
+  }
+
+  body.preview-mode {
+    background:
+      radial-gradient(circle at 50% 25%, rgba(0, 229, 255, 0.10), transparent 46%),
+      radial-gradient(circle at 50% 25%, rgba(255, 42, 109, 0.08), transparent 60%),
+      linear-gradient(180deg, #0b101b 0%, #060911 100%);
+  }
+
+  #stage {
+    width: 100%;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  #scoreboard {
+    position: relative;
+    width: min(1240px, 95vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+
+  #scoreboard.hidden-stage {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+
+  .sb-main {
+    position: relative;
+    width: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wing {
+    position: relative;
+    flex: 1 1 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 2px,
+        transparent 2px,
+        transparent 7px
+      ),
+      var(--obsidian);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  }
+
+  .wing-p1 {
+    padding-left: 86px;
+    padding-right: 10px;
+    justify-content: space-between;
+    clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
+    border-top: 2px solid var(--p1-neon);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+    box-shadow:
+      inset 0 10px 18px -12px var(--p1-glow),
+      0 10px 26px rgba(0, 0, 0, 0.6);
+  }
+
+  .wing-p2 {
+    flex-direction: row-reverse;
+    padding-right: 86px;
+    padding-left: 10px;
+    justify-content: space-between;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 18px, 100% 100%, 0 100%);
+    border-top: 2px solid var(--p2-neon);
+    border-bottom: 1px solid rgba(255, 42, 109, 0.28);
+    box-shadow:
+      inset 0 10px 18px -12px var(--p2-glow),
+      0 10px 26px rgba(0, 0, 0, 0.6);
+  }
+
+  .wing.is-winner {
+    border-top-color: var(--gold);
+    border-bottom-color: rgba(255, 184, 0, 0.65);
+    box-shadow:
+      inset 0 12px 24px -10px var(--gold-glow),
+      0 10px 28px rgba(0, 0, 0, 0.65);
+  }
+
+  .rank-ring-wrap {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 76px;
+    height: 76px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+  }
+  .rank-ring-p1 { left: 4px; }
+  .rank-ring-p2 { right: 4px; }
+
+  .rank-ring-wrap video {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    flex: 1;
+  }
+  .wing-p2 .identity {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .flag-badge {
+    width: 30px;
+    height: 21px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.9);
+  }
+  .flag-badge.is-empty {
+    display: none;
+  }
+  .flag-badge img,
+  .flag-badge svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .flag-iso-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #E2E8F0;
+  }
+
+  .player-nick {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #F8FAFC;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 360px;
+  }
+
+  .score-chamber {
+    width: 78px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--obsidian-deep);
+    position: relative;
+  }
+  .wing-p1 .score-chamber {
+    margin-left: 12px;
+    clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+    border-left: 2px solid rgba(0, 229, 255, 0.45);
+    box-shadow: inset 0 0 14px rgba(0, 229, 255, 0.14);
+  }
+  .wing-p2 .score-chamber {
+    margin-right: 12px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+    border-right: 2px solid rgba(255, 42, 109, 0.45);
+    box-shadow: inset 0 0 14px rgba(255, 42, 109, 0.14);
+  }
+
+  .score-num {
+    font-family: var(--font-num);
+    font-size: 34px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: transform 0.18s ease;
+  }
+  .score-num.two-digit {
+    font-size: 30px;
+  }
+  .wing-p1 .score-num {
+    color: #E0FCFF;
+    text-shadow: 0 0 14px var(--p1-glow);
+  }
+  .wing-p2 .score-num {
+    color: #FFE4EC;
+    text-shadow: 0 0 14px var(--p2-glow);
+  }
+  .wing.is-winner .score-num {
+    color: #FFF4CC;
+    text-shadow: 0 0 16px var(--gold-glow);
+  }
+
+  @keyframes scoreBump {
+    0% { transform: scale(1); filter: brightness(1); }
+    35% { transform: scale(1.36); filter: brightness(1.7); }
+    100% { transform: scale(1); filter: brightness(1); }
+  }
+  .score-bump {
+    animation: scoreBump 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .center-core {
+    position: relative;
+    width: 132px;
+    height: 70px;
+    margin: 0 -6px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #161E31 0%, #090D18 100%);
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+  }
+  .center-core::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: linear-gradient(180deg, #12192A 0%, #070B14 100%);
+    clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%, 0 50%);
+    z-index: -1;
+  }
+  .center-core-border {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--p1-neon), var(--gold) 50%, var(--p2-neon));
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+    z-index: -2;
+    opacity: 0.9;
+  }
+
+  .core-brand {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 184, 0, 0.82);
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+  .core-ft {
+    font-family: var(--font-num);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    color: #FFFFFF;
+    text-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
+    line-height: 1;
+    transition: font-size 0.18s ease;
+  }
+  .core-ft.ft-md {
+    font-size: 21px;
+    letter-spacing: 0.04em;
+  }
+  .core-ft.ft-sm {
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+
+  .sb-under {
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 44px;
+    min-height: 30px;
+  }
+
+  .under-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+    min-width: 220px;
+  }
+  .under-p2 {
+    flex-direction: row-reverse;
+  }
+
+  .pips {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pips.pips-compact {
+    gap: 4px;
+  }
+  .pips.pips-compact .pip {
+    width: 12px;
+  }
+  .under-p2 .pips {
+    flex-direction: row-reverse;
+  }
+
+  .pip {
+    width: 16px;
+    height: 6px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transform: skewX(-24deg);
+    transition: all 0.22s ease;
+  }
+  .under-p2 .pip {
+    transform: skewX(24deg);
+  }
+  .pip.filled-p1 {
+    background: var(--p1-neon);
+    border-color: #B8F8FF;
+    box-shadow: 0 0 8px var(--p1-glow);
+  }
+  .pip.filled-p2 {
+    background: var(--p2-neon);
+    border-color: #FFC2D6;
+    box-shadow: 0 0 8px var(--p2-glow);
+  }
+  .pip.filled-win {
+    background: var(--gold);
+    border-color: #FFF0B3;
+    box-shadow: 0 0 10px var(--gold-glow);
+  }
+
+  .ft-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .under-p2 .ft-bar-wrap {
+    flex-direction: row-reverse;
+  }
+  .ft-bar-track {
+    position: relative;
+    width: 128px;
+    height: 8px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transform: skewX(-24deg);
+    overflow: hidden;
+    display: flex;
+  }
+  .under-p2 .ft-bar-track {
+    transform: skewX(24deg);
+  }
+  .ft-bar-track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      transparent calc(25% - 1px), rgba(255, 255, 255, 0.22) 25%, transparent calc(25% + 1px),
+      transparent calc(50% - 1px), rgba(255, 255, 255, 0.22) 50%, transparent calc(50% + 1px),
+      transparent calc(75% - 1px), rgba(255, 255, 255, 0.22) 75%, transparent calc(75% + 1px)
+    );
+  }
+  .ft-bar-fill {
+    height: 100%;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ft-bar-fill.fill-p1 {
+    margin-right: auto;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.72), var(--p1-neon));
+    box-shadow: 0 0 10px var(--p1-glow);
+  }
+  .ft-bar-fill.fill-p2 {
+    margin-left: auto;
+    background: linear-gradient(270deg, rgba(255, 42, 109, 0.72), var(--p2-neon));
+    box-shadow: 0 0 10px var(--p2-glow);
+  }
+  .ft-bar-fill.fill-win {
+    background: linear-gradient(90deg, #FFD24D, var(--gold));
+    box-shadow: 0 0 12px var(--gold-glow);
+  }
+  .ft-bar-pct {
+    font-family: var(--font-num);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .ft-bar-pct.pct-p1 { color: #7DD3FC; }
+  .ft-bar-pct.pct-p2 { color: #FDA4AF; }
+  .ft-bar-pct.pct-win { color: #FDE68A; }
+
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .status-pill.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .status-pill.match-point {
+    background: linear-gradient(90deg, rgba(255, 184, 0, 0.92), rgba(255, 119, 0, 0.92));
+    color: #090D16;
+    box-shadow: 0 0 14px var(--gold-glow);
+  }
+  .status-pill.set-winner {
+    background: linear-gradient(90deg, #FFE066, #FFB800);
+    color: #090D16;
+    box-shadow: 0 0 16px var(--gold-glow);
+  }
+
+  #subbar {
+    position: absolute;
+    left: 50%;
+    top: 2px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 4px 24px;
+    background: rgba(7, 11, 20, 0.92);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+  }
+  #subbar.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+    pointer-events: none;
+  }
+  .sub-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #CBD5E1;
+  }
+  .sub-label { color: #64748B; font-size: 11px; }
+  .sub-val-next { color: var(--p1-neon); }
+  .sub-val-king { color: var(--gold); }
+  .sub-sep {
+    width: 1px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="scoreboard">
+    <div class="sb-main">
+      <div class="wing wing-p1" id="wingP1">
+        <div class="rank-ring-wrap rank-ring-p1">
+          <video id="videoP1" autoplay loop muted playsinline></video>
+        </div>
+        <div class="identity">
+          <div class="flag-badge is-empty" id="flagP1"></div>
+          <div class="player-nick" id="nickP1">P1</div>
+        </div>
+        <div class="score-chamber">
+          <div class="score-num" id="scoreP1">0</div>
+        </div>
+      </div>
+
+      <div class="center-core">
+        <div class="center-core-border"></div>
+        <div class="core-brand">FIGHTCADEPLUS</div>
+        <div class="core-ft" id="ftDisplay">VS</div>
+      </div>
+
+      <div class="wing wing-p2" id="wingP2">
+        <div class="rank-ring-wrap rank-ring-p2">
+          <video id="videoP2" autoplay loop muted playsinline></video>
+        </div>
+        <div class="identity">
+          <div class="flag-badge is-empty" id="flagP2"></div>
+          <div class="player-nick" id="nickP2">P2</div>
+        </div>
+        <div class="score-chamber">
+          <div class="score-num" id="scoreP2">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-under">
+      <div class="under-side under-p1">
+        <div class="pips" id="pipsP1"></div>
+        <div class="status-pill" id="pillP1"></div>
+      </div>
+
+      <div id="subbar" class="hidden">
+        <div class="sub-item" id="subNextWrap">
+          <span class="sub-label" id="subNextLabel">PRÓXIMO:</span>
+          <span class="sub-val-next" id="nextVal">—</span>
+        </div>
+        <div class="sub-sep" id="subSep"></div>
+        <div class="sub-item" id="subKingWrap">
+          <span class="sub-label" id="subKingLabel">CAMPEÃO:</span>
+          <span class="sub-val-king" id="kingVal">—</span>
+        </div>
+      </div>
+
+      <div class="under-side under-p2">
+        <div class="pips" id="pipsP2"></div>
+        <div class="status-pill" id="pillP2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SVG_FLAGS = {
+    BR: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#009B3A"/><polygon points="15,2 28,10.5 15,19 2,10.5" fill="#FFDF00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7,9.8 Q15,8.2 19.3,11.2" stroke="#FFF" stroke-width="0.9" fill="none"/></svg>`,
+    JP: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#FFFFFF"/><circle cx="15" cy="10.5" r="5.5" fill="#BC002D"/></svg>`,
+    US: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#B22234"/><path d="M0,2.5 H30 M0,5.5 H30 M0,8.5 H30 M0,11.5 H30 M0,14.5 H30 M0,17.5 H30" stroke="#FFF" stroke-width="1.5"/><rect width="13" height="11" fill="#3C3B6E"/></svg>`,
+    CL: `<svg viewBox="0 0 30 21"><rect width="30" height="10.5" fill="#FFF"/><rect y="10.5" width="30" height="10.5" fill="#D52B1E"/><rect width="11" height="10.5" fill="#0039A6"/><polygon points="5.5,2.6 6.3,5 8.8,5 6.8,6.4 7.5,8.8 5.5,7.3 3.5,8.8 4.2,6.4 2.2,5 4.7,5" fill="#FFF"/></svg>`,
+    AR: `<svg viewBox="0 0 30 21"><rect width="30" height="7" fill="#74ACDF"/><rect y="7" width="30" height="7" fill="#FFF"/><rect y="14" width="30" height="7" fill="#74ACDF"/><circle cx="15" cy="10.5" r="2.2" fill="#F6B40E"/></svg>`,
+    FR: `<svg viewBox="0 0 30 21"><rect width="10" height="21" fill="#002395"/><rect x="10" width="10" height="21" fill="#FFF"/><rect x="20" width="10" height="21" fill="#ED2939"/></svg>`,
+    KR: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#FFF"/><circle cx="15" cy="10.5" r="4.8" fill="#CD2E3A"/><path d="M10.2,10.5 A4.8,4.8 0 0,0 19.8,10.5 A2.4,2.4 0 0,1 15,10.5 A2.4,2.4 0 0,0 10.2,10.5 Z" fill="#0047A0"/></svg>`,
+    MX: `<svg viewBox="0 0 30 21"><rect width="10" height="21" fill="#006847"/><rect x="10" width="10" height="21" fill="#FFF"/><rect x="20" width="10" height="21" fill="#CE1126"/><circle cx="15" cy="10.5" r="2.2" fill="#8B5A2B"/></svg>`
+  };
+
+  const VALID_RANKS = new Set(['unranked', 'E', 'D', 'C', 'B', 'A', 'S']);
+  const params = new URLSearchParams(location.search);
+  const forcedTheme = params.get('theme');
+  const forceNoSub = params.get('sub') === '0';
+  if (params.get('preview') === '1') {
+    document.body.classList.add('preview-mode');
+  }
+
+  function setVideoRank(el, rank) {
+    const safeRank = VALID_RANKS.has(rank) ? rank : 'unranked';
+    if (el.dataset.rank !== safeRank) {
+      el.dataset.rank = safeRank;
+      el.src = `/vortex_ring/rank_${safeRank}_vortex_ring.webm`;
+      el.load();
+      el.play().catch(() => {});
+    }
+  }
+
+  function setFlag(el, flagCode) {
+    const code = String(flagCode || '').trim().toUpperCase();
+    if (!code) {
+      el.dataset.code = '';
+      el.classList.add('is-empty');
+      el.innerHTML = '';
+      return;
+    }
+    if (el.dataset.code === code) return;
+    el.dataset.code = code;
+    el.classList.remove('is-empty');
+    el.innerHTML = '';
+
+    const img = document.createElement('img');
+    img.alt = code;
+    img.src = `/flags/${code.toLowerCase()}.png`;
+    img.onerror = () => {
+      if (SVG_FLAGS[code]) {
+        el.innerHTML = SVG_FLAGS[code];
+      } else {
+        el.innerHTML = `<span class="flag-iso-pill">${code}</span>`;
+      }
+    };
+    el.appendChild(img);
+  }
+
+  function triggerBump(el) {
+    el.classList.remove('score-bump');
+    void el.offsetWidth;
+    el.classList.add('score-bump');
+  }
+
+  function renderPips(containerId, score, ft, side, isWinner) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    el.classList.remove('pips-compact');
+    if (!ft || ft <= 0) return;
+
+    if (ft <= 10) {
+      if (ft > 5) el.classList.add('pips-compact');
+      for (let i = 0; i < ft; i++) {
+        const pip = document.createElement('div');
+        pip.className = 'pip';
+        if (i < score) {
+          pip.classList.add(isWinner ? 'filled-win' : (side === 1 ? 'filled-p1' : 'filled-p2'));
+        }
+        el.appendChild(pip);
+      }
+      return;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ft-bar-wrap';
+
+    const track = document.createElement('div');
+    track.className = 'ft-bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = 'ft-bar-fill ' + (isWinner ? 'fill-win' : (side === 1 ? 'fill-p1' : 'fill-p2'));
+    const pct = Math.max(0, Math.min(100, (score / ft) * 100));
+    fill.style.width = `${pct.toFixed(1)}%`;
+    track.appendChild(fill);
+
+    const label = document.createElement('span');
+    label.className = 'ft-bar-pct ' + (isWinner ? 'pct-win' : (side === 1 ? 'pct-p1' : 'pct-p2'));
+    label.textContent = `${score}/${ft}`;
+
+    wrap.appendChild(track);
+    wrap.appendChild(label);
+    el.appendChild(wrap);
+  }
+
+  let prevScore1 = null;
+  let prevScore2 = null;
+
+  function applyState(st) {
+    if (!st || !st.p1 || !st.p2) return;
+    if (!forcedTheme && st.theme && st.theme !== 'arcade_cyber') {
+      location.reload();
+      return;
+    }
+
+    const s1 = Number(st.p1.score) || 0;
+    const s2 = Number(st.p2.score) || 0;
+    const ft = Number(st.ft) || 0;
+    const labels = st.labels || {};
+
+    document.getElementById('nickP1').textContent = st.p1.name || 'P1';
+    document.getElementById('nickP2').textContent = st.p2.name || 'P2';
+    setFlag(document.getElementById('flagP1'), st.p1.flag);
+    setFlag(document.getElementById('flagP2'), st.p2.flag);
+
+    setVideoRank(document.getElementById('videoP1'), st.p1.rank);
+    setVideoRank(document.getElementById('videoP2'), st.p2.rank);
+
+    const s1El = document.getElementById('scoreP1');
+    const s2El = document.getElementById('scoreP2');
+    s1El.classList.toggle('two-digit', s1 >= 10);
+    s2El.classList.toggle('two-digit', s2 >= 10);
+
+    if (prevScore1 !== null && prevScore1 !== s1) triggerBump(s1El);
+    if (prevScore2 !== null && prevScore2 !== s2) triggerBump(s2El);
+    s1El.textContent = String(s1);
+    s2El.textContent = String(s2);
+    prevScore1 = s1;
+    prevScore2 = s2;
+
+    const customLbl = String(st.customLabel || '').trim();
+    const ftText = customLbl ? customLbl.toUpperCase() : (st.vsDisplay || (ft > 0 ? `FT${ft}` : 'VS'));
+    const ftEl = document.getElementById('ftDisplay');
+    ftEl.textContent = ftText;
+    ftEl.classList.toggle('ft-md', ftText.length >= 4 && ftText.length <= 5);
+    ftEl.classList.toggle('ft-sm', ftText.length >= 6);
+
+    const p1Win = st.winnerSide === 'p1';
+    const p2Win = st.winnerSide === 'p2';
+    const p1Mp = st.matchPointSide === 'p1' || st.matchPointSide === 'both';
+    const p2Mp = st.matchPointSide === 'p2' || st.matchPointSide === 'both';
+
+    document.getElementById('wingP1').classList.toggle('is-winner', p1Win);
+    document.getElementById('wingP2').classList.toggle('is-winner', p2Win);
+
+    renderPips('pipsP1', s1, ft, 1, p1Win);
+    renderPips('pipsP2', s2, ft, 2, p2Win);
+
+    const mpText = labels.matchPoint || 'MATCH POINT';
+    const winText = labels.setWinner || 'SET WINNER';
+
+    const pill1 = document.getElementById('pillP1');
+    const pill2 = document.getElementById('pillP2');
+    pill1.className = 'status-pill' + (p1Win ? ' visible set-winner' : (p1Mp ? ' visible match-point' : ''));
+    pill1.textContent = p1Win ? `★ ${winText}` : (p1Mp ? `⚡ ${mpText}` : '');
+
+    pill2.className = 'status-pill' + (p2Win ? ' visible set-winner' : (p2Mp ? ' visible match-point' : ''));
+    pill2.textContent = p2Win ? `★ ${winText}` : (p2Mp ? `⚡ ${mpText}` : '');
+
+    const nextStr = String(st.nextPlayer || '').trim();
+    const kingStr = String(st.kingName || '').trim();
+    const streak = Number(st.kingStreak) || 0;
+
+    document.getElementById('subNextLabel').textContent = `${labels.next || 'PRÓXIMO'}:`;
+    document.getElementById('subKingLabel').textContent = `${labels.champ || 'CAMPEÃO'}:`;
+    document.getElementById('nextVal').textContent = nextStr || '—';
+    document.getElementById('kingVal').textContent = kingStr ? `👑 ${kingStr} (${streak}W)` : '—';
+
+    const hasNext = Boolean(nextStr);
+    const hasKing = Boolean(kingStr);
+    document.getElementById('subNextWrap').style.display = hasNext ? 'flex' : 'none';
+    document.getElementById('subKingWrap').style.display = hasKing ? 'flex' : 'none';
+    document.getElementById('subSep').style.display = (hasNext && hasKing) ? 'block' : 'none';
+
+    const showSub = !forceNoSub && st.showSubbar !== false && (hasNext || hasKing);
+    document.getElementById('subbar').classList.toggle('hidden', !showSub);
+    document.getElementById('scoreboard').classList.toggle('hidden-stage', st.visible === false);
+  }
+
+  let es = null;
+  let retryTimer = null;
+
+  function fetchInitialState() {
+    fetch('/state', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data) applyState(data); })
+      .catch(() => {});
+  }
+
+  function connectSSE() {
+    if (es) { try { es.close(); } catch (_) {} }
+    es = new EventSource('/events');
+    es.onmessage = (evt) => {
+      try {
+        applyState(JSON.parse(evt.data));
+      } catch (_) {}
+    };
+    es.onerror = () => {
+      try { es.close(); } catch (_) {}
+      es = null;
+      if (!retryTimer) {
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          fetchInitialState();
+          connectSSE();
+        }, 2000);
+      }
+    };
+  }
+
+  fetchInitialState();
+  connectSSE();
+</script>
+</body>
+</html>

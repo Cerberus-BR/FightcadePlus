@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerberus OBS — EVO Broadcast</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Rajdhani:wght@600;700&display=swap');
+
+  :root {
+    --p1-cobalt: #2563EB;
+    --p1-cobalt-dark: #1D4ED8;
+    --p1-accent: #60A5FA;
+    --p2-crimson: #DC2626;
+    --p2-crimson-dark: #B91C1C;
+    --p2-accent: #F87171;
+    --champ-gold: #F5B430;
+    --champ-gold-dark: #D97706;
+    --font-ui: 'Barlow Condensed', 'Rajdhani', 'Bahnschrift', 'Segoe UI', sans-serif;
+    --font-num: 'Barlow Condensed', 'Bahnschrift', 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-ui);
+    color: #F8FAFC;
+    user-select: none;
+  }
+
+  body.preview-mode {
+    background:
+      radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.14), transparent 48%),
+      radial-gradient(circle at 50% 25%, rgba(220, 38, 38, 0.12), transparent 64%),
+      linear-gradient(180deg, #0c1018 0%, #06080d 100%);
+  }
+
+  #stage {
+    width: 100%;
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  #scoreboard {
+    position: relative;
+    width: min(1240px, 95vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+
+  #scoreboard.hidden-stage {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+
+  /* Main Broadcast Monolith */
+  .sb-main {
+    position: relative;
+    width: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wing {
+    position: relative;
+    flex: 1 1 0;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, rgba(18, 22, 31, 0.96) 0%, rgba(10, 13, 19, 0.96) 100%);
+    border-top: 2px solid rgba(245, 180, 48, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68);
+  }
+
+  .wing-p1 {
+    padding-left: 86px;
+    padding-right: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+  }
+
+  .wing-p2 {
+    flex-direction: row-reverse;
+    padding-right: 86px;
+    padding-left: 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+
+  .wing.is-winner {
+    border-top-color: #FBBF24;
+    border-bottom-color: rgba(245, 180, 48, 0.55);
+  }
+
+  /* Sculpted Championship Crest Socket + Video */
+  .rank-socket {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 78px;
+    height: 78px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.85));
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rank-socket-p1 { left: 4px; }
+  .rank-socket-p2 { right: 4px; }
+
+  .rank-socket video {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Identity */
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+    padding: 0 12px 0 4px;
+  }
+  .wing-p2 .identity {
+    flex-direction: row-reverse;
+    text-align: right;
+    padding: 0 4px 0 12px;
+  }
+
+  .flag-badge {
+    width: 30px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.92);
+  }
+  .flag-badge.is-empty { display: none; }
+  .flag-badge img, .flag-badge svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .flag-iso-pill { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #E2E8F0; }
+
+  .player-nick {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #F8FAFC;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 370px;
+  }
+
+  /* Solid High-Contrast Broadcast Score Tiles */
+  .score-tile {
+    width: 72px;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .wing-p1 .score-tile {
+    background: linear-gradient(180deg, var(--p1-cobalt) 0%, var(--p1-cobalt-dark) 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .wing-p2 .score-tile {
+    background: linear-gradient(180deg, var(--p2-crimson) 0%, var(--p2-crimson-dark) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .wing.is-winner .score-tile {
+    background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+  }
+
+  .score-num {
+    font-family: var(--font-num);
+    font-size: 36px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: #FFFFFF;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  }
+  .score-num.two-digit { font-size: 31px; }
+  .wing.is-winner .score-num {
+    color: #0B0F17;
+    text-shadow: none;
+  }
+
+  @keyframes scoreBump {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+  .score-bump {
+    animation: scoreBump 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Center Championship Crest */
+  .center-crest {
+    position: relative;
+    width: 118px;
+    height: 68px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #1E2432 0%, #0D1119 100%);
+    border-top: 3px solid var(--champ-gold);
+    border-bottom: 3px solid var(--champ-gold);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+  }
+
+  .crest-brand {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: rgba(245, 180, 48, 0.88);
+    text-transform: uppercase;
+    margin-bottom: 1px;
+  }
+  .crest-ft {
+    font-family: var(--font-num);
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .crest-ft.ft-md { font-size: 21px; letter-spacing: 0.04em; }
+  .crest-ft.ft-sm { font-size: 16px; letter-spacing: 0.03em; }
+
+  /* Under-Bar Progress & Pills */
+  .sb-under {
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 44px;
+    min-height: 30px;
+  }
+
+  .under-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 5px;
+    min-width: 220px;
+  }
+  .under-p2 { flex-direction: row-reverse; }
+
+  .pips {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .under-p2 .pips { flex-direction: row-reverse; }
+
+  .pip {
+    width: 15px;
+    height: 5px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1px;
+    transition: all 0.2s ease;
+  }
+  .pips.pips-compact .pip { width: 12px; }
+  .pip.filled-p1 { background: #3B82F6; border-color: #93C5FD; }
+  .pip.filled-p2 { background: #EF4444; border-color: #FCA5A5; }
+  .pip.filled-win { background: #F5B430; border-color: #FDE68A; }
+
+  .ft-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .under-p2 .ft-bar-wrap { flex-direction: row-reverse; }
+  .ft-bar-track {
+    position: relative;
+    width: 128px;
+    height: 7px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+  }
+  .ft-bar-track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      transparent calc(25% - 1px), rgba(255, 255, 255, 0.22) 25%, transparent calc(25% + 1px),
+      transparent calc(50% - 1px), rgba(255, 255, 255, 0.22) 50%, transparent calc(50% + 1px),
+      transparent calc(75% - 1px), rgba(255, 255, 255, 0.22) 75%, transparent calc(75% + 1px)
+    );
+  }
+  .ft-bar-fill {
+    height: 100%;
+    transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ft-bar-fill.fill-p1 { margin-right: auto; background: #3B82F6; }
+  .ft-bar-fill.fill-p2 { margin-left: auto; background: #EF4444; }
+  .ft-bar-fill.fill-win { background: #F5B430; }
+  .ft-bar-pct {
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .ft-bar-pct.pct-p1 { color: #93C5FD; }
+  .ft-bar-pct.pct-p2 { color: #FCA5A5; }
+  .ft-bar-pct.pct-win { color: #FDE68A; }
+
+  .status-pill {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .status-pill.visible { opacity: 1; transform: translateY(0); }
+  .status-pill.match-point {
+    background: #F59E0B;
+    color: #0B0F17;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+  .status-pill.set-winner {
+    background: #FBBF24;
+    color: #0B0F17;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.45);
+  }
+
+  /* Centered Ticker Pill */
+  #subbar {
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 3px 20px;
+    background: rgba(11, 14, 21, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: none;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    white-space: nowrap;
+  }
+  #subbar.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+    pointer-events: none;
+  }
+  .sub-item { display: flex; align-items: center; gap: 6px; color: #E2E8F0; }
+  .sub-label { color: #94A3B8; font-size: 11px; }
+  .sub-val-next { color: #93C5FD; }
+  .sub-val-king { color: #FBBF24; }
+  .sub-sep { width: 1px; height: 12px; background: rgba(255, 255, 255, 0.16); }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="scoreboard">
+    <div class="sb-main">
+      <div class="wing wing-p1" id="wingP1">
+        <div class="rank-socket rank-socket-p1">
+          <video id="videoP1" autoplay loop muted playsinline></video>
+        </div>
+        <div class="identity">
+          <div class="flag-badge is-empty" id="flagP1"></div>
+          <div class="player-nick" id="nickP1">P1</div>
+        </div>
+        <div class="score-tile">
+          <div class="score-num" id="scoreP1">0</div>
+        </div>
+      </div>
+
+      <div class="center-crest">
+        <div class="crest-brand">FIGHTCADEPLUS</div>
+        <div class="crest-ft" id="ftDisplay">VS</div>
+      </div>
+
+      <div class="wing wing-p2" id="wingP2">
+        <div class="rank-socket rank-socket-p2">
+          <video id="videoP2" autoplay loop muted playsinline></video>
+        </div>
+        <div class="identity">
+          <div class="flag-badge is-empty" id="flagP2"></div>
+          <div class="player-nick" id="nickP2">P2</div>
+        </div>
+        <div class="score-tile">
+          <div class="score-num" id="scoreP2">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-under">
+      <div class="under-side under-p1">
+        <div class="pips" id="pipsP1"></div>
+        <div class="status-pill" id="pillP1"></div>
+      </div>
+
+      <div id="subbar" class="hidden">
+        <div class="sub-item" id="subNextWrap">
+          <span class="sub-label" id="subNextLabel">PRÓXIMO:</span>
+          <span class="sub-val-next" id="nextVal">—</span>
+        </div>
+        <div class="sub-sep" id="subSep"></div>
+        <div class="sub-item" id="subKingWrap">
+          <span class="sub-label" id="subKingLabel">CAMPEÃO:</span>
+          <span class="sub-val-king" id="kingVal">—</span>
+        </div>
+      </div>
+
+      <div class="under-side under-p2">
+        <div class="pips" id="pipsP2"></div>
+        <div class="status-pill" id="pillP2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SVG_FLAGS = {
+    BR: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#009B3A"/><polygon points="15,2 28,10.5 15,19 2,10.5" fill="#FFDF00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7,9.8 Q15,8.2 19.3,11.2" stroke="#FFF" stroke-width="0.9" fill="none"/></svg>`,
+    JP: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#FFFFFF"/><circle cx="15" cy="10.5" r="5.5" fill="#BC002D"/></svg>`,
+    US: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#B22234"/><path d="M0,2.5 H30 M0,5.5 H30 M0,8.5 H30 M0,11.5 H30 M0,14.5 H30 M0,17.5 H30" stroke="#FFF" stroke-width="1.5"/><rect width="13" height="11" fill="#3C3B6E"/></svg>`,
+    CL: `<svg viewBox="0 0 30 21"><rect width="30" height="10.5" fill="#FFF"/><rect y="10.5" width="30" height="10.5" fill="#D52B1E"/><rect width="11" height="10.5" fill="#0039A6"/><polygon points="5.5,2.6 6.3,5 8.8,5 6.8,6.4 7.5,8.8 5.5,7.3 3.5,8.8 4.2,6.4 2.2,5 4.7,5" fill="#FFF"/></svg>`,
+    AR: `<svg viewBox="0 0 30 21"><rect width="30" height="7" fill="#74ACDF"/><rect y="7" width="30" height="7" fill="#FFF"/><rect y="14" width="30" height="7" fill="#74ACDF"/><circle cx="15" cy="10.5" r="2.2" fill="#F6B40E"/></svg>`,
+    FR: `<svg viewBox="0 0 30 21"><rect width="10" height="21" fill="#002395"/><rect x="10" width="10" height="21" fill="#FFF"/><rect x="20" width="10" height="21" fill="#ED2939"/></svg>`,
+    KR: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#FFF"/><circle cx="15" cy="10.5" r="4.8" fill="#CD2E3A"/><path d="M10.2,10.5 A4.8,4.8 0 0,0 19.8,10.5 A2.4,2.4 0 0,1 15,10.5 A2.4,2.4 0 0,0 10.2,10.5 Z" fill="#0047A0"/></svg>`,
+    MX: `<svg viewBox="0 0 30 21"><rect width="10" height="21" fill="#006847"/><rect x="10" width="10" height="21" fill="#FFF"/><rect x="20" width="10" height="21" fill="#CE1126"/><circle cx="15" cy="10.5" r="2.2" fill="#8B5A2B"/></svg>`
+  };
+
+  const VALID_RANKS = new Set(['unranked', 'E', 'D', 'C', 'B', 'A', 'S']);
+  const params = new URLSearchParams(location.search);
+  const forcedTheme = params.get('theme');
+  const forceNoSub = params.get('sub') === '0';
+  if (params.get('preview') === '1') {
+    document.body.classList.add('preview-mode');
+  }
+
+  function setVideoRank(el, rank) {
+    const safeRank = VALID_RANKS.has(rank) ? rank : 'unranked';
+    if (el.dataset.rank !== safeRank) {
+      el.dataset.rank = safeRank;
+      el.src = `/championship_crest/rank_${safeRank}_crest.webm`;
+      el.load();
+      el.play().catch(() => {});
+    }
+  }
+
+  function setFlag(el, flagCode) {
+    const code = String(flagCode || '').trim().toUpperCase();
+    if (!code) {
+      el.dataset.code = '';
+      el.classList.add('is-empty');
+      el.innerHTML = '';
+      return;
+    }
+    if (el.dataset.code === code) return;
+    el.dataset.code = code;
+    el.classList.remove('is-empty');
+    el.innerHTML = '';
+
+    const img = document.createElement('img');
+    img.alt = code;
+    img.src = `/flags/${code.toLowerCase()}.png`;
+    img.onerror = () => {
+      if (SVG_FLAGS[code]) {
+        el.innerHTML = SVG_FLAGS[code];
+      } else {
+        el.innerHTML = `<span class="flag-iso-pill">${code}</span>`;
+      }
+    };
+    el.appendChild(img);
+  }
+
+  function triggerBump(el) {
+    el.classList.remove('score-bump');
+    void el.offsetWidth;
+    el.classList.add('score-bump');
+  }
+
+  function renderPips(containerId, score, ft, side, isWinner) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    el.classList.remove('pips-compact');
+    if (!ft || ft <= 0) return;
+
+    if (ft <= 10) {
+      if (ft > 5) el.classList.add('pips-compact');
+      for (let i = 0; i < ft; i++) {
+        const pip = document.createElement('div');
+        pip.className = 'pip';
+        if (i < score) {
+          pip.classList.add(isWinner ? 'filled-win' : (side === 1 ? 'filled-p1' : 'filled-p2'));
+        }
+        el.appendChild(pip);
+      }
+      return;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ft-bar-wrap';
+
+    const track = document.createElement('div');
+    track.className = 'ft-bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = 'ft-bar-fill ' + (isWinner ? 'fill-win' : (side === 1 ? 'fill-p1' : 'fill-p2'));
+    const pct = Math.max(0, Math.min(100, (score / ft) * 100));
+    fill.style.width = `${pct.toFixed(1)}%`;
+    track.appendChild(fill);
+
+    const label = document.createElement('span');
+    label.className = 'ft-bar-pct ' + (isWinner ? 'pct-win' : (side === 1 ? 'pct-p1' : 'pct-p2'));
+    label.textContent = `${score}/${ft}`;
+
+    wrap.appendChild(track);
+    wrap.appendChild(label);
+    el.appendChild(wrap);
+  }
+
+  let prevScore1 = null;
+  let prevScore2 = null;
+
+  function applyState(st) {
+    if (!st || !st.p1 || !st.p2) return;
+    if (!forcedTheme && st.theme && st.theme !== 'evo_broadcast') {
+      location.reload();
+      return;
+    }
+
+    const s1 = Number(st.p1.score) || 0;
+    const s2 = Number(st.p2.score) || 0;
+    const ft = Number(st.ft) || 0;
+    const labels = st.labels || {};
+
+    document.getElementById('nickP1').textContent = st.p1.name || 'P1';
+    document.getElementById('nickP2').textContent = st.p2.name || 'P2';
+    setFlag(document.getElementById('flagP1'), st.p1.flag);
+    setFlag(document.getElementById('flagP2'), st.p2.flag);
+
+    setVideoRank(document.getElementById('videoP1'), st.p1.rank);
+    setVideoRank(document.getElementById('videoP2'), st.p2.rank);
+
+    const s1El = document.getElementById('scoreP1');
+    const s2El = document.getElementById('scoreP2');
+    s1El.classList.toggle('two-digit', s1 >= 10);
+    s2El.classList.toggle('two-digit', s2 >= 10);
+
+    if (prevScore1 !== null && prevScore1 !== s1) triggerBump(s1El);
+    if (prevScore2 !== null && prevScore2 !== s2) triggerBump(s2El);
+    s1El.textContent = String(s1);
+    s2El.textContent = String(s2);
+    prevScore1 = s1;
+    prevScore2 = s2;
+
+    const customLbl = String(st.customLabel || '').trim();
+    const ftText = customLbl ? customLbl.toUpperCase() : (st.vsDisplay || (ft > 0 ? `FT${ft}` : 'VS'));
+    const ftEl = document.getElementById('ftDisplay');
+    ftEl.textContent = ftText;
+    ftEl.classList.toggle('ft-md', ftText.length >= 4 && ftText.length <= 5);
+    ftEl.classList.toggle('ft-sm', ftText.length >= 6);
+
+    const p1Win = st.winnerSide === 'p1';
+    const p2Win = st.winnerSide === 'p2';
+    const p1Mp = st.matchPointSide === 'p1' || st.matchPointSide === 'both';
+    const p2Mp = st.matchPointSide === 'p2' || st.matchPointSide === 'both';
+
+    document.getElementById('wingP1').classList.toggle('is-winner', p1Win);
+    document.getElementById('wingP2').classList.toggle('is-winner', p2Win);
+
+    renderPips('pipsP1', s1, ft, 1, p1Win);
+    renderPips('pipsP2', s2, ft, 2, p2Win);
+
+    const mpText = labels.matchPoint || 'MATCH POINT';
+    const winText = labels.setWinner || 'SET WINNER';
+
+    const pill1 = document.getElementById('pillP1');
+    const pill2 = document.getElementById('pillP2');
+    pill1.className = 'status-pill' + (p1Win ? ' visible set-winner' : (p1Mp ? ' visible match-point' : ''));
+    pill1.textContent = p1Win ? `★ ${winText}` : (p1Mp ? `⚡ ${mpText}` : '');
+
+    pill2.className = 'status-pill' + (p2Win ? ' visible set-winner' : (p2Mp ? ' visible match-point' : ''));
+    pill2.textContent = p2Win ? `★ ${winText}` : (p2Mp ? `⚡ ${mpText}` : '');
+
+    const nextStr = String(st.nextPlayer || '').trim();
+    const kingStr = String(st.kingName || '').trim();
+    const streak = Number(st.kingStreak) || 0;
+
+    document.getElementById('subNextLabel').textContent = `${labels.next || 'PRÓXIMO'}:`;
+    document.getElementById('subKingLabel').textContent = `${labels.champ || 'CAMPEÃO'}:`;
+    document.getElementById('nextVal').textContent = nextStr || '—';
+    document.getElementById('kingVal').textContent = kingStr ? `👑 ${kingStr} (${streak}W)` : '—';
+
+    const hasNext = Boolean(nextStr);
+    const hasKing = Boolean(kingStr);
+    document.getElementById('subNextWrap').style.display = hasNext ? 'flex' : 'none';
+    document.getElementById('subKingWrap').style.display = hasKing ? 'flex' : 'none';
+    document.getElementById('subSep').style.display = (hasNext && hasKing) ? 'block' : 'none';
+
+    const showSub = !forceNoSub && st.showSubbar !== false && (hasNext || hasKing);
+    document.getElementById('subbar').classList.toggle('hidden', !showSub);
+    document.getElementById('scoreboard').classList.toggle('hidden-stage', st.visible === false);
+  }
+
+  let es = null;
+  let retryTimer = null;
+
+  function fetchInitialState() {
+    fetch('/state', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data) applyState(data); })
+      .catch(() => {});
+  }
+
+  function connectSSE() {
+    if (es) { try { es.close(); } catch (_) {} }
+    es = new EventSource('/events');
+    es.onmessage = (evt) => {
+      try {
+        applyState(JSON.parse(evt.data));
+      } catch (_) {}
+    };
+    es.onerror = () => {
+      try { es.close(); } catch (_) {}
+      es = null;
+      if (!retryTimer) {
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          fetchInitialState();
+          connectSSE();
+        }, 2000);
+      }
+    };
+  }
+
+  fetchInitialState();
+  connectSSE();
+</script>
+</body>
+</html>

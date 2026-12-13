@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FightcadePlus OBS — Frame Completo 1920×1080</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;900&display=swap');
+
+  :root {
+    --font-ui: 'Barlow Condensed', 'Chakra Petch', 'Bahnschrift', 'Segoe UI', sans-serif;
+    --font-cyber: 'Chakra Petch', 'Bahnschrift', 'Segoe UI', sans-serif;
+    --font-num: 'Orbitron', 'Barlow Condensed', 'Bahnschrift', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-ui);
+    color: #F8FAFC;
+    user-select: none;
+  }
+
+  body.preview-mode {
+    background: #05070c;
+  }
+  body:not(.preview-mode) #simUnderlay {
+    display: none !important;
+  }
+
+  #viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #canvas1080 {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    flex-shrink: 0;
+    transform-origin: center center;
+    overflow: hidden;
+  }
+
+  /* Preview-only Underlay */
+  #simUnderlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  #simUnderlay .sim-game {
+    position: absolute;
+    left: 24px; top: 82px; width: 1320px; height: 990px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(251, 146, 60, 0.25), transparent 55%),
+      radial-gradient(circle at 24% 68%, rgba(37, 99, 235, 0.35), transparent 45%),
+      radial-gradient(circle at 76% 68%, rgba(220, 38, 38, 0.35), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
+      linear-gradient(180deg, #161d31 0%, #24192d 55%, #120d16 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 48px;
+  }
+  .sim-hud { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .sim-hp { flex: 1; height: 28px; background: rgba(0,0,0,0.65); border: 3px solid #E2E8F0; padding: 2px; }
+  .sim-hp-fill-1 { width: 78%; height: 100%; background: linear-gradient(90deg, #FACC15, #22C55E); margin-left: auto; }
+  .sim-hp-fill-2 { width: 62%; height: 100%; background: linear-gradient(90deg, #EF4444, #FACC15); }
+  .sim-timer { font-family: var(--font-num); font-size: 46px; font-weight: 900; color: #FACC15; text-shadow: 0 4px 12px rgba(0,0,0,0.9); }
+  .sim-stage-label { font-size: 28px; font-weight: 800; letter-spacing: 0.14em; color: rgba(255,255,255,0.28); text-transform: uppercase; }
+  .sim-floor { width: 100%; height: 150px; background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.65) 100%); border-top: 2px solid rgba(255,255,255,0.14); }
+  #simUnderlay .sim-cam {
+    position: absolute;
+    left: 1372px; top: 10px; width: 520px; height: 292px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(96, 165, 250, 0.22), transparent 55%),
+      radial-gradient(circle at 80% 25%, rgba(244, 63, 94, 0.18), transparent 45%),
+      linear-gradient(160deg, #161e2e 0%, #0d121d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sim-cam-silhouette {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+    border: 2px dashed rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; letter-spacing: 0.1em; color: rgba(255,255,255,0.45);
+  }
+
+  /* Masked Frame Backdrop */
+  #maskedFrameBg {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    clip-path: path(evenodd, 'M0 0 H1920 V1080 H0 Z M24 82 H1344 V1072 H24 Z M1372 10 H1892 V302 H1372 Z');
+  }
+  .theme-evo #maskedFrameBg {
+    background:
+      radial-gradient(circle at 18% 0%, rgba(37, 99, 235, 0.22), transparent 42%),
+      radial-gradient(circle at 82% 0%, rgba(220, 38, 38, 0.20), transparent 42%),
+      radial-gradient(circle at 85% 92%, rgba(245, 180, 48, 0.12), transparent 36%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 2px, transparent 2px, transparent 9px),
+      linear-gradient(180deg, #101521 0%, #090c14 100%);
+  }
+  .theme-cyber #maskedFrameBg {
+    background:
+      radial-gradient(circle at 15% 5%, rgba(0, 229, 255, 0.24), transparent 40%),
+      radial-gradient(circle at 85% 5%, rgba(255, 42, 109, 0.22), transparent 42%),
+      radial-gradient(circle at 75% 88%, rgba(0, 229, 255, 0.14), transparent 38%),
+      repeating-linear-gradient(-45deg, rgba(0,229,255,0.025) 0px, rgba(0,229,255,0.025) 2px, transparent 2px, transparent 10px),
+      linear-gradient(180deg, #090d1a 0%, #050711 100%);
+  }
+
+  #overlayLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* 1. Top Integrated Scoreboard */
+  #topScoreboard {
+    position: absolute;
+    left: 24px; top: 10px; width: 1320px; height: 66px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sb-wing {
+    position: relative;
+    flex: 1 1 0;
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(18, 23, 34, 0.96) 0%, rgba(10, 13, 20, 0.96) 100%);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  }
+  .theme-evo .sb-wing { border-top: 2px solid rgba(245, 180, 48, 0.78); border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .theme-evo .sb-wing-p1 { padding-left: 82px; border-left: 1px solid rgba(255,255,255,0.14); border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+  .theme-evo .sb-wing-p2 { flex-direction: row-reverse; padding-right: 82px; border-right: 1px solid rgba(255,255,255,0.14); border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+  .theme-evo .sb-wing.is-winner { border-top-color: #FBBF24; }
+
+  .theme-cyber .sb-wing { font-family: var(--font-cyber); border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .theme-cyber .sb-wing-p1 {
+    padding-left: 82px; border-top: 2px solid #00E5FF;
+    clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
+    box-shadow: inset 0 12px 20px -14px rgba(0, 229, 255, 0.6), 0 10px 26px rgba(0, 0, 0, 0.65);
+  }
+  .theme-cyber .sb-wing-p2 {
+    flex-direction: row-reverse; padding-right: 82px; border-top: 2px solid #FF2A6D;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 18px, 100% 100%, 0 100%);
+    box-shadow: inset 0 12px 20px -14px rgba(255, 42, 109, 0.6), 0 10px 26px rgba(0, 0, 0, 0.65);
+  }
+  .theme-cyber .sb-wing.is-winner { border-top-color: #FFB800; }
+
+  .rank-socket {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 70px; height: 70px; z-index: 8;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
+  }
+  .rank-socket-p1 { left: 6px; }
+  .rank-socket-p2 { right: 6px; }
+  .rank-socket video { width: 70px; height: 70px; object-fit: contain; display: block; }
+
+  .sb-ident { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0 16px; flex: 1; }
+  .sb-wing-p2 .sb-ident { flex-direction: row-reverse; text-align: right; }
+
+  .flag-badge {
+    width: 34px; height: 23px; border-radius: 3px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(15, 23, 42, 0.92);
+  }
+  .flag-badge.is-empty { display: none; }
+  .flag-badge img, .flag-badge svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .flag-iso-pill { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #E2E8F0; }
+
+  .sb-nick-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .sb-wing-p2 .sb-nick-stack { align-items: flex-end; }
+  .sb-nick-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .sb-wing-p2 .sb-nick-row { flex-direction: row-reverse; }
+
+  .sb-nick {
+    font-size: 24px; font-weight: 800; letter-spacing: 0.05em;
+    text-transform: uppercase; line-height: 1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;
+  }
+
+  .sb-pips { display: flex; align-items: center; gap: 5px; }
+  .sb-wing-p2 .sb-pips { flex-direction: row-reverse; }
+  .sb-pip { width: 18px; height: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.16); border-radius: 1px; }
+  .sb-pips.compact .sb-pip { width: 13px; }
+  .theme-evo .sb-pip.on-p1 { background: #3B82F6; border-color: #93C5FD; }
+  .theme-evo .sb-pip.on-p2 { background: #EF4444; border-color: #FCA5A5; }
+  .theme-cyber .sb-pip { transform: skewX(-22deg); }
+  .theme-cyber .sb-wing-p2 .sb-pip { transform: skewX(22deg); }
+  .theme-cyber .sb-pip.on-p1 { background: #00E5FF; border-color: #BAE6FD; box-shadow: 0 0 8px rgba(0,229,255,0.6); }
+  .theme-cyber .sb-pip.on-p2 { background: #FF2A6D; border-color: #FBCFE8; box-shadow: 0 0 8px rgba(255,42,109,0.6); }
+  .sb-pip.on-win { background: #F5B430 !important; border-color: #FDE68A !important; }
+
+  .sb-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .sb-wing-p2 .sb-bar-wrap { flex-direction: row-reverse; }
+  .sb-bar-track {
+    position: relative; width: 150px; height: 7px;
+    background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 2px; overflow: hidden; display: flex;
+  }
+  .sb-bar-fill { height: 100%; transition: width 0.25s ease; }
+  .sb-bar-fill.fill-p1 { margin-right: auto; background: #3B82F6; }
+  .sb-bar-fill.fill-p2 { margin-left: auto; background: #EF4444; }
+  .theme-cyber .sb-bar-fill.fill-p1 { background: #00E5FF; }
+  .theme-cyber .sb-bar-fill.fill-p2 { background: #FF2A6D; }
+  .sb-bar-fill.fill-win { background: #F5B430 !important; }
+  .sb-bar-pct { font-family: var(--font-num); font-size: 12px; font-weight: 700; color: #CBD5E1; }
+
+  .sb-status-pill {
+    font-size: 13px; font-weight: 800; letter-spacing: 0.1em;
+    padding: 2px 10px; border-radius: 3px;
+    background: linear-gradient(90deg, #FBBF24, #F59E0B);
+    color: #090D16; display: none; white-space: nowrap;
+  }
+  .sb-status-pill.visible { display: inline-block; }
+
+  .sb-score {
+    width: 78px; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-num); font-size: 36px; font-weight: 900; color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-score.two-digit { font-size: 30px; }
+  .theme-evo .sb-wing-p1 .sb-score { background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%); }
+  .theme-evo .sb-wing-p2 .sb-score { background: linear-gradient(180deg, #DC2626 0%, #B91C1C 100%); }
+  .theme-evo .sb-wing.is-winner .sb-score { background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%); color: #0B0F17; }
+  .theme-cyber .sb-wing-p1 .sb-score { background: rgba(5,8,16,0.95); border-left: 2px solid rgba(0,229,255,0.5); color: #E0FCFF; text-shadow: 0 0 14px rgba(0,229,255,0.65); }
+  .theme-cyber .sb-wing-p2 .sb-score { background: rgba(5,8,16,0.95); border-right: 2px solid rgba(255,42,109,0.5); color: #FFE4EC; text-shadow: 0 0 14px rgba(255,42,109,0.65); }
+  .theme-cyber .sb-wing.is-winner .sb-score { color: #FFF4CC; text-shadow: 0 0 16px rgba(255,184,0,0.65); }
+
+  @keyframes scoreBump { 0% { transform: scale(1); } 35% { transform: scale(1.28); } 100% { transform: scale(1); } }
+  .score-bump { animation: scoreBump 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .sb-core {
+    width: 140px; height: 66px; z-index: 6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #1E2432 0%, #0D1119 100%);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+  }
+  .theme-evo .sb-core { border-top: 3px solid #F5B430; border-bottom: 3px solid #F5B430; border-left: 1px solid rgba(255,255,255,0.16); border-right: 1px solid rgba(255,255,255,0.16); }
+  .theme-cyber .sb-core { margin: 0 -8px; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); border-top: 2px solid #FFB800; border-bottom: 2px solid #FFB800; }
+  .sb-core-brand { font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: #F5B430; }
+  .sb-core-ft { font-family: var(--font-num); font-size: 27px; font-weight: 900; line-height: 1; }
+  .sb-core-ft.ft-md { font-size: 24px; }
+  .sb-core-ft.ft-sm { font-size: 18px; }
+
+  /* 2. 4:3 Gameplay Frame */
+  #gameplayFrame {
+    position: absolute; left: 24px; top: 82px; width: 1320px; height: 990px;
+    border: 2px solid rgba(245, 180, 48, 0.65);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 28px rgba(0,0,0,0.55);
+  }
+  .theme-cyber #gameplayFrame { border-color: rgba(0, 229, 255, 0.72); box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.14), 0 0 24px rgba(0, 229, 255, 0.14); }
+
+  /* 3. Webcam Frame (16:9 / 4:3) */
+  #camFrame {
+    position: absolute; left: 1372px; top: 10px; width: 520px; height: 292px;
+    border: 2px solid rgba(245, 180, 48, 0.65);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .theme-cyber #camFrame { border-color: rgba(255, 42, 109, 0.72); box-shadow: inset 0 0 16px rgba(255, 42, 109, 0.14); }
+  .cam-live-pill {
+    position: absolute; left: 14px; top: 12px;
+    display: flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 4px;
+    background: rgba(9, 12, 18, 0.85); border: 1px solid rgba(255,255,255,0.18);
+    font-size: 14px; font-weight: 800; letter-spacing: 0.1em;
+  }
+  .cam-dot { width: 8px; height: 8px; border-radius: 50%; background: #EF4444; box-shadow: 0 0 8px #EF4444; }
+  .cam-tag {
+    position: absolute; left: 14px; bottom: 12px; padding: 4px 14px;
+    background: rgba(9, 12, 18, 0.9); border-left: 3px solid #F5B430;
+    font-size: 18px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .theme-cyber .cam-tag { border-left-color: #FF2A6D; font-family: var(--font-cyber); }
+
+  .corner { position: absolute; width: 18px; height: 18px; border-color: #F5B430; border-style: solid; }
+  .theme-cyber .corner { border-color: #00E5FF; }
+  .theme-cyber #camFrame .corner { border-color: #FF2A6D; }
+  .c-tl { left: -2px; top: -2px; border-width: 3px 0 0 3px; }
+  .c-tr { right: -2px; top: -2px; border-width: 3px 3px 0 0; }
+  .c-bl { left: -2px; bottom: -2px; border-width: 0 0 3px 3px; }
+  .c-br { right: -2px; bottom: -2px; border-width: 0 3px 3px 0; }
+
+  .measure-tag {
+    position: absolute; right: 12px; top: 10px; padding: 3px 9px; border-radius: 4px;
+    background: rgba(245, 180, 48, 0.92); color: #090D16;
+    font-family: monospace; font-size: 13px; font-weight: 700; display: none;
+  }
+  body.show-measures .measure-tag { display: block; }
+
+  /* 4. Right Middle Module */
+  #middleBox {
+    position: absolute; left: 1372px; top: 316px; width: 520px; height: 588px;
+    border: 1px solid rgba(255,255,255,0.14); border-top: 2px solid #F5B430;
+    background: rgba(12, 16, 24, 0.90);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .theme-cyber #middleBox { border-top-color: #00E5FF; background: rgba(8, 12, 22, 0.90); font-family: var(--font-cyber); }
+  #middleBox.is-cutout { background: transparent !important; }
+  .mid-header {
+    height: 40px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(16, 21, 32, 0.96); border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 16px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .mid-pill {
+    font-size: 13px; padding: 2px 10px; border-radius: 4px;
+    background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(96, 165, 250, 0.45); color: #93C5FD;
+  }
+  .theme-cyber .mid-pill { background: rgba(0, 229, 255, 0.16); border-color: rgba(0, 229, 255, 0.45); color: #67E8F9; }
+
+  #queueContent { flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .champ-card {
+    display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+    background: linear-gradient(90deg, rgba(245, 180, 48, 0.16), rgba(245, 180, 48, 0.04));
+    border-left: 3px solid #F5B430; border-radius: 4px;
+  }
+  .champ-label { font-size: 13px; color: #FDE68A; letter-spacing: 0.08em; font-weight: 700; }
+  .champ-name { font-size: 22px; font-weight: 800; color: #FFFFFF; }
+  .champ-streak { font-family: var(--font-num); font-size: 18px; font-weight: 900; color: #FBBF24; }
+  .queue-list { display: flex; flex-direction: column; gap: 7px; }
+  .q-row {
+    display: flex; align-items: center; justify-content: space-between; padding: 7px 12px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px; font-size: 20px; font-weight: 700;
+  }
+  .q-row.is-next { background: rgba(37, 99, 235, 0.16); border-color: rgba(96, 165, 250, 0.4); }
+  .theme-cyber .q-row.is-next { background: rgba(0, 229, 255, 0.12); border-color: rgba(0, 229, 255, 0.45); }
+  .q-idx { color: #94A3B8; width: 34px; font-family: var(--font-num); font-size: 16px; }
+  .q-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .q-next-badge { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #93C5FD; }
+  .theme-cyber .q-next-badge { color: #67E8F9; }
+  .q-empty-msg { flex: 1; display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  #customContent { flex: 1; display: none; padding: 16px 18px; flex-direction: column; overflow: hidden; }
+  .custom-text-card {
+    height: 100%; padding: 16px 18px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid #F5B430; border-radius: 6px;
+    font-size: 22px; font-weight: 700; line-height: 1.48; color: #E2E8F0;
+    white-space: pre-wrap; overflow: hidden;
+  }
+  .theme-cyber .custom-text-card { border-left-color: #00E5FF; }
+  .custom-img-wrap { width: 100%; height: 100%; display: none; align-items: center; justify-content: center; overflow: hidden; }
+  .custom-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* 5. Right Bottom Brand / Logo Card */
+  #brandCard {
+    position: absolute; left: 1372px; top: 918px; width: 520px; height: 154px;
+    background: linear-gradient(135deg, rgba(16, 21, 32, 0.96) 0%, rgba(9, 12, 19, 0.96) 100%);
+    border: 1px solid rgba(255,255,255,0.14); border-bottom: 2px solid #F5B430;
+    display: flex; align-items: center; gap: 16px; padding: 14px 18px;
+  }
+  .theme-cyber #brandCard { border-bottom-color: #00E5FF; font-family: var(--font-cyber); }
+  .brand-logo-box {
+    width: 112px; height: 112px; flex-shrink: 0; border-radius: 10px;
+    background: rgba(6, 9, 15, 0.9); border: 1px solid rgba(245, 180, 48, 0.4);
+    display: flex; align-items: center; justify-content: center; padding: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  }
+  .theme-cyber .brand-logo-box { border-color: rgba(0, 229, 255, 0.45); }
+  .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .brand-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+  .brand-title { font-size: 26px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #F5B430; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-cyber .brand-sub { color: #00E5FF; }
+  .brand-socials { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+  .soc-pill { padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); font-size: 13px; font-weight: 700; color: #CBD5E1; }
+  .brand-footer-line { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #94A3B8; text-transform: uppercase; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Compact layout when Webcam is 4:3 (middle box height = 490px) */
+  body.cam-43 #queueContent { padding: 10px 14px; gap: 8px; }
+  body.cam-43 .champ-card { padding: 8px 12px; }
+  body.cam-43 .champ-name { font-size: 20px; }
+  body.cam-43 .queue-list { gap: 6px; }
+  body.cam-43 .q-row { padding: 6px 11px; font-size: 18px; }
+  body.cam-43 #customContent { padding: 12px 14px; }
+  body.cam-43 .custom-text-card { padding: 12px 14px; font-size: 20px; line-height: 1.42; }
+</style>
+</head>
+<body class="theme-evo">
+
+<div id="viewport">
+  <div id="canvas1080">
+    <div id="simUnderlay">
+      <div class="sim-game">
+        <div class="sim-hud">
+          <div class="sim-hp"><div class="sim-hp-fill-1"></div></div>
+          <div class="sim-timer">64</div>
+          <div class="sim-hp"><div class="sim-hp-fill-2"></div></div>
+        </div>
+        <div class="sim-stage-label">4:3 GAMEPLAY — FIGHTCADE FBNEO</div>
+        <div class="sim-floor"></div>
+      </div>
+      <div class="sim-cam" id="simCam">
+        <div class="sim-cam-silhouette" id="simCamLabel">16:9 CAM</div>
+      </div>
+    </div>
+
+    <div id="maskedFrameBg"></div>
+
+    <div id="overlayLayer">
+      <div id="topScoreboard">
+        <div class="sb-wing sb-wing-p1" id="wingP1">
+          <div class="rank-socket rank-socket-p1">
+            <video id="videoP1" autoplay loop muted playsinline></video>
+          </div>
+          <div class="sb-ident">
+            <div class="flag-badge is-empty" id="flagP1"></div>
+            <div class="sb-nick-stack">
+              <div class="sb-nick-row">
+                <span class="sb-nick" id="nickP1">P1</span>
+                <span class="sb-status-pill" id="pillP1"></span>
+              </div>
+              <div class="sb-pips" id="pipsP1"></div>
+            </div>
+          </div>
+          <div class="sb-score" id="scoreP1">0</div>
+        </div>
+
+        <div class="sb-core">
+          <div class="sb-core-brand">FIGHTCADEPLUS</div>
+          <div class="sb-core-ft" id="ftDisplay">VS</div>
+        </div>
+
+        <div class="sb-wing sb-wing-p2" id="wingP2">
+          <div class="rank-socket rank-socket-p2">
+            <video id="videoP2" autoplay loop muted playsinline></video>
+          </div>
+          <div class="sb-ident">
+            <div class="flag-badge is-empty" id="flagP2"></div>
+            <div class="sb-nick-stack">
+              <div class="sb-nick-row">
+                <span class="sb-nick" id="nickP2">P2</span>
+                <span class="sb-status-pill" id="pillP2"></span>
+              </div>
+              <div class="sb-pips" id="pipsP2"></div>
+            </div>
+          </div>
+          <div class="sb-score" id="scoreP2">0</div>
+        </div>
+      </div>
+
+      <div id="gameplayFrame">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="measure-tag">4:3 GAMEPLAY • 1320×990 (X:24 Y:82)</div>
+      </div>
+
+      <div id="camFrame">
+        <div class="corner c-tl"></div><div class="corner c-tr"></div>
+        <div class="corner c-bl"></div><div class="corner c-br"></div>
+        <div class="cam-live-pill"><span class="cam-dot"></span><span id="camLiveLabel">AO VIVO</span></div>
+        <div class="cam-tag" id="camTag" style="display:none;"></div>
+        <div class="measure-tag" id="camMeasureTag">16:9 CAM • 520×292 (X:1372 Y:10)</div>
+      </div>
+
+      <div id="middleBox">
+        <div class="mid-header" id="midHeader">
+          <span id="midTitle">MODO ARENA</span>
+          <span class="mid-pill" id="midPill">!join no chat</span>
+        </div>
+        <div id="queueContent">
+          <div class="champ-card" id="champCard" style="display:none;">
+            <div>
+              <div class="champ-label" id="champLabel">👑 CAMPEÃO</div>
+              <div class="champ-name" id="champName">—</div>
+            </div>
+            <div class="champ-streak" id="champStreak">0W</div>
+          </div>
+          <div class="queue-list" id="queueList"></div>
+          <div class="q-empty-msg" id="queueEmptyMsg" style="display:none;">FILA VAZIA — DIGITE !JOIN</div>
+        </div>
+        <div id="customContent">
+          <div class="custom-text-card" id="customTextDisplay"></div>
+          <div class="custom-img-wrap" id="customImgWrap">
+            <img id="customBannerImg" alt="Banner">
+          </div>
+        </div>
+      </div>
+
+      <div id="brandCard">
+        <div class="brand-logo-box" id="brandLogoBox">
+          <img id="brandLogoImg" src="/default_logo.png" alt="Logo">
+        </div>
+        <div class="brand-info">
+          <div class="brand-title" id="brandTitle">FIGHTCADEPLUS</div>
+          <div class="brand-sub" id="brandSub">STREAM EDITION</div>
+          <div class="brand-socials" id="brandSocials">
+            <span class="soc-pill" id="soc1" style="display:none;"></span>
+            <span class="soc-pill" id="soc2" style="display:none;"></span>
+            <span class="soc-pill" id="soc3" style="display:none;"></span>
+          </div>
+          <div class="brand-footer-line" id="brandFooterLine" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SVG_FLAGS = {
+    BR: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#009B3A"/><polygon points="15,2 28,10.5 15,19 2,10.5" fill="#FFDF00"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/></svg>`,
+    JP: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#FFFFFF"/><circle cx="15" cy="10.5" r="5.5" fill="#BC002D"/></svg>`,
+    US: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#B22234"/><path d="M0,2.5 H30 M0,5.5 H30 M0,8.5 H30 M0,11.5 H30 M0,14.5 H30 M0,17.5 H30" stroke="#FFF" stroke-width="1.5"/><rect width="13" height="11" fill="#3C3B6E"/></svg>`,
+    CL: `<svg viewBox="0 0 30 21"><rect width="30" height="10.5" fill="#FFF"/><rect y="10.5" width="30" height="10.5" fill="#D52B1E"/><rect width="11" height="10.5" fill="#0039A6"/><polygon points="5.5,2.6 6.3,5 8.8,5 6.8,6.4 7.5,8.8 5.5,7.3 3.5,8.8 4.2,6.4 2.2,5 4.7,5" fill="#FFF"/></svg>`,
+    AR: `<svg viewBox="0 0 30 21"><rect width="30" height="7" fill="#74ACDF"/><rect y="7" width="30" height="7" fill="#FFF"/><rect y="14" width="30" height="7" fill="#74ACDF"/><circle cx="15" cy="10.5" r="2.2" fill="#F6B40E"/></svg>`,
+    FR: `<svg viewBox="0 0 30 21"><rect width="10" height="21" fill="#002395"/><rect x="10" width="10" height="21" fill="#FFF"/><rect x="20" width="10" height="21" fill="#ED2939"/></svg>`,
+    KR: `<svg viewBox="0 0 30 21"><rect width="30" height="21" fill="#FFF"/><circle cx="15" cy="10.5" r="4.8" fill="#CD2E3A"/><path d="M10.2,10.5 A4.8,4.8 0 0,0 19.8,10.5 A2.4,2.4 0 0,1 15,10.5 A2.4,2.4 0 0,0 10.2,10.5 Z" fill="#0047A0"/></svg>`,
+    MX: `<svg viewBox="0 0 30 21"><rect width="10" height="21" fill="#006847"/><rect x="10" width="10" height="21" fill="#FFF"/><rect x="20" width="10" height="21" fill="#CE1126"/><circle cx="15" cy="10.5" r="2.2" fill="#8B5A2B"/></svg>`
+  };
+
+  const VALID_RANKS = new Set(['unranked', 'E', 'D', 'C', 'B', 'A', 'S']);
+  const params = new URLSearchParams(location.search);
+  const forcedTheme = params.get('theme');
+  const isPreview = params.get('preview') === '1';
+  if (isPreview) document.body.classList.add('preview-mode');
+  if (params.get('measures') === '1') document.body.classList.add('show-measures');
+
+  function fitCanvas() {
+    const c = document.getElementById('canvas1080');
+    if (!isPreview) {
+      c.style.transform = 'none';
+      return;
+    }
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    c.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fitCanvas);
+  fitCanvas();
+
+  function setVideoRank(el, rank, themeId) {
+    const safeRank = VALID_RANKS.has(rank) ? rank : 'unranked';
+    const src = themeId === 'arcade_cyber'
+      ? `/vortex_ring/rank_${safeRank}_vortex_ring.webm`
+      : `/championship_crest/rank_${safeRank}_crest.webm`;
+    if (el.dataset.src !== src) {
+      el.dataset.src = src;
+      el.src = src;
+      el.load();
+      el.play().catch(() => {});
+    }
+  }
+
+  function setFlag(el, flagCode) {
+    const code = String(flagCode || '').trim().toUpperCase();
+    if (!code) {
+      el.dataset.code = '';
+      el.classList.add('is-empty');
+      el.innerHTML = '';
+      return;
+    }
+    if (el.dataset.code === code) return;
+    el.dataset.code = code;
+    el.classList.remove('is-empty');
+    el.innerHTML = '';
+
+    const img = document.createElement('img');
+    img.alt = code;
+    img.src = `/flags/${code.toLowerCase()}.png`;
+    img.onerror = () => {
+      if (SVG_FLAGS[code]) el.innerHTML = SVG_FLAGS[code];
+      else el.innerHTML = `<span class="flag-iso-pill">${code}</span>`;
+    };
+    el.appendChild(img);
+  }
+
+  function triggerBump(el) {
+    el.classList.remove('score-bump');
+    void el.offsetWidth;
+    el.classList.add('score-bump');
+  }
+
+  function renderProgress(containerId, score, ft, side, isWinner) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    el.classList.remove('compact');
+    if (!ft || ft <= 0) return;
+
+    if (ft <= 10) {
+      if (ft > 5) el.classList.add('compact');
+      for (let i = 0; i < ft; i++) {
+        const pip = document.createElement('div');
+        pip.className = 'sb-pip';
+        if (i < score) {
+          pip.classList.add(isWinner ? 'on-win' : (side === 1 ? 'on-p1' : 'on-p2'));
+        }
+        el.appendChild(pip);
+      }
+      return;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'sb-bar-wrap';
+    const track = document.createElement('div');
+    track.className = 'sb-bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'sb-bar-fill ' + (isWinner ? 'fill-win' : (side === 1 ? 'fill-p1' : 'fill-p2'));
+    fill.style.width = `${Math.max(0, Math.min(100, (score / ft) * 100)).toFixed(1)}%`;
+    track.appendChild(fill);
+    const pct = document.createElement('span');
+    pct.className = 'sb-bar-pct';
+    pct.textContent = `${score}/${ft}`;
+    wrap.appendChild(track);
+    wrap.appendChild(pct);
+    el.appendChild(wrap);
+  }
+
+  let prevScore1 = null;
+  let prevScore2 = null;
+
+  function updateBackdropCutouts(camH, midCutY, midCutH) {
+    const bg = document.getElementById('maskedFrameBg');
+    if (!bg) return;
+    const parts = [
+      'M0 0 H1920 V1080 H0 Z',
+      'M24 82 H1344 V1072 H24 Z',
+      `M1372 10 H1892 V${10 + camH} H1372 Z`
+    ];
+    if (midCutH > 0) {
+      parts.push(`M1372 ${midCutY} H1892 V${midCutY + midCutH} H1372 Z`);
+    }
+    bg.style.clipPath = `path(evenodd, '${parts.join(' ')}')`;
+  }
+
+  function applyState(st) {
+    if (!st || !st.p1 || !st.p2) return;
+
+    const themeId = forcedTheme || st.theme || 'evo_broadcast';
+    document.body.classList.toggle('theme-cyber', themeId === 'arcade_cyber');
+    document.body.classList.toggle('theme-evo', themeId !== 'arcade_cyber');
+
+    const s1 = Number(st.p1.score) || 0;
+    const s2 = Number(st.p2.score) || 0;
+    const ft = Number(st.ft) || 0;
+    const labels = st.labels || {};
+
+    document.getElementById('nickP1').textContent = st.p1.name || 'P1';
+    document.getElementById('nickP2').textContent = st.p2.name || 'P2';
+    setFlag(document.getElementById('flagP1'), st.p1.flag);
+    setFlag(document.getElementById('flagP2'), st.p2.flag);
+    setVideoRank(document.getElementById('videoP1'), st.p1.rank, themeId);
+    setVideoRank(document.getElementById('videoP2'), st.p2.rank, themeId);
+
+    const s1El = document.getElementById('scoreP1');
+    const s2El = document.getElementById('scoreP2');
+    s1El.classList.toggle('two-digit', s1 >= 10);
+    s2El.classList.toggle('two-digit', s2 >= 10);
+    if (prevScore1 !== null && prevScore1 !== s1) triggerBump(s1El);
+    if (prevScore2 !== null && prevScore2 !== s2) triggerBump(s2El);
+    s1El.textContent = String(s1);
+    s2El.textContent = String(s2);
+    prevScore1 = s1;
+    prevScore2 = s2;
+
+    const customLbl = String(st.customLabel || '').trim();
+    const ftText = customLbl ? customLbl.toUpperCase() : (st.vsDisplay || (ft > 0 ? `FT${ft}` : 'VS'));
+    const ftEl = document.getElementById('ftDisplay');
+    ftEl.textContent = ftText;
+    ftEl.classList.toggle('ft-md', ftText.length >= 4 && ftText.length <= 5);
+    ftEl.classList.toggle('ft-sm', ftText.length >= 6);
+
+    const p1Win = st.winnerSide === 'p1';
+    const p2Win = st.winnerSide === 'p2';
+    const p1Mp = st.matchPointSide === 'p1' || st.matchPointSide === 'both';
+    const p2Mp = st.matchPointSide === 'p2' || st.matchPointSide === 'both';
+
+    document.getElementById('wingP1').classList.toggle('is-winner', p1Win);
+    document.getElementById('wingP2').classList.toggle('is-winner', p2Win);
+    renderProgress('pipsP1', s1, ft, 1, p1Win);
+    renderProgress('pipsP2', s2, ft, 2, p2Win);
+
+    const mpText = labels.matchPoint || 'MATCH POINT';
+    const winText = labels.setWinner || 'SET WINNER';
+    const pill1 = document.getElementById('pillP1');
+    const pill2 = document.getElementById('pillP2');
+    pill1.className = 'sb-status-pill' + ((p1Win || p1Mp) ? ' visible' : '');
+    pill1.textContent = p1Win ? `★ ${winText}` : (p1Mp ? `⚡ ${mpText}` : '');
+    pill2.className = 'sb-status-pill' + ((p2Win || p2Mp) ? ' visible' : '');
+    pill2.textContent = p2Win ? `★ ${winText}` : (p2Mp ? `⚡ ${mpText}` : '');
+
+    // Frame Customization & Webcam Ratio
+    const frame = st.frame || {};
+    const camRatio = (params.get('cam') === '4:3' || frame.camRatio === '4:3') ? '4:3' : '16:9';
+    const is43 = camRatio === '4:3';
+    document.body.classList.toggle('cam-43', is43);
+    const camH = is43 ? 390 : 292;
+    const midTop = is43 ? 414 : 316;
+    const midH = is43 ? 490 : 588;
+
+    document.getElementById('camFrame').style.height = `${camH}px`;
+    document.getElementById('simCam').style.height = `${camH}px`;
+    document.getElementById('simCamLabel').textContent = `${camRatio} CAM`;
+    document.getElementById('camMeasureTag').textContent = `${camRatio} CAM • 520×${camH} (X:1372 Y:10)`;
+
+    document.getElementById('camLiveLabel').textContent = labels.liveBadge || 'AO VIVO';
+    const camTag = document.getElementById('camTag');
+    const camName = String(frame.camName || '').trim();
+    camTag.textContent = camName;
+    camTag.style.display = camName ? 'block' : 'none';
+
+    const midBox = document.getElementById('middleBox');
+    midBox.style.top = `${midTop}px`;
+    midBox.style.height = `${midH}px`;
+    const midHeader = document.getElementById('midHeader');
+    const midTitle = document.getElementById('midTitle');
+    const midPill = document.getElementById('midPill');
+    const qContent = document.getElementById('queueContent');
+    const cContent = document.getElementById('customContent');
+    const midMode = frame.middleMode || 'queue';
+
+    midBox.classList.remove('is-cutout');
+    midHeader.style.display = 'flex';
+    midPill.style.display = 'inline-block';
+
+    let midCutY = 0;
+    let midCutH = 0;
+
+    if (midMode === 'chat') {
+      qContent.style.display = 'none';
+      cContent.style.display = 'none';
+      midBox.classList.add('is-cutout');
+      midTitle.textContent = labels.chatTitle || 'CHAT DA LIVE';
+      midPill.textContent = `520×${midH - 40} OBS`;
+      midCutY = midTop + 40;
+      midCutH = midH - 40;
+    } else if (midMode === 'custom') {
+      qContent.style.display = 'none';
+      cContent.style.display = 'flex';
+      const hTitle = String(frame.customHeader || '').trim();
+      const hPill = String(frame.customPill || '').trim();
+      const showHdr = Boolean(hTitle || hPill);
+      midHeader.style.display = showHdr ? 'flex' : 'none';
+      midTitle.textContent = hTitle;
+      midPill.textContent = hPill;
+      midPill.style.display = hPill ? 'inline-block' : 'none';
+
+      const sub = frame.customSubMode || 'text';
+      const isCutout = sub === 'cutout';
+      midBox.classList.toggle('is-cutout', isCutout);
+      if (isCutout) {
+        midCutY = showHdr ? midTop + 40 : midTop;
+        midCutH = showHdr ? midH - 40 : midH;
+      }
+
+      const txtEl = document.getElementById('customTextDisplay');
+      const imgWrap = document.getElementById('customImgWrap');
+      const imgEl = document.getElementById('customBannerImg');
+      txtEl.style.display = sub === 'text' ? 'block' : 'none';
+      txtEl.textContent = frame.customText || '';
+      if (sub === 'image' && frame.bannerUrl) {
+        imgWrap.style.display = 'flex';
+        if (imgEl.dataset.url !== frame.bannerUrl) {
+          imgEl.dataset.url = frame.bannerUrl;
+          imgEl.src = frame.bannerUrl;
+        }
+      } else {
+        imgWrap.style.display = 'none';
+      }
+    } else {
+      qContent.style.display = 'flex';
+      cContent.style.display = 'none';
+      midTitle.textContent = labels.queueTitle || 'MODO ARENA';
+      midPill.textContent = labels.queueCmd || '!join no chat';
+
+      const champCard = document.getElementById('champCard');
+      if (st.kingName) {
+        champCard.style.display = 'flex';
+        document.getElementById('champLabel').textContent = `👑 ${labels.champ || 'CAMPEÃO'}`;
+        document.getElementById('champName').textContent = st.kingName;
+        document.getElementById('champStreak').textContent = `${st.kingStreak || 0}W`;
+      } else {
+        champCard.style.display = 'none';
+      }
+
+      const listEl = document.getElementById('queueList');
+      const emptyEl = document.getElementById('queueEmptyMsg');
+      const maxRows = 5;
+      const items = Array.isArray(st.queueList) ? st.queueList.slice(0, maxRows) : [];
+      listEl.innerHTML = '';
+      if (items.length === 0) {
+        emptyEl.style.display = 'flex';
+        emptyEl.textContent = labels.emptyQueue || 'FILA VAZIA — DIGITE !JOIN';
+      } else {
+        emptyEl.style.display = 'none';
+        items.forEach((name, idx) => {
+          const row = document.createElement('div');
+          row.className = 'q-row' + (idx === 0 ? ' is-next' : '');
+          const idxSpan = document.createElement('span');
+          idxSpan.className = 'q-idx';
+          idxSpan.textContent = String(idx + 1).padStart(2, '0');
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'q-name';
+          nameSpan.textContent = name;
+          row.appendChild(idxSpan);
+          row.appendChild(nameSpan);
+          if (idx === 0) {
+            const b = document.createElement('span');
+            b.className = 'q-next-badge';
+            b.textContent = labels.next || 'PRÓXIMO';
+            row.appendChild(b);
+          }
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    updateBackdropCutouts(camH, midCutY, midCutH);
+
+    // Brand Card
+    const logoBox = document.getElementById('brandLogoBox');
+    const logoImg = document.getElementById('brandLogoImg');
+    if (frame.hideLogo) {
+      logoBox.style.display = 'none';
+    } else {
+      logoBox.style.display = 'flex';
+      const lUrl = frame.logoUrl || '/default_logo.png';
+      if (logoImg.dataset.url !== lUrl) {
+        logoImg.dataset.url = lUrl;
+        logoImg.src = lUrl;
+      }
+    }
+
+    const bTitle = String(frame.brandTitle ?? 'FIGHTCADEPLUS').trim();
+    const bSub = String(frame.brandSub ?? 'STREAM EDITION').trim();
+    document.getElementById('brandTitle').textContent = bTitle;
+    document.getElementById('brandTitle').style.display = bTitle ? 'block' : 'none';
+    document.getElementById('brandSub').textContent = bSub;
+    document.getElementById('brandSub').style.display = bSub ? 'block' : 'none';
+
+    const socs = Array.isArray(frame.socials) ? frame.socials : [];
+    let anySoc = false;
+    [0, 1, 2].forEach(i => {
+      const el = document.getElementById(`soc${i + 1}`);
+      const val = String(socs[i] || '').trim();
+      el.textContent = val;
+      el.style.display = val ? 'inline-block' : 'none';
+      if (val) anySoc = true;
+    });
+    document.getElementById('brandSocials').style.display = anySoc ? 'flex' : 'none';
+    const footerEl = document.getElementById('brandFooterLine');
+    const footerTxt = String(frame.footerText || '').trim();
+    footerEl.textContent = footerTxt;
+    footerEl.style.display = footerTxt ? 'block' : 'none';
+  }
+
+  let es = null;
+  let retryTimer = null;
+
+  function fetchInitialState() {
+    fetch('/state', { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (data) applyState(data); })
+      .catch(() => {});
+  }
+
+  function connectSSE() {
+    if (es) { try { es.close(); } catch (_) {} }
+    es = new EventSource('/events');
+    es.onmessage = (evt) => {
+      try { applyState(JSON.parse(evt.data)); } catch (_) {}
+    };
+    es.onerror = () => {
+      try { es.close(); } catch (_) {}
+      es = null;
+      if (!retryTimer) {
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          updateBackdropCutouts(params.get('cam') === '4:3' ? 390 : 292, 0, 0);
+  fetchInitialState();
+          connectSSE();
+        }, 2000);
+      }
+    };
+  }
+
+  updateBackdropCutouts(params.get('cam') === '4:3' ? 390 : 292, 0, 0);
+  fetchInitialState();
+  connectSSE();
+</script>
+</body>
+</html>

@@ -29,8 +29,16 @@ const CONFIG = {
     showChatButtons: true,      // Show Clear Chat and Pause Chat buttons in rooms
     hideNotices: true,          // Hide/collapse room notices (MOTD) (false: show with hide button, true: auto-collapsed, 'hidden': completely remove)
     showPlayerSearch: true,     // Fast real-time player filter in sidebar
+    checkUpdates: true,         // Check for FightcadePlus updates every 24h and show compact top banner
     language: 'auto'            // 'auto', 'pt', 'en', or 'es'
 };
+
+const CURRENT_VERSION = '3.1.2';
+const UPDATE_CHECK_URL = 'https://cerberus-br.github.io/FightcadePlus/version.json';
+const UPDATE_HOME_URL = 'https://cerberus-br.github.io/FightcadePlus';
+const UPDATE_CHECK_TTL_MS = 86400000;
+const UPDATE_CACHE_KEY = 'cerb_lite_update_cache';
+const UPDATE_DISMISSED_KEY = 'cerb_lite_dismissed_ver';
 
 // ============================================================================
 // PROTECTION FLAG: Prevent execution if full Cerberus (cerberus.js) is present
@@ -531,6 +539,65 @@ function injectStyles() {
         .cerb-lite-chal-alert.danger {
             border-left: 3px solid #f87171;
             color: #fecaca;
+        }
+
+        /* Cerberus Lite - Update Banner (outside .motd, immune to hideNotices) */
+        .chatWrapper.cerb-has-update-banner .chatContent {
+            top: 34px !important;
+        }
+        .cerb-lite-update-banner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 34px;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 12px;
+            box-sizing: border-box;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.16));
+            border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+            font-size: 12px;
+        }
+        .cerb-lite-update-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cerb-lite-update-link {
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cerb-lite-update-link.download {
+            color: #4ade80;
+        }
+        .cerb-lite-update-link.details {
+            color: #93c5fd;
+        }
+        .cerb-lite-update-close {
+            background: transparent;
+            border: none;
+            color: #fde68a;
+            opacity: 0.75;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1;
+            padding: 2px 6px;
+            flex-shrink: 0;
+        }
+        .cerb-lite-update-close:hover {
+            opacity: 1;
+            color: #ffffff;
         }
     `;
     document.head.appendChild(style);
@@ -1176,7 +1243,11 @@ function getLocaleString(key) {
         chalVpn: isPt ? 'Alerta: VPN / Relay ({ping})' : (isEs ? 'Alerta: VPN / Relay ({ping})' : 'Alert: VPN / Relay ({ping})'),
         chalWifi: isPt ? 'Conexão Wi-Fi ({ping})' : (isEs ? 'Conexión Wi-Fi ({ping})' : 'Wi-Fi connection ({ping})'),
         chalWifiHighPing: isPt ? 'Alerta: Wi-Fi + Ping alto ({ping})' : (isEs ? 'Alerta: Wi-Fi + Ping alto ({ping})' : 'Alert: Wi-Fi + High ping ({ping})'),
-        chalHighPing: isPt ? 'Alerta: Ping alto ({ping})' : (isEs ? 'Alerta: Ping alto ({ping})' : 'Alert: High ping ({ping})')
+        chalHighPing: isPt ? 'Alerta: Ping alto ({ping})' : (isEs ? 'Alerta: Ping alto ({ping})' : 'Alert: High ping ({ping})'),
+        updateAvailable: isPt ? 'Nova versão disponível:' : (isEs ? 'Nueva versión disponible:' : 'New version available:'),
+        updateDownload: isPt ? 'Download' : (isEs ? 'Descargar' : 'Download'),
+        updateDetails: isPt ? 'Detalhes' : (isEs ? 'Detalles' : 'Details'),
+        updateDismiss: isPt ? 'Dispensar aviso desta versão' : (isEs ? 'Ocultar aviso de esta versión' : 'Dismiss notice for this version')
     };
     return strings[key] || key;
 }
@@ -1388,10 +1459,169 @@ function processMotdWrapper(wrapper) {
 }
 
 // ============================================================================
+// UPDATE CHECKER & COMPACT TOP BANNER (Independent from .motd / hideNotices)
+// ============================================================================
+const updateState = {
+    latestVersion: null,
+    downloadUrl: null,
+    dismissedVersion: null,
+    lastCheck: 0
+};
+
+function isNewerVersion(latest, current) {
+    if (!latest || !current) return false;
+    const l = String(latest).replace(/^v/i, '').split('.').map(Number);
+    const c = String(current).replace(/^v/i, '').split('.').map(Number);
+    for (let i = 0; i < Math.max(l.length, c.length); i++) {
+        const lVal = l[i] || 0;
+        const cVal = c[i] || 0;
+        if (lVal > cVal) return true;
+        if (lVal < cVal) return false;
+    }
+    return false;
+}
+
+function isSafeHttpsUrl(url) {
+    if (typeof url !== 'string' || !url.trim()) return false;
+    try {
+        return new URL(url.trim()).protocol === 'https:';
+    } catch (_) {
+        return false;
+    }
+}
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function loadUpdateCache() {
+    try {
+        if (typeof localStorage === 'undefined') return;
+        const dismissed = localStorage.getItem(UPDATE_DISMISSED_KEY);
+        if (dismissed) updateState.dismissedVersion = dismissed;
+        const raw = localStorage.getItem(UPDATE_CACHE_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+                if (typeof parsed.latestVersion === 'string') updateState.latestVersion = parsed.latestVersion;
+                if (isSafeHttpsUrl(parsed.downloadUrl)) updateState.downloadUrl = parsed.downloadUrl.trim();
+                if (typeof parsed.lastCheck === 'number') updateState.lastCheck = parsed.lastCheck;
+            }
+        }
+    } catch (_) { }
+}
+
+function saveUpdateCache() {
+    try {
+        if (typeof localStorage === 'undefined') return;
+        localStorage.setItem(UPDATE_CACHE_KEY, JSON.stringify({
+            latestVersion: updateState.latestVersion,
+            downloadUrl: updateState.downloadUrl,
+            lastCheck: updateState.lastCheck
+        }));
+    } catch (_) { }
+}
+
+function dismissUpdateVersion(ver) {
+    if (!ver) return;
+    updateState.dismissedVersion = ver;
+    try {
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem(UPDATE_DISMISSED_KEY, ver);
+        }
+    } catch (_) { }
+}
+
+function hasActiveUpdate() {
+    return Boolean(
+        CONFIG.checkUpdates &&
+        updateState.latestVersion &&
+        isNewerVersion(updateState.latestVersion, CURRENT_VERSION) &&
+        updateState.dismissedVersion !== updateState.latestVersion
+    );
+}
+
+function injectUpdateBanners() {
+    const active = hasActiveUpdate();
+    const chatWrappers = document.querySelectorAll('.chatWrapper');
+
+    if (!active) {
+        document.querySelectorAll('.cerb-lite-update-banner').forEach(el => el.remove());
+        chatWrappers.forEach(cw => cw.classList.remove('cerb-has-update-banner'));
+        return;
+    }
+
+    const dlUrl = isSafeHttpsUrl(updateState.downloadUrl) ? updateState.downloadUrl.trim() : UPDATE_HOME_URL;
+    const safeVer = escapeHtml(updateState.latestVersion);
+    const safeDlUrl = escapeHtml(dlUrl);
+    const safeHomeUrl = escapeHtml(UPDATE_HOME_URL);
+
+    chatWrappers.forEach(cw => {
+        cw.classList.add('cerb-has-update-banner');
+        let banner = cw.querySelector('.cerb-lite-update-banner');
+        if (banner && banner.dataset.version === updateState.latestVersion) return;
+
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.className = 'cerb-lite-update-banner';
+            cw.insertBefore(banner, cw.firstChild);
+        }
+        banner.dataset.version = updateState.latestVersion;
+        banner.innerHTML = `
+            <div class="cerb-lite-update-info">
+                <span>\u2B06\uFE0F <b>${escapeHtml(getLocaleString('updateAvailable'))} v${safeVer}</b></span>
+                <a class="cerb-lite-update-link download" href="${safeDlUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(getLocaleString('updateDownload'))}</a>
+                <a class="cerb-lite-update-link details" href="${safeHomeUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(getLocaleString('updateDetails'))}</a>
+            </div>
+            <button type="button" class="cerb-lite-update-close" title="${escapeHtml(getLocaleString('updateDismiss'))}" aria-label="${escapeHtml(getLocaleString('updateDismiss'))}">\u2715</button>
+        `;
+        const closeBtn = banner.querySelector('.cerb-lite-update-close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dismissUpdateVersion(updateState.latestVersion);
+                injectUpdateBanners();
+            });
+        }
+    });
+}
+
+async function checkForUpdates() {
+    if (!CONFIG.checkUpdates) return;
+    loadUpdateCache();
+    if (hasActiveUpdate()) injectUpdateBanners();
+
+    const now = Date.now();
+    if (updateState.lastCheck && (now - updateState.lastCheck) < UPDATE_CHECK_TTL_MS) {
+        return;
+    }
+
+    try {
+        const res = await fetch(UPDATE_CHECK_URL);
+        if (!res || !res.ok) return;
+        const data = await res.json();
+        if (data && typeof data.latestVersion === 'string' && /^v?\d+\.\d+\.\d+$/.test(data.latestVersion.trim())) {
+            updateState.latestVersion = data.latestVersion.trim();
+            updateState.downloadUrl = isSafeHttpsUrl(data.downloadUrl) ? data.downloadUrl.trim() : null;
+            updateState.lastCheck = now;
+            saveUpdateCache();
+            injectUpdateBanners();
+        }
+    } catch (_) { }
+}
+
+// ============================================================================
 // MUTATION OBSERVERS (Ultra-fast, batched DOM watching)
 // ============================================================================
 function attachObservers(FCADE) {
     injectChatButtons(FCADE);
+    injectUpdateBanners();
     injectSidebarSearch();
     document.querySelectorAll('.messageWrapper.motd').forEach(processMotdWrapper);
 
@@ -1683,6 +1913,9 @@ function runLightWatchdog(FCADE) {
         if (CONFIG.showChatButtons && document.querySelectorAll('.chatWrapper').length > document.querySelectorAll('.cerb-fabs-container').length) {
             injectChatButtons(FCADE);
         }
+        if (hasActiveUpdate() && document.querySelectorAll('.chatWrapper').length > document.querySelectorAll('.cerb-lite-update-banner').length) {
+            injectUpdateBanners();
+        }
         if (CONFIG.showPlayerSearch && document.querySelectorAll('.channelWrapper').length > document.querySelectorAll('.cerb-player-search-container').length) {
             injectSidebarSearch();
         }
@@ -1727,8 +1960,11 @@ function initCerberusLite(FCADE) {
     }
 
     injectChatButtons(FCADE);
+    loadUpdateCache();
+    injectUpdateBanners();
     injectSidebarSearch();
     attachObservers(FCADE);
+    setTimeout(() => { checkForUpdates(); }, 2500);
 
     // Immediate UI refresh when clicking channel tabs
     if (!window._cerbLiteChannelClickListener) {
@@ -1738,6 +1974,7 @@ function initCerberusLite(FCADE) {
                 setTimeout(() => {
                     clearAllChannelSearches();
                     injectChatButtons(FCADE);
+                    injectUpdateBanners();
                     injectSidebarSearch();
                     attachObservers(FCADE);
                     document.querySelectorAll('.messageWrapper.motd').forEach(processMotdWrapper);

@@ -76,6 +76,61 @@ function isRankAllowed(p, syncTarget, gameId) {
 
 let _rankSaveTimeout = null;
 
+function getPreviousUserPosition(rankCacheData, gameId, username, CerberusData) {
+    if (!gameId || !username) return null;
+    const key = String(username).toLowerCase().trim();
+    if (CerberusData && typeof CerberusData.getUserPositionHistory === 'function') {
+        const hist = CerberusData.getUserPositionHistory(gameId, key);
+        if (Array.isArray(hist) && hist.length > 0) {
+            const last = hist[hist.length - 1];
+            if (last && typeof last.pos === 'number' && last.pos > 0) return last.pos;
+        }
+    }
+    const cached = rankCacheData && rankCacheData[gameId] && rankCacheData[gameId].players
+        ? rankCacheData[gameId].players[key]
+        : null;
+    return (typeof cached === 'number' && cached > 0) ? cached : null;
+}
+
+function buildRankDeltaFeedback(prevPos, newPos, rankLetter, elo, userDisplay, t) {
+    const hasPrev = typeof prevPos === 'number' && prevPos > 0;
+    const delta = hasPrev ? (prevPos - newPos) : null;
+    const tr = typeof t === 'function' ? t : ((k) => k);
+
+    let type = 'success';
+    let badge = `#${newPos}`;
+    let badgeTone = 'info';
+    let movementText = tr('profile.rankFirstSync');
+
+    if (delta !== null) {
+        if (delta > 0) {
+            type = 'rank-up';
+            badge = `▲ +${delta}`;
+            badgeTone = 'up';
+            movementText = delta === 1 ? tr('profile.rankUpSingle') : tr('profile.rankUpPlural', { count: delta });
+        } else if (delta < 0) {
+            type = 'rank-down';
+            badge = `▼ ${delta}`;
+            badgeTone = 'down';
+            movementText = delta === -1 ? tr('profile.rankDownSingle') : tr('profile.rankDownPlural', { count: Math.abs(delta) });
+        } else {
+            type = 'success';
+            badge = `= #${newPos}`;
+            badgeTone = 'neutral';
+            movementText = tr('profile.rankUnchanged');
+        }
+    }
+
+    const desc = userDisplay ? `${userDisplay} · ${movementText}` : movementText;
+    const chips = [
+        (hasPrev && prevPos !== newPos) ? `#${prevPos} → #${newPos}` : `#${newPos}`,
+        ...(rankLetter ? [`Rank ${rankLetter}`] : []),
+        ...(elo ? [`${elo} Elo`] : [])
+    ];
+
+    return { delta, type, badge, badgeTone, movementText, desc, chips };
+}
+
 const RankCache = {
     data: {}, isSyncing: false, _abortController: null, _autoSyncDate: null,
 
@@ -201,6 +256,7 @@ const RankCache = {
         if (!userToFind) return { success: false, reason: 'missing_username' };
 
         if (this.isSyncing) return { success: false, reason: 'sync_in_progress' };
+        const prevPos = getPreviousUserPosition(this.data, gameId, userToFind, CerberusData);
         this.isSyncing = true;
         const controller = new AbortController();
         this._abortController = controller;
@@ -277,6 +333,16 @@ const RankCache = {
                 }
 
                 if (foundPlayer) break;
+                if (typeof showSyncToast === 'function' && typeof t === 'function' && validPlayersFound > 0) {
+                    showSyncToast({
+                        id: 'sync-user',
+                        title: t('profile.toastTitle'),
+                        desc: t('profile.syncScanning', { checked: validPlayersFound }),
+                        type: 'sync',
+                        duration: 25000,
+                        silentHistory: true
+                    });
+                }
                 offset += 100;
                 await new Promise(resolve => {
                     const timeout = setTimeout(resolve, 250);
@@ -321,21 +387,20 @@ const RankCache = {
                     }
                 }
 
+                const fb = buildRankDeltaFeedback(prevPos, foundPlayer.position, foundPlayer.rankLetter, foundPlayer.elo, targetUsername || userToFind, t);
                 if (typeof showSyncToast === 'function' && typeof t === 'function') {
                     showSyncToast({
                         id: 'sync-user',
                         title: t('profile.toastTitle'),
-                        desc: t('profile.syncSuccessToast', {
-                            user: userToFind,
-                            pos: foundPlayer.position,
-                            rank: foundPlayer.rankLetter || '-',
-                            elo: foundPlayer.elo ? `${foundPlayer.elo} Elo` : '-'
-                        }),
-                        type: 'success',
-                        duration: 5000
+                        desc: fb.desc,
+                        type: fb.type,
+                        badge: fb.badge,
+                        badgeTone: fb.badgeTone,
+                        chips: fb.chips,
+                        duration: 7000
                     });
                 }
-                return { success: true, ...foundPlayer };
+                return { success: true, ...foundPlayer, previousPosition: prevPos, delta: fb.delta };
             } else if (signal.aborted) {
                 return { success: false, reason: 'aborted' };
             } else if (hadHttpError) {
@@ -425,6 +490,8 @@ const RankCache = {
         }
 
         const initialGameId = gameId;
+        let localSyncFeedback = null;
+        let localSyncPos = null;
         const rawLimitSetting = String(ConfigManager.getSetting('rankings.limit') || '900');
         let targetLimit = 900;
         let syncRankCutoff = null;
@@ -719,7 +786,10 @@ const RankCache = {
                     const freshRank = playerRanks[localUserNick.toLowerCase()] || null;
                     const freshElo = playerElos[localUserNick.toLowerCase()] || null;
                     const { CerberusData } = require('./state.js');
+                    const prevLocalPos = getPreviousUserPosition(previousData ? { [initialGameId]: previousData } : null, initialGameId, localUserNick, CerberusData);
                     CerberusData.recordUserPosition(initialGameId, localUserNick, freshPos, freshRank, freshElo);
+                    localSyncPos = freshPos;
+                    localSyncFeedback = buildRankDeltaFeedback(prevLocalPos, freshPos, freshRank, freshElo, null, t);
                 }
             } catch (ePos) { }
         }
@@ -736,13 +806,26 @@ const RankCache = {
         }
         if (typeof showSyncToast === 'function' && typeof t === 'function') {
             if (syncCompleted && validPlayersFound > 0) {
-                showSyncToast({
-                    id: 'sync-rankings',
-                    title: t('sync.toastTitle'),
-                    desc: t('sync.toastSuccess', { count: validPlayersFound }),
-                    type: 'success',
-                    duration: 5000
-                });
+                if (localSyncFeedback && localSyncPos) {
+                    showSyncToast({
+                        id: 'sync-rankings',
+                        title: t('sync.toastTitle'),
+                        desc: `${t('sync.toastSuccessWithPos', { count: validPlayersFound, pos: localSyncPos })} · ${localSyncFeedback.movementText}`,
+                        type: localSyncFeedback.type,
+                        badge: localSyncFeedback.badge,
+                        badgeTone: localSyncFeedback.badgeTone,
+                        chips: localSyncFeedback.chips,
+                        duration: 6500
+                    });
+                } else {
+                    showSyncToast({
+                        id: 'sync-rankings',
+                        title: t('sync.toastTitle'),
+                        desc: t('sync.toastSuccess', { count: validPlayersFound }),
+                        type: 'success',
+                        duration: 5000
+                    });
+                }
             } else if (stopReason === 'aborted' || stopReason === 'channel_changed') {
                 showSyncToast({
                     id: 'sync-rankings',
@@ -1415,5 +1498,7 @@ module.exports = {
     getInFlightH2H,
     getInFlightUserProfile,
     getPlayerQuitStats,
-    isRateLimited
+    isRateLimited,
+    buildRankDeltaFeedback,
+    getPreviousUserPosition
 };

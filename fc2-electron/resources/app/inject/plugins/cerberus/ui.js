@@ -2422,39 +2422,51 @@ function injectStyles() {
             pointer-events: auto;
             position: relative;
             display: flex;
-            align-items: center;
-            background: rgba(13, 17, 26, 0.94);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            align-items: flex-start;
+            background: linear-gradient(135deg, rgba(16, 22, 34, 0.96) 0%, rgba(11, 15, 24, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-left: 3px solid #ef4444;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
             color: #f1f5f9;
-            padding: 11px 14px 13px 14px;
+            padding: 12px 14px 14px 13px;
             border-radius: 10px;
             font-size: 12px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            animation: cerbToastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            min-width: 280px;
-            max-width: 340px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: cerbToastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            min-width: 296px;
+            max-width: 368px;
             overflow: hidden;
             user-select: none;
+        }
+        .cerb-toast.is-clickable {
+            cursor: pointer;
+        }
+        .cerb-toast.is-clickable:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.56);
+        }
+        .cerb-toast.cerb-toast-update {
+            animation: cerbToastUpdate 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .cerb-toast.cerb-toast-out {
             opacity: 0;
             transform: translateX(35px) scale(0.96);
         }
         .cerb-toast-icon-wrap {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             margin-right: 12px;
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.25);
+            margin-top: 1px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.28);
         }
         .cerb-toast-content {
             display: flex;
@@ -2464,6 +2476,13 @@ function injectStyles() {
             flex: 1;
             padding-right: 22px;
         }
+        .cerb-toast-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 0 0 3px 0;
+        }
         .cerb-toast-user {
             font-size: 13px;
             font-weight: 600;
@@ -2471,27 +2490,78 @@ function injectStyles() {
             line-height: 1.3;
             letter-spacing: 0.1px;
             word-break: break-word;
-            margin: 0 0 2px 0;
+            margin: 0;
+            min-width: 0;
+        }
+        .cerb-toast-badge {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1;
+            padding: 3px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.2px;
+            border: 1px solid transparent;
+        }
+        .cerb-toast-badge.tone-up, .cerb-notif-badge.tone-up {
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(74, 222, 128, 0.35);
+        }
+        .cerb-toast-badge.tone-down, .cerb-notif-badge.tone-down {
+            color: #fb7185;
+            background: rgba(244, 63, 94, 0.14);
+            border-color: rgba(251, 113, 133, 0.35);
+        }
+        .cerb-toast-badge.tone-info, .cerb-notif-badge.tone-info {
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.32);
+        }
+        .cerb-toast-badge.tone-warn, .cerb-notif-badge.tone-warn {
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.14);
+            border-color: rgba(251, 191, 36, 0.32);
+        }
+        .cerb-toast-badge.tone-neutral, .cerb-notif-badge.tone-neutral {
+            color: #cbd5e1;
+            background: rgba(148, 163, 184, 0.14);
+            border-color: rgba(148, 163, 184, 0.28);
         }
         .cerb-toast-desc {
             font-size: 12px;
             font-weight: 400;
             color: #94a3b8;
-            line-height: 1.35;
+            line-height: 1.38;
             word-break: break-word;
             margin: 0;
         }
         .cerb-toast-desc strong {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        .cerb-toast-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 7px;
+        }
+        .cerb-toast-chip {
+            font-size: 10.5px;
+            font-weight: 600;
             color: #cbd5e1;
-            font-weight: 500;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 2px 7px;
+            border-radius: 5px;
+            line-height: 1.25;
         }
         .cerb-toast-close {
             position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
+            top: 8px;
             right: 8px;
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -2502,12 +2572,12 @@ function injectStyles() {
             line-height: 1;
             cursor: pointer;
             padding: 0;
-            border-radius: 4px;
+            border-radius: 5px;
             transition: color 0.15s, background 0.15s;
         }
         .cerb-toast-close:hover {
             color: #f1f5f9;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.1);
         }
         .cerb-toast-progress {
             position: absolute;
@@ -2517,17 +2587,23 @@ function injectStyles() {
             background: linear-gradient(90deg, #ef4444, #f87171);
             width: 100%;
             border-radius: 0 0 10px 10px;
-            animation: cerbToastBar 9s linear forwards;
+            animation: cerbToastBar 7.5s linear forwards;
         }
         @keyframes cerbToastBar {
             from { width: 100%; }
             to { width: 0%; }
         }
         @keyframes cerbToastIn {
-            from { opacity: 0; transform: translateY(12px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateX(28px) scale(0.96); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes cerbToastUpdate {
+            0% { transform: scale(0.985); }
+            50% { transform: scale(1.012); }
+            100% { transform: scale(1); }
         }
         /* Favorito / Verde */
+        .cerb-toast.cerb-toast-fav { border-left-color: #22c55e; }
         .cerb-toast.cerb-toast-fav .cerb-toast-icon-wrap {
             background: rgba(74, 222, 128, 0.12);
             border-color: rgba(74, 222, 128, 0.25);
@@ -2536,6 +2612,7 @@ function injectStyles() {
             background: linear-gradient(90deg, #16a34a, #4ade80);
         }
         /* Sincronização / Azul / Ciano */
+        .cerb-toast.cerb-toast-sync { border-left-color: #38bdf8; }
         .cerb-toast.cerb-toast-sync .cerb-toast-icon-wrap {
             background: rgba(56, 189, 248, 0.12);
             border-color: rgba(56, 189, 248, 0.25);
@@ -2544,6 +2621,7 @@ function injectStyles() {
             background: linear-gradient(90deg, #0284c7, #38bdf8);
         }
         /* Sucesso / Verde */
+        .cerb-toast.cerb-toast-success { border-left-color: #22c55e; }
         .cerb-toast.cerb-toast-success .cerb-toast-icon-wrap {
             background: rgba(74, 222, 128, 0.12);
             border-color: rgba(74, 222, 128, 0.25);
@@ -2551,13 +2629,51 @@ function injectStyles() {
         .cerb-toast.cerb-toast-success .cerb-toast-progress {
             background: linear-gradient(90deg, #16a34a, #4ade80);
         }
+        /* Subida de Ranking / Esmeralda */
+        .cerb-toast.cerb-toast-rank-up {
+            border-left-color: #22c55e;
+            background: linear-gradient(135deg, rgba(16, 30, 26, 0.96) 0%, rgba(11, 17, 24, 0.96) 100%);
+        }
+        .cerb-toast.cerb-toast-rank-up .cerb-toast-icon-wrap {
+            background: rgba(34, 197, 94, 0.15);
+            border-color: rgba(74, 222, 128, 0.35);
+        }
+        .cerb-toast.cerb-toast-rank-up .cerb-toast-progress {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+        }
+        /* Queda de Ranking / Coral */
+        .cerb-toast.cerb-toast-rank-down {
+            border-left-color: #f43f5e;
+            background: linear-gradient(135deg, rgba(32, 16, 22, 0.96) 0%, rgba(14, 15, 22, 0.96) 100%);
+        }
+        .cerb-toast.cerb-toast-rank-down .cerb-toast-icon-wrap {
+            background: rgba(244, 63, 94, 0.15);
+            border-color: rgba(251, 113, 133, 0.35);
+        }
+        .cerb-toast.cerb-toast-rank-down .cerb-toast-progress {
+            background: linear-gradient(90deg, #e11d48, #fb7185);
+        }
+        /* Erro / Vermelho */
+        .cerb-toast.cerb-toast-error { border-left-color: #ef4444; }
         /* Aviso / Amarelo */
+        .cerb-toast.cerb-toast-warn { border-left-color: #fbbf24; }
         .cerb-toast.cerb-toast-warn .cerb-toast-icon-wrap {
             background: rgba(251, 191, 36, 0.12);
             border-color: rgba(251, 191, 36, 0.25);
         }
         .cerb-toast.cerb-toast-warn .cerb-toast-progress {
             background: linear-gradient(90deg, #d97706, #fbbf24);
+        }
+        .cerb-notif-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.3;
+            border: 1px solid transparent;
+            vertical-align: middle;
         }
         /* [CERBERUS] Native Notifications Drawer History Integration */
         .notificationsSection.cerb-has-notifications {
@@ -2640,14 +2756,16 @@ function injectStyles() {
             color: #4ade80;
         }
         .notificationsSection > .cerb-native-notif.cerb-notif-success .header,
+        .notificationsSection > .cerb-native-notif.cerb-notif-rank-up .header,
         .notificationsSection > .cerb-native-notif.cerb-notif-info .header {
-            color: var(--accentColor2);
+            color: #4ade80;
         }
         .notificationsSection > .cerb-native-notif.cerb-notif-warn .header {
             color: var(--accentColor, #fbbf24);
         }
-        .notificationsSection > .cerb-native-notif.cerb-notif-error .header {
-            color: var(--errorColor, #ef4444);
+        .notificationsSection > .cerb-native-notif.cerb-notif-error .header,
+        .notificationsSection > .cerb-native-notif.cerb-notif-rank-down .header {
+            color: #fb7185;
         }
         .notificationsSection > .cerb-native-notif.notification-challenge .content {
             display: flex;
@@ -2707,6 +2825,9 @@ function injectStyles() {
             flex-flow: row nowrap;
             align-items: center;
             z-index: 2;
+        }
+        .notifications-empty .cerb-native-row-actions {
+            display: none !important;
         }
         .cerb-native-row-actions .cerb-notif-time {
             font-size: .72rem;
@@ -2970,11 +3091,22 @@ function buildCerberusNotifElement(item, scopeAttrHtml, viewProfileTip, dismissL
     } else {
         const levelClass = item.kind === 'error'
             ? 'cerb-notif-error'
-            : (item.kind === 'warn' ? 'cerb-notif-warn' : 'cerb-notif-success');
+            : (item.kind === 'rank-down'
+                ? 'cerb-notif-rank-down'
+                : (item.kind === 'rank-up'
+                    ? 'cerb-notif-rank-up'
+                    : (item.kind === 'warn' ? 'cerb-notif-warn' : 'cerb-notif-success')));
+        const badgeTone = ['up', 'down', 'info', 'warn', 'neutral'].includes(item.badgeTone) ? item.badgeTone : 'neutral';
+        const badgeHtml = item.badge
+            ? `<span${scopeAttrHtml} class="cerb-notif-badge tone-${badgeTone}">${escapeHtml(item.badge)}</span>`
+            : '';
+        const chipsText = Array.isArray(item.chips) && item.chips.length > 0
+            ? ` · ${item.chips.join(' · ')}`
+            : '';
         el.className = `notification-mention cerb-native-notif ${levelClass}`;
         el.innerHTML = `
-            <div${scopeAttrHtml} class="header" title="${escapeHtml(item.headerTitle || item.title)}">${escapeHtml(item.title)}</div>
-            <div${scopeAttrHtml} class="content cerb-notif-mention-desc">${escapeHtml(item.desc || '')}</div>
+            <div${scopeAttrHtml} class="header" title="${escapeHtml(item.headerTitle || item.title)}">${escapeHtml(item.title)}${badgeHtml}</div>
+            <div${scopeAttrHtml} class="content cerb-notif-mention-desc">${escapeHtml((item.desc || '') + chipsText)}</div>
         `;
     }
 
@@ -3002,6 +3134,19 @@ function syncNativeNotificationsSection() {
 
     const legacyGroup = section.querySelector('#cerbNativeNotificationsGroup');
     if (legacyGroup) legacyGroup.remove();
+
+    Array.from(section.children || []).forEach(ch => {
+        if (!ch || !ch.classList) return;
+        const isNotifRow = ch.classList.contains('notification-challenge') ||
+            ch.classList.contains('notification-mention') ||
+            ch.classList.contains('cerb-native-notif');
+        if (!isNotifRow && ch.id !== 'cerbNativeNotifToolbar') {
+            ch.querySelectorAll('.cerb-native-row-actions').forEach(a => a.remove());
+            ch.removeAttribute('data-cerb-native-ts');
+            ch.style.order = '';
+            ch.classList.remove('cerb-is-last-notif');
+        }
+    });
 
     section.classList.toggle('cerb-has-notifications', totalCount > 0);
 
@@ -3116,6 +3261,14 @@ function syncNativeNotificationsSection() {
 }
 
 function isCerberusNotificationMutation(mut) {
+    if (mut.type === 'attributes') {
+        const el = mut.target;
+        const section = el && (el.classList?.contains('notificationsSection') ? el : el.closest?.('.notificationsSection'));
+        if (!el || !section || el === section || el.parentElement !== section) return true;
+        if (el.id === 'cerbNativeNotifToolbar' || el.classList?.contains('cerb-native-notif')) return true;
+        const norm = (cls) => String(cls || '').replace(/\bcerb-is-last-notif\b/g, '').replace(/\s+/g, ' ').trim();
+        return norm(mut.oldValue) === norm(el.className);
+    }
     const targetEl = mut.target && mut.target.nodeType === 1 ? mut.target : mut.target?.parentElement;
     if (targetEl && (
         targetEl.id === 'cerbNativeNotifToolbar' ||
@@ -3162,7 +3315,7 @@ function bindNativeNotificationsUI() {
             if (mutations.every(isCerberusNotificationMutation)) return;
             syncNativeNotificationsSection();
         });
-        observer.observe(section, { childList: true });
+        observer.observe(section, { childList: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true, subtree: true });
     }
 
     syncNativeNotificationsSection();
@@ -3190,6 +3343,91 @@ function recordNativeNotification(payload) {
         setNativeNotificationIndicator(true);
     } catch (e) {
         console.warn('[Cerberus] Error recording native notification:', e);
+    }
+}
+
+function attachToastLifecycle(toast, container, duration) {
+    let remainingMs = duration > 0 ? duration : 0;
+    let startedAt = 0;
+
+    const dismiss = () => {
+        if (toast.dataset.dismissed) return;
+        toast.dataset.dismissed = "true";
+        if (toast._dismissTimeout) {
+            clearTimeout(toast._dismissTimeout);
+            toast._dismissTimeout = null;
+        }
+        toast.classList.add('cerb-toast-out');
+        setTimeout(() => {
+            if (toast.parentNode === container) container.removeChild(toast);
+        }, 250);
+    };
+
+    const scheduleTimer = (ms) => {
+        if (toast._dismissTimeout) {
+            clearTimeout(toast._dismissTimeout);
+            toast._dismissTimeout = null;
+        }
+        if (ms > 0) {
+            startedAt = Date.now();
+            toast._dismissTimeout = setTimeout(dismiss, ms);
+        }
+    };
+
+    const resetTimer = (newDuration) => {
+        remainingMs = newDuration > 0 ? newDuration : 0;
+        const oldBar = toast.querySelector('.cerb-toast-progress');
+        if (oldBar) oldBar.remove();
+        if (remainingMs > 0) {
+            const newBar = document.createElement('div');
+            newBar.className = 'cerb-toast-progress';
+            newBar.style.animation = `cerbToastBar ${remainingMs}ms linear forwards`;
+            toast.appendChild(newBar);
+            scheduleTimer(remainingMs);
+        } else if (toast._dismissTimeout) {
+            clearTimeout(toast._dismissTimeout);
+            toast._dismissTimeout = null;
+        }
+    };
+
+    toast.addEventListener('mouseenter', () => {
+        if (toast.dataset.dismissed || remainingMs <= 0) return;
+        if (toast._dismissTimeout) {
+            clearTimeout(toast._dismissTimeout);
+            toast._dismissTimeout = null;
+            remainingMs = Math.max(400, remainingMs - (Date.now() - startedAt));
+        }
+        const bar = toast.querySelector('.cerb-toast-progress');
+        if (bar) bar.style.animationPlayState = 'paused';
+    });
+
+    toast.addEventListener('mouseleave', () => {
+        if (toast.dataset.dismissed || remainingMs <= 0) return;
+        const bar = toast.querySelector('.cerb-toast-progress');
+        if (bar) bar.style.animationPlayState = 'running';
+        scheduleTimer(remainingMs);
+    });
+
+    toast._dismissFn = dismiss;
+    toast._resetTimerFn = resetTimer;
+
+    const closeBtn = toast.querySelector('.cerb-toast-close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dismiss();
+        });
+    }
+
+    if (remainingMs > 0) scheduleTimer(remainingMs);
+    return { dismiss, resetTimer };
+}
+
+function enforceToastStackLimit(container, maxCount = 4) {
+    while (container.children.length > maxCount) {
+        const oldest = container.firstChild;
+        if (oldest && oldest.parentNode === container) container.removeChild(oldest);
+        else break;
     }
 }
 
@@ -3222,10 +3460,12 @@ function showAutoRejectToast(username, reason, meta = {}) {
         const safeReason = escapeHtml(reasonText);
 
         const snap = resolveNotificationUserSnapshot(displayUser, meta?.channel, meta?.channelId, meta?.userObj);
+        let formatBadge = '';
         let formatSuffix = '';
         if (meta && meta.ranked !== undefined && meta.ranked !== null) {
             const ftNum = parseInt(meta.ranked, 10);
-            formatSuffix = !isNaN(ftNum) && ftNum > 0 ? ` · FT${ftNum}` : ' · Casual';
+            formatBadge = !isNaN(ftNum) && ftNum > 0 ? `FT${ftNum}` : 'Casual';
+            formatSuffix = ` · ${formatBadge}`;
         }
         const isFilteredOnly = meta?.filteredOnly === true;
         const channelSuffix = snap.channelName ? ` · #${snap.channelName}` : '';
@@ -3246,8 +3486,12 @@ function showAutoRejectToast(username, reason, meta = {}) {
             snapshot: snap
         });
 
+        const badgeLabel = formatBadge || (isFilteredOnly ? (t('autoReject.filteredLabel') || 'Filtered') : '');
+        const badgeTone = isFilteredOnly ? 'warn' : 'down';
+        const badgeHtml = badgeLabel ? `<span class="cerb-toast-badge tone-${badgeTone}">${escapeHtml(badgeLabel)}</span>` : '';
+
         const toast = document.createElement('div');
-        toast.className = isFilteredOnly ? 'cerb-toast cerb-toast-warn' : 'cerb-toast';
+        toast.className = (isFilteredOnly ? 'cerb-toast cerb-toast-warn' : 'cerb-toast') + ' is-clickable';
         toast.innerHTML = `
             <div class="cerb-toast-icon-wrap">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${iconStroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -3257,31 +3501,26 @@ function showAutoRejectToast(username, reason, meta = {}) {
                 </svg>
             </div>
             <div class="cerb-toast-content">
-                <div class="cerb-toast-user">${safeUser}</div>
+                <div class="cerb-toast-header">
+                    <div class="cerb-toast-user">${safeUser}</div>
+                    ${badgeHtml}
+                </div>
                 <div class="cerb-toast-desc">${descText}</div>
             </div>
             <button class="cerb-toast-close" title="${escapeHtml(t('ui.close') || 'Close')}">×</button>
-            <div class="cerb-toast-progress"></div>
+            <div class="cerb-toast-progress" style="animation: cerbToastBar 7500ms linear forwards;"></div>
         `;
 
-        const closeBtn = toast.querySelector('.cerb-toast-close');
-        const dismiss = () => {
-            if (toast.dataset.dismissed) return;
-            toast.dataset.dismissed = "true";
-            toast.classList.add('cerb-toast-out');
-            setTimeout(() => {
-                if (toast.parentNode === container) container.removeChild(toast);
-            }, 250);
-        };
-        if (closeBtn) closeBtn.addEventListener('click', dismiss);
+        toast.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.cerb-toast-close')) return;
+            if (typeof openPlayerProfileCard === 'function') {
+                openPlayerProfileCard(snap.userKey || displayUser, toast, 'toast');
+            }
+        });
 
+        attachToastLifecycle(toast, container, 7500);
         container.appendChild(toast);
-
-        while (container.children.length > 4) {
-            container.removeChild(container.firstChild);
-        }
-
-        setTimeout(dismiss, 9000);
+        enforceToastStackLimit(container, 4);
     } catch (e) {
         console.warn('[Cerberus] Error showing auto-reject toast:', e);
     }
@@ -3316,8 +3555,9 @@ function showFavoritePlayerToast(username, channelName, meta = {}) {
             snapshot: snap
         });
 
+        const favBadge = snap.channelName ? `#${snap.channelName}` : '★';
         const toast = document.createElement('div');
-        toast.className = 'cerb-toast cerb-toast-fav';
+        toast.className = 'cerb-toast cerb-toast-fav is-clickable';
         toast.innerHTML = `
             <div class="cerb-toast-icon-wrap">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="#4ade80" stroke="#4ade80" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
@@ -3325,50 +3565,48 @@ function showFavoritePlayerToast(username, channelName, meta = {}) {
                 </svg>
             </div>
             <div class="cerb-toast-content">
-                <div class="cerb-toast-user">${safeUser}</div>
+                <div class="cerb-toast-header">
+                    <div class="cerb-toast-user">${safeUser}</div>
+                    <span class="cerb-toast-badge tone-up">${escapeHtml(favBadge)}</span>
+                </div>
                 <div class="cerb-toast-desc">${t('favoriteJoin.toastJoined')}${channelText}</div>
             </div>
             <button class="cerb-toast-close" title="${escapeHtml(t('ui.close') || 'Close')}">×</button>
-            <div class="cerb-toast-progress"></div>
+            <div class="cerb-toast-progress" style="animation: cerbToastBar 7500ms linear forwards;"></div>
         `;
 
-        const closeBtn = toast.querySelector('.cerb-toast-close');
-        const dismiss = () => {
-            if (toast.dataset.dismissed) return;
-            toast.dataset.dismissed = "true";
-            toast.classList.add('cerb-toast-out');
-            setTimeout(() => {
-                if (toast.parentNode === container) container.removeChild(toast);
-            }, 250);
-        };
-        if (closeBtn) closeBtn.addEventListener('click', dismiss);
+        toast.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.cerb-toast-close')) return;
+            if (typeof openPlayerProfileCard === 'function') {
+                openPlayerProfileCard(snap.userKey || displayUser, toast, 'toast');
+            }
+        });
 
+        attachToastLifecycle(toast, container, 7500);
         container.appendChild(toast);
-
-        while (container.children.length > 4) {
-            container.removeChild(container.firstChild);
-        }
-
-        setTimeout(dismiss, 9000);
+        enforceToastStackLimit(container, 4);
     } catch (e) {
         console.warn('[Cerberus] Error showing favorite player toast:', e);
     }
 }
 
-function showSyncToast({ id, title, desc, type = 'sync', duration = 5000 }) {
+function showSyncToast({ id, title, desc, type = 'sync', duration = 5000, badge = null, badgeTone = 'neutral', chips = null, onClick = null, silentHistory = false }) {
     try {
         if (typeof document === 'undefined' || !document.body) return null;
         injectStyles();
 
-        if (type !== 'sync' && (title || desc)) {
-            const symbolMap = { success: '✓', warn: '⚠', error: '✕' };
+        if (type !== 'sync' && !silentHistory && (title || desc)) {
+            const symbolMap = { success: '✓', 'rank-up': '▲', 'rank-down': '▼', warn: '⚠', error: '✕' };
             const prefix = symbolMap[type] ? `${symbolMap[type]} ` : '';
             recordNativeNotification({
                 layout: 'mention',
                 kind: type,
                 title: `${prefix}${title || 'Cerberus'}`,
                 headerTitle: `${title || 'Cerberus'}: ${desc || ''}`,
-                desc: desc || ''
+                desc: desc || '',
+                badge: badge || null,
+                badgeTone: badgeTone || 'neutral',
+                chips: Array.isArray(chips) ? chips.filter(Boolean) : null
             });
         }
         let container = document.getElementById('cerbToastContainer');
@@ -3382,80 +3620,85 @@ function showSyncToast({ id, title, desc, type = 'sync', duration = 5000 }) {
         const iconMap = {
             'sync': '<svg style="animation: cerbSpin 1s linear infinite;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>',
             'success': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+            'rank-up': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+            'rank-down': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>',
             'warn': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
             'error': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
         };
 
+        const classMap = {
+            'sync': 'cerb-toast-sync',
+            'success': 'cerb-toast-success',
+            'rank-up': 'cerb-toast-rank-up',
+            'rank-down': 'cerb-toast-rank-down',
+            'warn': 'cerb-toast-warn',
+            'error': 'cerb-toast-error'
+        };
         const iconHtml = iconMap[type] || iconMap.sync;
-        const toastClass = type === 'sync' ? 'cerb-toast-sync' : (type === 'success' ? 'cerb-toast-success' : (type === 'warn' ? 'cerb-toast-warn' : ''));
+        const toastClass = classMap[type] || '';
+        const safeTone = ['up', 'down', 'info', 'warn', 'neutral'].includes(badgeTone) ? badgeTone : 'neutral';
+        const badgeHtml = badge ? `<span class="cerb-toast-badge tone-${safeTone}">${escapeHtml(badge)}</span>` : '';
+        const chipList = Array.isArray(chips) ? chips.filter(Boolean) : [];
+        const metaHtml = chipList.length > 0
+            ? `<div class="cerb-toast-meta">${chipList.map(c => `<span class="cerb-toast-chip">${escapeHtml(c)}</span>`).join('')}</div>`
+            : '';
 
         const targetId = id ? `cerbToast_${id}` : null;
         let toast = targetId ? document.getElementById(targetId) : null;
 
         if (toast && !toast.dataset.dismissed) {
-            toast.className = `cerb-toast ${toastClass}`.trim();
+            const wasSync = toast.classList.contains('cerb-toast-sync');
+            toast.className = `cerb-toast ${toastClass}${typeof onClick === 'function' ? ' is-clickable' : ''}`.trim();
+            if (wasSync && type !== 'sync') {
+                toast.classList.remove('cerb-toast-update');
+                void toast.offsetWidth;
+                toast.classList.add('cerb-toast-update');
+            }
             const iconWrap = toast.querySelector('.cerb-toast-icon-wrap');
             if (iconWrap) iconWrap.innerHTML = iconHtml;
-            const userEl = toast.querySelector('.cerb-toast-user');
-            if (userEl) userEl.textContent = title || '';
+            const headerEl = toast.querySelector('.cerb-toast-header');
+            if (headerEl) headerEl.innerHTML = `<div class="cerb-toast-user">${escapeHtml(title || '')}</div>${badgeHtml}`;
             const descEl = toast.querySelector('.cerb-toast-desc');
             if (descEl) descEl.textContent = desc || '';
 
-            if (toast._dismissTimeout) clearTimeout(toast._dismissTimeout);
+            const contentEl = toast.querySelector('.cerb-toast-content');
+            const oldMeta = toast.querySelector('.cerb-toast-meta');
+            if (oldMeta) oldMeta.remove();
+            if (contentEl && metaHtml) contentEl.insertAdjacentHTML('beforeend', metaHtml);
 
-            const oldBar = toast.querySelector('.cerb-toast-progress');
-            if (oldBar) oldBar.remove();
-
-            if (duration > 0) {
-                const newBar = document.createElement('div');
-                newBar.className = 'cerb-toast-progress';
-                newBar.style.animation = `cerbToastBar ${duration}ms linear forwards`;
-                toast.appendChild(newBar);
-                toast._dismissTimeout = setTimeout(() => {
-                    if (toast._dismissFn) toast._dismissFn();
-                }, duration);
-            }
+            toast._cerbOnClick = typeof onClick === 'function' ? onClick : null;
+            if (typeof toast._resetTimerFn === 'function') toast._resetTimerFn(duration);
             return toast;
         }
 
         toast = document.createElement('div');
         if (targetId) toast.id = targetId;
-        toast.className = `cerb-toast ${toastClass}`.trim();
+        toast.className = `cerb-toast ${toastClass}${typeof onClick === 'function' ? ' is-clickable' : ''}`.trim();
+        toast._cerbOnClick = typeof onClick === 'function' ? onClick : null;
         toast.innerHTML = `
             <div class="cerb-toast-icon-wrap">
                 ${iconHtml}
             </div>
             <div class="cerb-toast-content">
-                <div class="cerb-toast-user">${escapeHtml(title || '')}</div>
+                <div class="cerb-toast-header">
+                    <div class="cerb-toast-user">${escapeHtml(title || '')}</div>
+                    ${badgeHtml}
+                </div>
                 <div class="cerb-toast-desc">${escapeHtml(desc || '')}</div>
+                ${metaHtml}
             </div>
             <button class="cerb-toast-close" title="${escapeHtml(t('ui.close') || 'Close')}">×</button>
             ${duration > 0 ? `<div class="cerb-toast-progress" style="animation: cerbToastBar ${duration}ms linear forwards;"></div>` : ''}
         `;
 
-        const dismiss = () => {
-            if (toast.dataset.dismissed) return;
-            toast.dataset.dismissed = "true";
-            if (toast._dismissTimeout) clearTimeout(toast._dismissTimeout);
-            toast.classList.add('cerb-toast-out');
-            setTimeout(() => {
-                if (toast.parentNode === container) container.removeChild(toast);
-            }, 250);
-        };
-        toast._dismissFn = dismiss;
+        toast.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('.cerb-toast-close')) return;
+            if (typeof toast._cerbOnClick === 'function') toast._cerbOnClick(e);
+        });
 
-        const closeBtn = toast.querySelector('.cerb-toast-close');
-        if (closeBtn) closeBtn.addEventListener('click', dismiss);
-
+        attachToastLifecycle(toast, container, duration);
         container.appendChild(toast);
-
-        while (container.children.length > 4) {
-            container.removeChild(container.firstChild);
-        }
-
-        if (duration > 0) {
-            toast._dismissTimeout = setTimeout(dismiss, duration);
-        }
+        enforceToastStackLimit(container, 4);
 
         return toast;
     } catch (e) {
@@ -4418,7 +4661,8 @@ function createStreamersTab() {
             settingToggle('liveQueue.obsOverlayEnabled', t('settings.queueObsOverlay')) +
             settingSelect('liveQueue.obsOverlayTheme', t('settings.queueObsOverlayTheme'), [
                 { value: 'arcade_cyber', text: t('settings.obsThemeArcadeCyber') },
-                { value: 'evo_broadcast', text: t('settings.obsThemeEvoBroadcast') }
+                { value: 'evo_broadcast', text: t('settings.obsThemeEvoBroadcast') },
+                { value: 'retro_crt', text: t('settings.obsThemeRetroCrt') }
             ]) +
             settingInput('liveQueue.obsOverlayPort', t('settings.queueObsOverlayPort'), 'number', 'min="1024" max="65530"') +
             settingToggle('liveQueue.obsOverlayShowSubbar', t('settings.queueObsOverlaySubbar')) +
@@ -6767,7 +7011,10 @@ function openSelfProfileMenu(userKey, anchorEl) {
             syncBtn.textContent = t('profile.syncing');
             const res = await RankCache.syncUserRanking(activeGameId, userKey);
             if (res.success) {
-                syncBtn.textContent = t('profile.syncSuccess', { pos: res.position });
+                const deltaSuffix = (typeof res.delta === 'number' && res.delta !== 0)
+                    ? ` (${res.delta > 0 ? `▲ +${res.delta}` : `▼ ${res.delta}`})`
+                    : '';
+                syncBtn.textContent = t('profile.syncSuccess', { pos: res.position }) + deltaSuffix;
                 setTimeout(() => {
                     if (menu.classList.contains('visible')) {
                         openSelfProfileMenu(userKey, anchorEl);

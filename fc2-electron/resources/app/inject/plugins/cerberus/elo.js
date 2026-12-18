@@ -460,6 +460,114 @@ function analyzeEndgame(p1Name, p1Elo, score1, p2Name, p2Elo, score2, ftTarget, 
     };
 }
 
+function _findGlobalUser(FCADE, username, normUser) {
+    if (!FCADE?.globalUsers || !normUser) return null;
+    const direct = FCADE.globalUsers[normUser] || (username ? FCADE.globalUsers[username] : null);
+    if (direct) return direct;
+    const values = Object.values(FCADE.globalUsers);
+    for (let i = 0; i < values.length; i++) {
+        const u = values[i];
+        if (!u) continue;
+        const uName = u.name ? String(u.name).toLowerCase().trim() : '';
+        const uId = u.id ? String(u.id).toLowerCase().trim() : '';
+        if (uName === normUser || uId === normUser) return u;
+    }
+    return null;
+}
+
+function _extractChannelRank(userObj, FCADE, activeGameId) {
+    if (!userObj) return { found: false, value: null };
+    const cr = (userObj.channelRank && typeof userObj.channelRank === 'object') ? userObj.channelRank : null;
+    if (cr) {
+        if (activeGameId && activeGameId in cr) {
+            return { found: true, value: cr[activeGameId] };
+        }
+        const activeChanId = FCADE?.activeChannelId;
+        if (activeChanId && activeChanId in cr) {
+            const chanObj = Array.isArray(FCADE?.channels) ? FCADE.channels.find(c => c && c.id === activeChanId) : null;
+            if (!activeGameId || chanObj?.gameid === activeGameId || String(activeChanId).startsWith(`${activeGameId}-`)) {
+                return { found: true, value: cr[activeChanId] };
+            }
+        }
+        if (activeGameId && Array.isArray(FCADE?.channels)) {
+            for (const c of FCADE.channels) {
+                if (c && c.gameid === activeGameId && c.id && c.id in cr) {
+                    return { found: true, value: cr[c.id] };
+                }
+            }
+        }
+        if (activeGameId) {
+            const prefix = `${activeGameId}-`;
+            for (const k of Object.keys(cr)) {
+                if (k.startsWith(prefix)) return { found: true, value: cr[k] };
+            }
+        }
+    }
+    if (activeGameId && userObj.game && (userObj.game.id === activeGameId || userObj.game.gameid === activeGameId) && userObj.game.rank !== undefined) {
+        return { found: true, value: userObj.game.rank };
+    }
+    return { found: false, value: null };
+}
+
+function _extractDomRankFromItem(item, selector) {
+    if (!item) return { found: false, rankLetter: null, isUnranked: false };
+    const rImg = item.querySelector(selector);
+    if (rImg) {
+        const src = rImg.src || (typeof rImg.getAttribute === 'function' ? rImg.getAttribute('src') : '') || '';
+        const m = src.match(/rank(\d+)\.png/i);
+        if (m) {
+            if (m[1] === '0') return { found: true, rankLetter: null, isUnranked: true };
+            if (RANK_IMG_MAP[`rank${m[1]}`]) return { found: true, rankLetter: RANK_IMG_MAP[`rank${m[1]}`], isUnranked: false };
+        }
+        const imgTitle = (typeof rImg.getAttribute === 'function' ? rImg.getAttribute('title') : '') || rImg.title || '';
+        const tm = imgTitle.match(/^Rank\s+([EDCBAS])$/i);
+        if (tm) return { found: true, rankLetter: tm[1].toUpperCase(), isUnranked: false };
+    }
+    const rankBox = item.querySelector('.playerRank, .rankWrapper');
+    const boxTitle = rankBox ? ((typeof rankBox.getAttribute === 'function' ? rankBox.getAttribute('title') : '') || rankBox.title || '') : '';
+    const bm = boxTitle.match(/^Rank\s+([EDCBAS])$/i);
+    if (bm) return { found: true, rankLetter: bm[1].toUpperCase(), isUnranked: false };
+    return { found: false, rankLetter: null, isUnranked: false };
+}
+
+function _findDomRankForUser(scope, normUser, FCADE, activeGameId, normalizeUsername, getGameId) {
+    if (!scope || !normUser) return { found: false, rankLetter: null, isUnranked: false };
+    const normFn = typeof normalizeUsername === 'function' ? normalizeUsername : (s => String(s || '').trim());
+
+    const userItems = scope.querySelectorAll('.userItem');
+    for (const item of userItems) {
+        const pNameEl = item.querySelector('.playerName');
+        const rawText = pNameEl?.textContent || (typeof pNameEl?.getAttribute === 'function' ? pNameEl.getAttribute('title') : '') || '';
+        const pName = normFn(rawText).toLowerCase();
+        if (pName === normUser) {
+            const itemCw = typeof item.closest === 'function' ? item.closest('.channelWrapper') : null;
+            const itemGameId = (typeof getGameId === 'function' && itemCw) ? getGameId(FCADE, itemCw) : activeGameId;
+            if (!activeGameId || !itemGameId || itemGameId === activeGameId) {
+                const res = _extractDomRankFromItem(item, '.rankWrapper img, .rank img');
+                if (res.found) return res;
+            }
+            break;
+        }
+    }
+
+    const matchPlayers = scope.querySelectorAll('.matchItem .playerInfo');
+    for (const pInfo of matchPlayers) {
+        const pNameEl = pInfo.querySelector('.playerName');
+        const rawText = pNameEl?.textContent || (typeof pNameEl?.getAttribute === 'function' ? pNameEl.getAttribute('title') : '') || '';
+        const pName = normFn(rawText).toLowerCase();
+        if (pName === normUser) {
+            const itemCw = typeof pInfo.closest === 'function' ? pInfo.closest('.channelWrapper') : null;
+            const itemGameId = (typeof getGameId === 'function' && itemCw) ? getGameId(FCADE, itemCw) : activeGameId;
+            if (!activeGameId || !itemGameId || itemGameId === activeGameId) {
+                const res = _extractDomRankFromItem(pInfo, '.playerRank img, .rankWrapper img, .rank img');
+                if (res.found) return res;
+            }
+        }
+    }
+
+    return { found: false, rankLetter: null, isUnranked: false };
+}
+
 function getLocalUserInfo(FCADE, activeGameId, RankCache) {
     // Source 0: Local user resolution (FCADE / DOM / localStorage)
     const { getLocalUsername } = require('./utils.js');
@@ -482,52 +590,29 @@ function getLocalUserInfo(FCADE, activeGameId, RankCache) {
 
     // 1. Check FCADE globalUsers strictly for activeGameId (Live socket data first)
     if (normUser && FCADE?.globalUsers) {
-        const userObj = FCADE.globalUsers[normUser] || FCADE.globalUsers[username];
+        const userObj = _findGlobalUser(FCADE, username, normUser);
         if (userObj) {
-            let r = null;
-            if (activeGameId && userObj.channelRank && typeof userObj.channelRank === 'object' && activeGameId in userObj.channelRank) {
-                r = userObj.channelRank[activeGameId];
-            }
-            if (r === null && activeGameId && userObj.game && (userObj.game.id === activeGameId || userObj.game.gameid === activeGameId) && userObj.game.rank !== undefined) {
-                r = userObj.game.rank;
-            }
-            if (r !== null && r !== undefined) {
-                if (r === 0 || r === '0') {
+            const cr = _extractChannelRank(userObj, FCADE, activeGameId);
+            if (cr.found && cr.value !== null && cr.value !== undefined) {
+                if (cr.value === 0 || cr.value === '0') {
                     isExplicitlyUnranked = true;
                 } else {
-                    const parsed = parseRankLetter(r);
+                    const parsed = parseRankLetter(cr.value);
                     if (parsed) rankLetter = parsed;
                 }
             }
         }
     }
 
-    // 2. Check DOM sidebar for local user's own item in the active channel (Live DOM)
+    // 2. Check DOM sidebar & active match list in the active channel (Live DOM)
     if (!rankLetter && !isExplicitlyUnranked && normUser && typeof document !== 'undefined') {
-        const { getActiveChannelWrapper, getActiveGameId: getGameId } = require('./utils.js');
+        const { getActiveChannelWrapper, getActiveGameId: getGameId, normalizeUsername } = require('./utils.js');
         const cw = (typeof getActiveChannelWrapper === 'function' ? getActiveChannelWrapper() : null);
         const scope = cw || document;
-        const userItems = scope.querySelectorAll('.userItem');
-        for (const item of userItems) {
-            const pName = item.querySelector('.playerName')?.textContent?.trim()?.toLowerCase();
-            if (pName === normUser) {
-                const itemCw = item.closest('.channelWrapper');
-                const itemGameId = (typeof getGameId === 'function') ? getGameId(FCADE, itemCw) : activeGameId;
-                if (!itemGameId || itemGameId === activeGameId) {
-                    const rImg = item.querySelector('.rankWrapper img, .rank img');
-                    if (rImg) {
-                        const m = (rImg.src || rImg.getAttribute('src') || '').match(/rank(\d+)\.png/);
-                        if (m) {
-                            if (m[1] === '0') {
-                                isExplicitlyUnranked = true;
-                            } else if (RANK_IMG_MAP[`rank${m[1]}`]) {
-                                rankLetter = RANK_IMG_MAP[`rank${m[1]}`];
-                            }
-                        }
-                    }
-                }
-                break;
-            }
+        const domRes = _findDomRankForUser(scope, normUser, FCADE, activeGameId, normalizeUsername, getGameId);
+        if (domRes.found) {
+            if (domRes.isUnranked) isExplicitlyUnranked = true;
+            else if (domRes.rankLetter) rankLetter = domRes.rankLetter;
         }
     }
 
@@ -570,48 +655,26 @@ function getPlayerRankLetter(username, FCADE, activeGameId, RankCache) {
 
     // 1. Check FCADE.globalUsers (strictly for activeGameId) - Live socket data first
     if (FCADE?.globalUsers) {
-        const u = FCADE.globalUsers[norm] || FCADE.globalUsers[username];
+        const u = _findGlobalUser(FCADE, username, norm);
         if (u) {
-            let r = null;
-            if (activeGameId && u.channelRank && typeof u.channelRank === 'object' && activeGameId in u.channelRank) {
-                r = u.channelRank[activeGameId];
-            }
-            if (r === null && activeGameId && u.game && (u.game.id === activeGameId || u.game.gameid === activeGameId) && u.game.rank !== undefined) {
-                r = u.game.rank;
-            }
-            if (r !== null && r !== undefined) {
-                if (r === 0 || r === '0') return null; // Explicitly unranked live
-                const parsed = parseRankLetter(r);
+            const cr = _extractChannelRank(u, FCADE, activeGameId);
+            if (cr.found && cr.value !== null && cr.value !== undefined) {
+                if (cr.value === 0 || cr.value === '0') return null; // Explicitly unranked live
+                const parsed = parseRankLetter(cr.value);
                 if (parsed) return parsed;
             }
         }
     }
 
-    // 2. Check DOM sidebar in the active channel - Live DOM
+    // 2. Check DOM sidebar & active match list in the active channel - Live DOM
     if (typeof document !== 'undefined') {
         const { getActiveChannelWrapper, getActiveGameId: getGameId } = require('./utils.js');
         const cw = (typeof getActiveChannelWrapper === 'function' ? getActiveChannelWrapper() : null);
         const scope = cw || document;
-        const userItems = scope.querySelectorAll('.userItem');
-        for (const item of userItems) {
-            const pName = normalizeUsername(item.querySelector('.playerName')?.textContent || '').toLowerCase();
-            if (pName === norm) {
-                const itemCw = item.closest('.channelWrapper');
-                const itemGameId = (typeof getGameId === 'function') ? getGameId(FCADE, itemCw) : activeGameId;
-                if (!itemGameId || itemGameId === activeGameId) {
-                    const rImg = item.querySelector('.rankWrapper img, .rank img');
-                    if (rImg) {
-                        const m = (rImg.src || rImg.getAttribute('src') || '').match(/rank(\d+)\.png/);
-                        if (m) {
-                            if (m[1] === '0') return null; // Explicitly unranked live
-                            if (RANK_IMG_MAP[`rank${m[1]}`]) {
-                                return RANK_IMG_MAP[`rank${m[1]}`];
-                            }
-                        }
-                    }
-                }
-                break;
-            }
+        const domRes = _findDomRankForUser(scope, norm, FCADE, activeGameId, normalizeUsername, getGameId);
+        if (domRes.found) {
+            if (domRes.isUnranked) return null; // Explicitly unranked live
+            if (domRes.rankLetter) return domRes.rankLetter;
         }
     }
 

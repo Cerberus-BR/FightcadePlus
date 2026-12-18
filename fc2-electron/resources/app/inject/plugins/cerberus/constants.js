@@ -84,7 +84,7 @@ const defaultConfig = {
 };
 
 module.exports = {
-    CURRENT_VERSION: "3.1.2",
+    CURRENT_VERSION: "3.2.0",
     AVAILABLE_COUNTRIES,
     COUNTRY_NAME_TO_CODE,
     defaultConfig

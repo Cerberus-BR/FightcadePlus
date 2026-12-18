@@ -7,12 +7,15 @@ const path = require('path');
 
 const OVERLAY_THEMES = {
     arcade_cyber: path.join(__dirname, 'obs_overlay', 'arcade_cyber.html'),
-    evo_broadcast: path.join(__dirname, 'obs_overlay', 'evo_broadcast.html')
+    evo_broadcast: path.join(__dirname, 'obs_overlay', 'evo_broadcast.html'),
+    retro_crt: path.join(__dirname, 'obs_overlay', 'retro_crt.html')
 };
 const FRAME_HTML_PATH = path.join(__dirname, 'obs_overlay', 'full_frame.html');
 const DEFAULT_LOGO_PATH = path.join(__dirname, 'logo.png');
 const VORTEX_DIR = path.join(__dirname, 'obs_overlay', 'vortex_ring');
 const CREST_DIR = path.join(__dirname, 'obs_overlay', 'championship_crest');
+const SANWA_DIR = path.join(__dirname, 'obs_overlay', 'sanwa_button');
+const SFX_DIR = path.join(__dirname, 'obs_overlay', 'sfx');
 const FLAGS_DIR = path.resolve(__dirname, '../../../static/flags');
 
 const ASSET_MIME = {
@@ -34,6 +37,8 @@ const DEFAULT_PORT = 47391;
 const MAX_PORT_ATTEMPTS = 6;
 const VORTEX_FILE_RE = /^rank_(unranked|[EDCBAS])_vortex_ring\.webm$/;
 const CREST_FILE_RE = /^rank_(unranked|[EDCBAS])_crest\.webm$/;
+const SANWA_FILE_RE = /^rank_(unranked|[EDCBAS])_sanwa\.svg$/;
+const SFX_FILE_RE = /^crt_shatter_[12]\.mp3$/;
 const FLAG_FILE_RE = /^[a-z]{2}\.png$/i;
 
 let server = null;
@@ -87,18 +92,57 @@ function lookupGlobalUser(FCADE, username) {
     return null;
 }
 
-function resolvePlayerMeta(rawName, displayName) {
+function resolveMatchContext(FCADE, p1Raw, p2Raw) {
+    let cw = null;
+    let gameId = null;
+    const channelId = FCADE?.activeChannelId || null;
+
+    try {
+        const { getActiveGameId, getActiveChannelWrapper, normalizeUsername } = require('./utils.js');
+        if (typeof getActiveChannelWrapper === 'function') cw = getActiveChannelWrapper();
+        if (FCADE && typeof getActiveGameId === 'function') gameId = getActiveGameId(FCADE, cw);
+
+        const normFn = typeof normalizeUsername === 'function' ? normalizeUsername : (s => String(s || '').trim());
+        const n1 = !isGenericPlayerName(p1Raw) ? normFn(p1Raw).toLowerCase() : '';
+        const n2 = !isGenericPlayerName(p2Raw) ? normFn(p2Raw).toLowerCase() : '';
+
+        if ((n1 || n2) && typeof document !== 'undefined') {
+            const wrappers = document.querySelectorAll('.channelWrapper');
+            for (const w of wrappers) {
+                const matchItems = w.querySelectorAll('.matchItem');
+                for (const mItem of matchItems) {
+                    const names = Array.from(mItem.querySelectorAll('.playerInfo .playerName'))
+                        .map(el => normFn(el.textContent || (typeof el.getAttribute === 'function' ? el.getAttribute('title') : '') || '').toLowerCase())
+                        .filter(Boolean);
+                    const has1 = !n1 || names.includes(n1);
+                    const has2 = !n2 || names.includes(n2);
+                    if ((n1 && n2 && has1 && has2) || ((n1 || n2) && names.length > 0 && ((n1 && names.includes(n1)) || (n2 && names.includes(n2))))) {
+                        const matchedGameId = typeof getActiveGameId === 'function' ? getActiveGameId(FCADE, w) : gameId;
+                        return { cw: w, channelId: channelId || matchedGameId, gameId: matchedGameId || gameId };
+                    }
+                }
+            }
+        }
+    } catch (_) {}
+
+    return { cw, channelId, gameId };
+}
+
+function resolvePlayerMeta(rawName, displayName, matchCtx = null) {
     const candidate = !isGenericPlayerName(rawName) ? rawName : (!isGenericPlayerName(displayName) ? displayName : '');
     if (!candidate) return { rank: 'unranked', flag: '' };
 
     const FCADE = (typeof window !== 'undefined' && window.CerberusFCADE) ? window.CerberusFCADE : null;
     let lookupName = String(candidate).trim();
+    let normFn = (s) => String(s || '').trim();
     try {
         const { normalizeUsername } = require('./utils.js');
         if (typeof normalizeUsername === 'function') {
+            normFn = normalizeUsername;
             lookupName = normalizeUsername(lookupName) || lookupName;
         }
     } catch (_) {}
+    const normLower = lookupName.toLowerCase();
 
     let flag = '';
     const userObj = lookupGlobalUser(FCADE, lookupName);
@@ -107,16 +151,63 @@ function resolvePlayerMeta(rawName, displayName) {
     }
 
     let rank = 'unranked';
+    let ctx = matchCtx;
+    if (!ctx) ctx = resolveMatchContext(FCADE, candidate, '');
+    const activeGameId = ctx?.gameId || null;
+
     try {
-        const { getActiveGameId, getActiveChannelWrapper } = require('./utils.js');
-        const { getPlayerRankLetter } = require('./elo.js');
+        const { getPlayerRankLetter, parseRankLetter, RANK_IMG_MAP } = require('./elo.js');
         const { RankCache } = require('./api.js');
-        const cw = typeof getActiveChannelWrapper === 'function' ? getActiveChannelWrapper() : null;
-        const activeGameId = (FCADE && typeof getActiveGameId === 'function') ? getActiveGameId(FCADE, cw) : null;
         if (typeof getPlayerRankLetter === 'function') {
             const letter = getPlayerRankLetter(lookupName, FCADE, activeGameId, RankCache);
             if (letter && ['S', 'A', 'B', 'C', 'D', 'E'].includes(String(letter).toUpperCase())) {
                 rank = String(letter).toUpperCase();
+            }
+        }
+        if (rank === 'unranked' && userObj?.channelRank && typeof userObj.channelRank === 'object' && typeof parseRankLetter === 'function') {
+            const keys = [ctx?.channelId, activeGameId].filter(Boolean);
+            for (const k of keys) {
+                if (k in userObj.channelRank && userObj.channelRank[k] !== 0 && userObj.channelRank[k] !== '0') {
+                    const parsed = parseRankLetter(userObj.channelRank[k]);
+                    if (parsed) { rank = parsed; break; }
+                }
+            }
+        }
+        if ((rank === 'unranked' || !flag) && typeof document !== 'undefined') {
+            const scope = ctx?.cw || document;
+            const rows = scope.querySelectorAll('.matchItem .playerInfo, .userItem');
+            for (const row of rows) {
+                const pNameEl = row.querySelector('.playerName');
+                const pText = normFn(pNameEl?.textContent || (typeof pNameEl?.getAttribute === 'function' ? pNameEl.getAttribute('title') : '') || '').toLowerCase();
+                if (pText !== normLower) continue;
+
+                if (rank === 'unranked') {
+                    const rImg = row.querySelector('.playerRank img, .rankWrapper img, .rank img');
+                    if (rImg) {
+                        const src = rImg.src || (typeof rImg.getAttribute === 'function' ? rImg.getAttribute('src') : '') || '';
+                        const m = src.match(/rank(\d+)\.png/i);
+                        if (m && m[1] !== '0' && RANK_IMG_MAP?.[`rank${m[1]}`]) {
+                            rank = RANK_IMG_MAP[`rank${m[1]}`];
+                        } else {
+                            const rTitle = (typeof rImg.getAttribute === 'function' ? rImg.getAttribute('title') : '') || rImg.title || '';
+                            const tm = rTitle.match(/^Rank\s+([EDCBAS])$/i);
+                            if (tm) rank = tm[1].toUpperCase();
+                        }
+                    }
+                    if (rank === 'unranked') {
+                        const rBox = row.querySelector('.playerRank, .rankWrapper');
+                        const bTitle = rBox ? ((typeof rBox.getAttribute === 'function' ? rBox.getAttribute('title') : '') || rBox.title || '') : '';
+                        const bm = bTitle.match(/^Rank\s+([EDCBAS])$/i);
+                        if (bm) rank = bm[1].toUpperCase();
+                    }
+                }
+                if (!flag) {
+                    const flagEl = row.querySelector('.playerFlag, .flagWrapper');
+                    const bg = flagEl?.style?.backgroundImage || (typeof flagEl?.getAttribute === 'function' ? flagEl.getAttribute('style') : '') || '';
+                    const fm = bg.match(/flags\/([a-z]{2})\.png/i);
+                    if (fm && fm[1]) flag = fm[1].toUpperCase();
+                }
+                if (rank !== 'unranked' && flag) break;
             }
         }
     } catch (_) {}
@@ -252,8 +343,10 @@ function buildOverlayPayload() {
         st = require('./stream_score.js').getState();
     } catch (_) {}
 
-    const p1Meta = resolvePlayerMeta(st.rawP1Name, st.p1Name);
-    const p2Meta = resolvePlayerMeta(st.rawP2Name, st.p2Name);
+    const FCADE = (typeof window !== 'undefined' && window.CerberusFCADE) ? window.CerberusFCADE : null;
+    const matchCtx = resolveMatchContext(FCADE, st.rawP1Name || st.p1Name, st.rawP2Name || st.p2Name);
+    const p1Meta = resolvePlayerMeta(st.rawP1Name, st.p1Name, matchCtx);
+    const p2Meta = resolvePlayerMeta(st.rawP2Name, st.p2Name, matchCtx);
     const winnerStays = cfg.winnerStaysEnabled === true && st.winnerStaysEnabled === true;
 
     const totalP1 = Number(st.totalP1) || 0;
@@ -367,6 +460,10 @@ function serveFileWithRange(req, res, filePath, contentType, cacheControl) {
                 'Content-Type': contentType,
                 'Cache-Control': cacheControl
             });
+            if (req.method === 'HEAD') {
+                res.end();
+                return;
+            }
             fs.createReadStream(filePath, { start, end }).pipe(res);
             return;
         }
@@ -377,6 +474,10 @@ function serveFileWithRange(req, res, filePath, contentType, cacheControl) {
             'Content-Type': contentType,
             'Cache-Control': cacheControl
         });
+        if (req.method === 'HEAD') {
+            res.end();
+            return;
+        }
         fs.createReadStream(filePath).pipe(res);
     });
 }
@@ -517,6 +618,30 @@ function handleRequest(req, res) {
         }
         const filePath = path.join(CREST_DIR, fileName);
         serveFileWithRange(req, res, filePath, 'video/webm', 'public, max-age=86400');
+        return;
+    }
+
+    if (reqUrl.startsWith('/sanwa_button/')) {
+        const fileName = reqUrl.slice('/sanwa_button/'.length);
+        if (!SANWA_FILE_RE.test(fileName)) {
+            res.writeHead(403);
+            res.end('Forbidden');
+            return;
+        }
+        const filePath = path.join(SANWA_DIR, fileName);
+        serveFileWithRange(req, res, filePath, 'image/svg+xml; charset=utf-8', 'public, max-age=86400');
+        return;
+    }
+
+    if (reqUrl.startsWith('/sfx/')) {
+        const fileName = reqUrl.slice('/sfx/'.length);
+        if (!SFX_FILE_RE.test(fileName)) {
+            res.writeHead(403);
+            res.end('Forbidden');
+            return;
+        }
+        const filePath = path.join(SFX_DIR, fileName);
+        serveFileWithRange(req, res, filePath, 'audio/mpeg', 'public, max-age=86400');
         return;
     }
 

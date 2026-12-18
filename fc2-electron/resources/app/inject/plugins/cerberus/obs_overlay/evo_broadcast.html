@@ -490,7 +490,9 @@
   }
 
   function setVideoRank(el, rank) {
-    const safeRank = VALID_RANKS.has(rank) ? rank : 'unranked';
+    const rawRank = String(rank || '').trim();
+    const normRank = rawRank.toLowerCase() === 'unranked' ? 'unranked' : rawRank.toUpperCase();
+    const safeRank = VALID_RANKS.has(normRank) ? normRank : 'unranked';
     if (el.dataset.rank !== safeRank) {
       el.dataset.rank = safeRank;
       el.src = `/championship_crest/rank_${safeRank}_crest.webm`;

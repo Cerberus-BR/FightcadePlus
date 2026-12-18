@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <radialGradient id="rimB" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#161e2e"/>
+      <stop offset="100%" stop-color="#07090f"/>
+    </radialGradient>
+    <radialGradient id="capB" cx="44%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </radialGradient>
+    <radialGradient id="ledB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shineB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glintB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="capClipB">
+      <circle cx="40" cy="40" r="28"/>
+    </clipPath>
+  </defs>
+  <circle cx="40" cy="41" r="37.5" fill="#000000" opacity="0.55"/>
+  <circle cx="40" cy="40" r="37.5" fill="url(#rimB)" stroke="#38bdf8" stroke-width="1.1"/>
+  <rect x="38" y="3" width="4" height="3.5" rx="1" fill="#0d0f13" opacity="0.8"/>
+  <rect x="38" y="73.5" width="4" height="3.5" rx="1" fill="#0d0f13" opacity="0.8"/>
+  <rect x="3" y="38" width="3.5" height="4" rx="1" fill="#0d0f13" opacity="0.8"/>
+  <rect x="73.5" y="38" width="3.5" height="4" rx="1" fill="#0d0f13" opacity="0.8"/>
+  <circle cx="40" cy="40" r="34.5" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="42 66.4" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 40 40" to="360 40 40" dur="2.9s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="40" r="31" fill="#07080b"/>
+  <circle cx="40" cy="40" r="29.8" fill="none" stroke="#bae6fd" stroke-width="1.4" stroke-dasharray="14 32.8" opacity="0.75">
+    <animateTransform attributeName="transform" type="rotate" from="360 40 40" to="0 40 40" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="40" cy="40" r="28.5" fill="url(#capB)" stroke="#60a5fa" stroke-width="1.4"/>
+  <circle cx="40" cy="40" r="25" fill="url(#ledB)">
+    <animate attributeName="opacity" values="0.28;0.88;0.28" dur="2.3s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M16 33 A25 25 0 0 1 56 19 A27 27 0 0 0 16 33 Z" fill="url(#shineB)"/>
+  <g clip-path="url(#capClipB)">
+    <polygon points="18,10 30,10 12,70 0,70" fill="url(#glintB)">
+      <animateTransform attributeName="transform" type="translate" values="-62 0;-62 0;68 0;68 0" keyTimes="0;0.58;0.94;1" dur="3.3s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+  <path d="M30 27 H45 L49 31 V37 L46 40 L50 43 V49 L45 53 H30 Z M36 32 V37.5 H43 V32 Z M36 42.5 V48 H44 V42.5 Z" fill-rule="evenodd" fill="#0f172a" opacity="0.55" transform="translate(0,1.5)"/>
+  <path d="M30 27 H45 L49 31 V37 L46 40 L50 43 V49 L45 53 H30 Z M36 32 V37.5 H43 V32 Z M36 42.5 V48 H44 V42.5 Z" fill-rule="evenodd" fill="#f0f9ff"/>
+</svg>

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FightcadePlus OBS — Frame Completo 1920×1080</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Chakra+Petch:wght@600;700&family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap');
 
   :root {
     --font-ui: 'Barlow Condensed', 'Chakra Petch', 'Bahnschrift', 'Segoe UI', sans-serif;
     --font-cyber: 'Chakra Petch', 'Bahnschrift', 'Segoe UI', sans-serif;
     --font-num: 'Orbitron', 'Barlow Condensed', 'Bahnschrift', sans-serif;
+    --font-pixel: 'Press Start 2P', 'Consolas', monospace;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -120,6 +121,13 @@
       repeating-linear-gradient(-45deg, rgba(0,229,255,0.025) 0px, rgba(0,229,255,0.025) 2px, transparent 2px, transparent 10px),
       linear-gradient(180deg, #090d1a 0%, #050711 100%);
   }
+  .theme-crt #maskedFrameBg {
+    background:
+      radial-gradient(circle at 36% 2%, rgba(255, 176, 0, 0.14), transparent 38%),
+      radial-gradient(circle at 85% 92%, rgba(250, 204, 21, 0.08), transparent 38%),
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.035) 1px, transparent 0) 0 0 / 8px 8px,
+      linear-gradient(180deg, #1b1d24 0%, #101217 45%, #090a0d 100%);
+  }
 
   #overlayLayer {
     position: absolute;
@@ -160,6 +168,18 @@
   }
   .theme-cyber .sb-wing.is-winner { border-top-color: #FFB800; }
 
+  .theme-crt .sb-wing {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.022) 0px, rgba(255,255,255,0.022) 1px, transparent 1px, transparent 4px),
+      linear-gradient(180deg, #242731 0%, #13151c 52%, #0a0b0f 100%);
+    border-top: 3px solid #474d5e;
+    border-bottom: 3px solid #090a0d;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 10px 24px rgba(0,0,0,0.75);
+  }
+  .theme-crt .sb-wing-p1 { padding-left: 84px; border-left: 3px solid #2b2f3a; border-radius: 6px 0 0 6px; box-shadow: inset 0 3px 0 rgba(56, 189, 248, 0.45), 0 10px 24px rgba(0,0,0,0.75); }
+  .theme-crt .sb-wing-p2 { flex-direction: row-reverse; padding-right: 84px; border-right: 3px solid #2b2f3a; border-radius: 0 6px 6px 0; box-shadow: inset 0 3px 0 rgba(248, 113, 113, 0.45), 0 10px 24px rgba(0,0,0,0.75); }
+  .theme-crt .sb-wing.is-winner { border-top-color: #FACC15; box-shadow: inset 0 3px 0 rgba(250, 204, 21, 0.75), 0 10px 24px rgba(0,0,0,0.75); }
+
   .rank-socket {
     position: absolute; top: 50%; transform: translateY(-50%);
     width: 70px; height: 70px; z-index: 8;
@@ -167,7 +187,11 @@
   }
   .rank-socket-p1 { left: 6px; }
   .rank-socket-p2 { right: 6px; }
-  .rank-socket video { width: 70px; height: 70px; object-fit: contain; display: block; }
+  .rank-socket video,
+  .rank-socket img.rank-svg { width: 70px; height: 70px; object-fit: contain; display: block; }
+  .rank-socket img.rank-svg { display: none; }
+  .theme-crt .rank-socket video { display: none; }
+  .theme-crt .rank-socket img.rank-svg { display: block; }
 
   .sb-ident { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 0 16px; flex: 1; }
   .sb-wing-p2 .sb-ident { flex-direction: row-reverse; text-align: right; }
@@ -203,6 +227,9 @@
   .theme-cyber .sb-wing-p2 .sb-pip { transform: skewX(22deg); }
   .theme-cyber .sb-pip.on-p1 { background: #00E5FF; border-color: #BAE6FD; box-shadow: 0 0 8px rgba(0,229,255,0.6); }
   .theme-cyber .sb-pip.on-p2 { background: #FF2A6D; border-color: #FBCFE8; box-shadow: 0 0 8px rgba(255,42,109,0.6); }
+  .theme-crt .sb-pip { border-radius: 2px; background: #0d0f14; border-color: #333845; }
+  .theme-crt .sb-pip.on-p1 { background: radial-gradient(circle, #bae6fd, #38BDF8); border-color: #E0F2FE; box-shadow: 0 0 8px rgba(56,189,248,0.6); }
+  .theme-crt .sb-pip.on-p2 { background: radial-gradient(circle, #fecaca, #F87171); border-color: #FEE2E2; box-shadow: 0 0 8px rgba(248,113,113,0.6); }
   .sb-pip.on-win { background: #F5B430 !important; border-color: #FDE68A !important; }
 
   .sb-bar-wrap { display: flex; align-items: center; gap: 8px; }
@@ -217,6 +244,8 @@
   .sb-bar-fill.fill-p2 { margin-left: auto; background: #EF4444; }
   .theme-cyber .sb-bar-fill.fill-p1 { background: #00E5FF; }
   .theme-cyber .sb-bar-fill.fill-p2 { background: #FF2A6D; }
+  .theme-crt .sb-bar-fill.fill-p1 { background: #38BDF8; }
+  .theme-crt .sb-bar-fill.fill-p2 { background: #F87171; }
   .sb-bar-fill.fill-win { background: #F5B430 !important; }
   .sb-bar-pct { font-family: var(--font-num); font-size: 12px; font-weight: 700; color: #CBD5E1; }
 
@@ -241,6 +270,10 @@
   .theme-cyber .sb-wing-p1 .sb-score { background: rgba(5,8,16,0.95); border-left: 2px solid rgba(0,229,255,0.5); color: #E0FCFF; text-shadow: 0 0 14px rgba(0,229,255,0.65); }
   .theme-cyber .sb-wing-p2 .sb-score { background: rgba(5,8,16,0.95); border-right: 2px solid rgba(255,42,109,0.5); color: #FFE4EC; text-shadow: 0 0 14px rgba(255,42,109,0.65); }
   .theme-cyber .sb-wing.is-winner .sb-score { color: #FFF4CC; text-shadow: 0 0 16px rgba(255,184,0,0.65); }
+  .theme-crt .sb-score { background: #050608; border: 2px solid #2b2f3a; border-radius: 4px; height: 48px; margin: 0 8px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.95); }
+  .theme-crt .sb-wing-p1 .sb-score { color: #FFB000; text-shadow: 0 0 12px rgba(255,176,0,0.65); }
+  .theme-crt .sb-wing-p2 .sb-score { color: #FF5252; text-shadow: 0 0 12px rgba(255,82,82,0.65); }
+  .theme-crt .sb-wing.is-winner .sb-score { color: #FEF08A; text-shadow: 0 0 16px rgba(250,204,21,0.85); }
 
   @keyframes scoreBump { 0% { transform: scale(1); } 35% { transform: scale(1.28); } 100% { transform: scale(1); } }
   .score-bump { animation: scoreBump 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -253,6 +286,8 @@
   }
   .theme-evo .sb-core { border-top: 3px solid #F5B430; border-bottom: 3px solid #F5B430; border-left: 1px solid rgba(255,255,255,0.16); border-right: 1px solid rgba(255,255,255,0.16); }
   .theme-cyber .sb-core { margin: 0 -8px; clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%); border-top: 2px solid #FFB800; border-bottom: 2px solid #FFB800; }
+  .theme-crt .sb-core { border: 3px solid #474d5e; border-radius: 6px; background: linear-gradient(180deg, #272b36 0%, #090a0e 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 8px 24px rgba(0,0,0,0.85); }
+  .theme-crt .sb-core-brand { font-family: var(--font-pixel); font-size: 7px; color: #FACC15; margin-bottom: 4px; }
   .sb-core-brand { font-size: 9px; font-weight: 800; letter-spacing: 0.14em; color: #F5B430; }
   .sb-core-ft { font-family: var(--font-num); font-size: 27px; font-weight: 900; line-height: 1; }
   .sb-core-ft.ft-md { font-size: 24px; }
@@ -265,6 +300,32 @@
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 0 28px rgba(0,0,0,0.55);
   }
   .theme-cyber #gameplayFrame { border-color: rgba(0, 229, 255, 0.72); box-shadow: inset 0 0 18px rgba(0, 229, 255, 0.14), 0 0 24px rgba(0, 229, 255, 0.14); }
+  .crt-bezel-svg { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+  .theme-crt #gameplayFrame { border: none; box-shadow: 0 0 36px rgba(0,0,0,0.85); overflow: hidden; }
+  .theme-crt .crt-bezel-svg { display: block; }
+  .theme-crt .corner { display: none !important; }
+
+  #crtShatterFlash, #crtShatterCanvas {
+    display: none; position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+  }
+  #crtShatterFlash { opacity: 0; }
+  .theme-crt #crtShatterFlash, .theme-crt #crtShatterCanvas { display: block; }
+
+  @keyframes crtImpactShake {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    14%  { transform: translate3d(-7px, 4px, 0) scale(1.005); }
+    30%  { transform: translate3d(7px, -4px, 0) scale(1.003); }
+    48%  { transform: translate3d(-4px, 3px, 0) scale(1.001); }
+    70%  { transform: translate3d(3px, -2px, 0); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes crtImpactFlash {
+    0%   { opacity: 0.78; }
+    100% { opacity: 0; }
+  }
+  #gameplayFrame.crt-shaking { animation: crtImpactShake 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  #crtShatterFlash.crt-flash-active { animation: crtImpactFlash 240ms ease-out forwards; }
 
   /* 3. Webcam Frame (16:9 / 4:3) */
   #camFrame {
@@ -273,6 +334,10 @@
     box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
   }
   .theme-cyber #camFrame { border-color: rgba(255, 42, 109, 0.72); box-shadow: inset 0 0 16px rgba(255, 42, 109, 0.14); }
+  .theme-crt #camFrame {
+    border: 6px solid #1b1d24; border-radius: 6px;
+    box-shadow: inset 0 0 0 2px #090a0d, inset 0 0 18px rgba(0,0,0,0.85), 0 0 0 1px #3f4452;
+  }
   .cam-live-pill {
     position: absolute; left: 14px; top: 12px;
     display: flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 4px;
@@ -286,6 +351,7 @@
     font-size: 18px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   }
   .theme-cyber .cam-tag { border-left-color: #FF2A6D; font-family: var(--font-cyber); }
+  .theme-crt .cam-tag { border-left-color: #FFB000; background: rgba(11, 12, 16, 0.92); }
 
   .corner { position: absolute; width: 18px; height: 18px; border-color: #F5B430; border-style: solid; }
   .theme-cyber .corner { border-color: #00E5FF; }
@@ -310,17 +376,20 @@
     display: flex; flex-direction: column; overflow: hidden;
   }
   .theme-cyber #middleBox { border-top-color: #00E5FF; background: rgba(8, 12, 22, 0.90); font-family: var(--font-cyber); }
+  .theme-crt #middleBox { border: 2px solid #3f4452; border-top: 3px solid #FFB000; border-radius: 6px; background: rgba(14, 16, 22, 0.94); box-shadow: inset 0 0 20px rgba(0,0,0,0.65); }
   #middleBox.is-cutout { background: transparent !important; }
   .mid-header {
     height: 40px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
     background: rgba(16, 21, 32, 0.96); border-bottom: 1px solid rgba(255,255,255,0.1);
     font-size: 16px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   }
+  .theme-crt .mid-header { background: linear-gradient(180deg, #22252f 0%, #14161c 100%); border-bottom: 2px solid #090a0d; }
   .mid-pill {
     font-size: 13px; padding: 2px 10px; border-radius: 4px;
     background: rgba(37, 99, 235, 0.25); border: 1px solid rgba(96, 165, 250, 0.45); color: #93C5FD;
   }
   .theme-cyber .mid-pill { background: rgba(0, 229, 255, 0.16); border-color: rgba(0, 229, 255, 0.45); color: #67E8F9; }
+  .theme-crt .mid-pill { background: rgba(255, 176, 0, 0.16); border-color: rgba(255, 176, 0, 0.45); color: #FDE68A; }
 
   #queueContent { flex: 1; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
   .champ-card {
@@ -339,10 +408,12 @@
   }
   .q-row.is-next { background: rgba(37, 99, 235, 0.16); border-color: rgba(96, 165, 250, 0.4); }
   .theme-cyber .q-row.is-next { background: rgba(0, 229, 255, 0.12); border-color: rgba(0, 229, 255, 0.45); }
+  .theme-crt .q-row.is-next { background: rgba(255, 176, 0, 0.14); border-color: rgba(255, 176, 0, 0.45); }
   .q-idx { color: #94A3B8; width: 34px; font-family: var(--font-num); font-size: 16px; }
   .q-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .q-next-badge { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #93C5FD; }
   .theme-cyber .q-next-badge { color: #67E8F9; }
+  .theme-crt .q-next-badge { color: #FACC15; }
   .q-empty-msg { flex: 1; display: flex; align-items: center; justify-content: center; color: #64748B; font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
   #customContent { flex: 1; display: none; padding: 16px 18px; flex-direction: column; overflow: hidden; }
@@ -354,6 +425,7 @@
     white-space: pre-wrap; overflow: hidden;
   }
   .theme-cyber .custom-text-card { border-left-color: #00E5FF; }
+  .theme-crt .custom-text-card { border-left-color: #FFB000; }
   .custom-img-wrap { width: 100%; height: 100%; display: none; align-items: center; justify-content: center; overflow: hidden; }
   .custom-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
@@ -365,6 +437,7 @@
     display: flex; align-items: center; gap: 16px; padding: 14px 18px;
   }
   .theme-cyber #brandCard { border-bottom-color: #00E5FF; font-family: var(--font-cyber); }
+  .theme-crt #brandCard { border: 2px solid #3f4452; border-bottom: 3px solid #FFB000; border-radius: 6px; background: linear-gradient(180deg, #1b1d24 0%, #0b0c10 100%); }
   .brand-logo-box {
     width: 112px; height: 112px; flex-shrink: 0; border-radius: 10px;
     background: rgba(6, 9, 15, 0.9); border: 1px solid rgba(245, 180, 48, 0.4);
@@ -372,11 +445,13 @@
     box-shadow: 0 6px 18px rgba(0,0,0,0.6);
   }
   .theme-cyber .brand-logo-box { border-color: rgba(0, 229, 255, 0.45); }
+  .theme-crt .brand-logo-box { border-color: rgba(255, 176, 0, 0.5); background: #07080b; }
   .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .brand-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
   .brand-title { font-size: 26px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand-sub { font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #F5B430; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .theme-cyber .brand-sub { color: #00E5FF; }
+  .theme-crt .brand-sub { color: #FFB000; }
   .brand-socials { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
   .soc-pill { padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); font-size: 13px; font-weight: 700; color: #CBD5E1; }
   .brand-footer-line { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #94A3B8; text-transform: uppercase; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -417,6 +492,7 @@
         <div class="sb-wing sb-wing-p1" id="wingP1">
           <div class="rank-socket rank-socket-p1">
             <video id="videoP1" autoplay loop muted playsinline></video>
+            <img id="rankImgP1" class="rank-svg" src="/sanwa_button/rank_unranked_sanwa.svg" alt="">
           </div>
           <div class="sb-ident">
             <div class="flag-badge is-empty" id="flagP1"></div>
@@ -439,6 +515,7 @@
         <div class="sb-wing sb-wing-p2" id="wingP2">
           <div class="rank-socket rank-socket-p2">
             <video id="videoP2" autoplay loop muted playsinline></video>
+            <img id="rankImgP2" class="rank-svg" src="/sanwa_button/rank_unranked_sanwa.svg" alt="">
           </div>
           <div class="sb-ident">
             <div class="flag-badge is-empty" id="flagP2"></div>
@@ -455,6 +532,40 @@
       </div>
 
       <div id="gameplayFrame">
+        <div id="crtShatterFlash"></div>
+        <canvas id="crtShatterCanvas" width="880" height="660"></canvas>
+        <svg class="crt-bezel-svg" viewBox="0 0 1320 990" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="crtBezelTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#050608"/><stop offset="55%" stop-color="#353842"/><stop offset="100%" stop-color="#111318"/>
+            </linearGradient>
+            <linearGradient id="crtBezelBot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#111318"/><stop offset="45%" stop-color="#353842"/><stop offset="100%" stop-color="#050608"/>
+            </linearGradient>
+            <linearGradient id="crtBezelLeft" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#050608"/><stop offset="55%" stop-color="#353842"/><stop offset="100%" stop-color="#111318"/>
+            </linearGradient>
+            <linearGradient id="crtBezelRight" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#111318"/><stop offset="45%" stop-color="#353842"/><stop offset="100%" stop-color="#050608"/>
+            </linearGradient>
+            <linearGradient id="crtGlassGlare" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+              <stop offset="35%" stop-color="#ffffff" stop-opacity="0.02"/>
+              <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id="crtScan" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="1" fill="#000000" fill-opacity="0.08"/>
+            </pattern>
+          </defs>
+          <polygon points="0,0 1320,0 1288,30 32,30" fill="url(#crtBezelTop)"/>
+          <polygon points="32,960 1288,960 1320,990 0,990" fill="url(#crtBezelBot)"/>
+          <polygon points="0,0 32,30 32,960 0,990" fill="url(#crtBezelLeft)"/>
+          <polygon points="1288,30 1320,0 1320,990 1288,960" fill="url(#crtBezelRight)"/>
+          <path fill="#0a0b0e" fill-rule="evenodd" d="M28,26 H1292 V964 H28 Z M52,40 Q660,26 1268,40 Q1292,495 1268,950 Q660,964 52,950 Q28,495 52,40 Z"/>
+          <path fill="none" stroke="#4b5162" stroke-width="2" d="M52,40 Q660,26 1268,40 Q1292,495 1268,950 Q660,964 52,950 Q28,495 52,40 Z"/>
+          <path fill="url(#crtScan)" d="M52,40 Q660,26 1268,40 Q1292,495 1268,950 Q660,964 52,950 Q28,495 52,40 Z"/>
+          <path fill="url(#crtGlassGlare)" d="M52,40 Q660,26 1268,40 Q1292,495 1268,950 Q660,964 52,950 Q28,495 52,40 Z"/>
+        </svg>
         <div class="corner c-tl"></div><div class="corner c-tr"></div>
         <div class="corner c-bl"></div><div class="corner c-br"></div>
         <div class="measure-tag">4:3 GAMEPLAY • 1320×990 (X:24 Y:82)</div>
@@ -527,6 +638,8 @@
   const params = new URLSearchParams(location.search);
   const forcedTheme = params.get('theme');
   const isPreview = params.get('preview') === '1';
+  const shatterEnabled = params.get('shatter') !== '0';
+  const shatterSoundEnabled = params.get('sound') !== '0';
   if (isPreview) document.body.classList.add('preview-mode');
   if (params.get('measures') === '1') document.body.classList.add('show-measures');
 
@@ -542,8 +655,18 @@
   window.addEventListener('resize', fitCanvas);
   fitCanvas();
 
-  function setVideoRank(el, rank, themeId) {
-    const safeRank = VALID_RANKS.has(rank) ? rank : 'unranked';
+  function setVideoRank(el, imgEl, rank, themeId) {
+    const rawRank = String(rank || '').trim();
+    const normRank = rawRank.toLowerCase() === 'unranked' ? 'unranked' : rawRank.toUpperCase();
+    const safeRank = VALID_RANKS.has(normRank) ? normRank : 'unranked';
+    if (themeId === 'retro_crt') {
+      const svgSrc = `/sanwa_button/rank_${safeRank}_sanwa.svg`;
+      if (imgEl && imgEl.dataset.src !== svgSrc) {
+        imgEl.dataset.src = svgSrc;
+        imgEl.src = svgSrc;
+      }
+      return;
+    }
     const src = themeId === 'arcade_cyber'
       ? `/vortex_ring/rank_${safeRank}_vortex_ring.webm`
       : `/championship_crest/rank_${safeRank}_crest.webm`;
@@ -621,6 +744,786 @@
 
   let prevScore1 = null;
   let prevScore2 = null;
+  let hasAppliedInitialState = false;
+  let prevWinnerSide = null;
+
+  // --- Retro CRT Curved Glass Shatter & Studio Audio Engine ---
+  const SHATTER_W = 880;
+  const SHATTER_H = 660;
+  const SHATTER_SCALE = SHATTER_W / 640; // 1.375
+  let shatterAudioCtx = null;
+  let shatterSfxBuffers = null;
+  let shatterSfxPromise = null;
+  let shatterRafId = null;
+  let shatterRunId = 0;
+
+  function shatterRand(min, max) { return min + Math.random() * (max - min); }
+  function shatterClamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+  function shatterEaseOut(t) { return 1 - Math.pow(1 - shatterClamp(t, 0, 1), 3); }
+
+  function preloadShatterSfx() {
+    if (shatterSfxPromise) return shatterSfxPromise;
+    shatterSfxPromise = Promise.all([
+      fetch('/sfx/crt_shatter_1.mp3').then(r => r.ok ? r.arrayBuffer() : null),
+      fetch('/sfx/crt_shatter_2.mp3').then(r => r.ok ? r.arrayBuffer() : null)
+    ]).then(([ab1, ab2]) => {
+      if (!ab1 || !ab2) return null;
+      shatterSfxBuffers = { ab1, ab2, clip1: null, clip2: null };
+      return shatterSfxBuffers;
+    }).catch(() => null);
+    return shatterSfxPromise;
+  }
+
+  async function ensureDecodedShatterClips() {
+    if (!shatterSoundEnabled) return null;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      if (!shatterAudioCtx) shatterAudioCtx = new AC();
+      if (shatterAudioCtx.state === 'suspended') {
+        await shatterAudioCtx.resume().catch(() => {});
+      }
+      const data = await preloadShatterSfx();
+      if (!data) return null;
+      if (data.clip1 && data.clip2) return data;
+      const [clip1, clip2] = await Promise.all([
+        shatterAudioCtx.decodeAudioData(data.ab1.slice(0)),
+        shatterAudioCtx.decodeAudioData(data.ab2.slice(0))
+      ]);
+      data.clip1 = clip1;
+      data.clip2 = clip2;
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function playCrtShatterSound(panes, firstIdx, clips) {
+    if (!shatterAudioCtx || !clips || !clips.clip1 || !clips.clip2) return;
+    try {
+      const ac = shatterAudioCtx;
+      const now = ac.currentTime;
+      const hasPanner = typeof ac.createStereoPanner === 'function';
+
+      const comp = ac.createDynamicsCompressor();
+      comp.threshold.setValueAtTime(-8, now);
+      comp.knee.setValueAtTime(10, now);
+      comp.ratio.setValueAtTime(4, now);
+      comp.attack.setValueAtTime(0.002, now);
+      comp.release.setValueAtTime(0.08, now);
+      comp.connect(ac.destination);
+
+      function playSlice(buf, atSec, offsetSec, durSec, rate, gainVal, panVal, hpFreq, fadeOutSec) {
+        const t = now + Math.max(0, atSec);
+        const safeOffset = shatterClamp(offsetSec, 0, Math.max(0, buf.duration - 0.02));
+        const maxDur = Math.max(0.02, (buf.duration - safeOffset) / Math.max(0.25, rate));
+        const playDur = Math.min(durSec, maxDur);
+
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.setValueAtTime(rate, t);
+
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(gainVal, t + 0.004);
+        if (fadeOutSec && fadeOutSec > 0 && playDur > fadeOutSec) {
+          g.gain.setValueAtTime(gainVal, t + playDur - fadeOutSec);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + playDur);
+        } else {
+          g.gain.setValueAtTime(gainVal, t + Math.max(0.005, playDur - 0.015));
+          g.gain.exponentialRampToValueAtTime(0.0008, t + playDur);
+        }
+
+        let tailNode = src;
+        if (hpFreq && hpFreq > 0) {
+          const hp = ac.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.setValueAtTime(hpFreq, t);
+          tailNode.connect(hp);
+          tailNode = hp;
+        }
+        tailNode.connect(g);
+
+        if (hasPanner) {
+          const panner = ac.createStereoPanner();
+          panner.pan.setValueAtTime(shatterClamp(panVal || 0, -0.9, 0.9), t);
+          g.connect(panner);
+          panner.connect(comp);
+        } else {
+          g.connect(comp);
+        }
+
+        src.start(t, safeOffset, playDur * rate + 0.02);
+        src.stop(t + playDur + 0.03);
+      }
+
+      const firstPan = (panes[firstIdx].cx / SHATTER_W) * 2 - 1;
+      playSlice(clips.clip1, 0, 0.0, 0.24, 1.08, 0.95, -0.25, 0, 0.09);
+      playSlice(clips.clip2, 0.12, 0.01, 0.08, 1.48, 0.36, -0.5, 2200, 0.035);
+      playSlice(clips.clip1, 0.29, 0.01, 0.08, 1.38, 0.34, 0.2, 2200, 0.035);
+      playSlice(clips.clip2, 0.50, 0.01, 0.08, 1.62, 0.30, 0.52, 2200, 0.035);
+      playSlice(clips.clip1, 0.95, 0.82, 0.06, 1.45, 0.22, firstPan, 3200, 0.03);
+      playSlice(clips.clip2, 1.16, 0.0, 0.09, 1.42, 0.42, firstPan, 1800, 0.04);
+      playSlice(clips.clip1, 1.86, 0.0, 0.78, 1.12, 0.80, firstPan, 0, 0.14);
+
+      const remaining = panes
+        .filter((_, idx) => idx !== firstIdx)
+        .sort((a, b) => a.dropStartMs - b.dropStartMs);
+      const step = Math.max(1, Math.floor(remaining.length / 5));
+      remaining.filter((_, i) => i % step === 0).slice(0, 5).forEach((p, idx) => {
+        const pan = (p.cx / SHATTER_W) * 2 - 1;
+        const dropSec = p.dropStartMs / 1000;
+        const buf = idx % 2 === 0 ? clips.clip2 : clips.clip1;
+        playSlice(buf, dropSec, 0.01, 0.075, shatterRand(1.2, 1.55), 0.28, pan, 2000, 0.03);
+      });
+
+      playSlice(clips.clip2, 2.42, 0.0, clips.clip2.duration, 0.96, 0.95, -0.15, 0, 0.06);
+      playSlice(clips.clip1, 2.68, 0.0, clips.clip1.duration, 0.88, 0.84, 0.25, 900, 0.08);
+      playSlice(clips.clip2, 3.02, 0.34, Math.max(0.2, clips.clip2.duration - 0.34), 0.84, 0.58, 0.0, 0, 0.12);
+    } catch (_) {}
+  }
+
+  function shatterClipEdge(poly, isInside, intersect) {
+    if (!poly.length) return [];
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % poly.length];
+      const aIn = isInside(a);
+      const bIn = isInside(b);
+      if (aIn && bIn) out.push(b);
+      else if (aIn && !bIn) out.push(intersect(a, b));
+      else if (!aIn && bIn) { out.push(intersect(a, b)); out.push(b); }
+    }
+    return out;
+  }
+
+  function shatterClipToRect(poly) {
+    let out = poly;
+    out = shatterClipEdge(out, p => p.x >= 0, (a, b) => ({ x: 0, y: a.y + (b.y - a.y) * ((0 - a.x) / (b.x - a.x || 1e-9)) }));
+    out = shatterClipEdge(out, p => p.x <= SHATTER_W, (a, b) => ({ x: SHATTER_W, y: a.y + (b.y - a.y) * ((SHATTER_W - a.x) / (b.x - a.x || 1e-9)) }));
+    out = shatterClipEdge(out, p => p.y >= 0, (a, b) => ({ x: a.x + (b.x - a.x) * ((0 - a.y) / (b.y - a.y || 1e-9)), y: 0 }));
+    out = shatterClipEdge(out, p => p.y <= SHATTER_H, (a, b) => ({ x: a.x + (b.x - a.x) * ((SHATTER_H - a.y) / (b.y - a.y || 1e-9)), y: SHATTER_H }));
+    return out;
+  }
+
+  function shatterPolyStats(poly) {
+    let area2 = 0, cx = 0, cy = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % poly.length];
+      const cross = a.x * b.y - b.x * a.y;
+      area2 += cross;
+      cx += (a.x + b.x) * cross;
+      cy += (a.y + b.y) * cross;
+    }
+    if (Math.abs(area2) < 1e-3) return { area: 0, cx: poly[0]?.x || 0, cy: poly[0]?.y || 0 };
+    return { area: Math.abs(area2) * 0.5, cx: cx / (3 * area2), cy: cy / (3 * area2) };
+  }
+
+  function shatterPointInPoly(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i].x, yi = poly[i].y;
+      const xj = poly[j].x, yj = poly[j].y;
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-9) + xi) inside = !inside;
+    }
+    return inside;
+  }
+
+  function shatterRayExitDist(ox, oy, angle) {
+    const dx = Math.cos(angle), dy = Math.sin(angle);
+    let tMax = 760 * SHATTER_SCALE;
+    if (dx > 1e-5) tMax = Math.min(tMax, (SHATTER_W - ox) / dx);
+    else if (dx < -1e-5) tMax = Math.min(tMax, (0 - ox) / dx);
+    if (dy > 1e-5) tMax = Math.min(tMax, (SHATTER_H - oy) / dy);
+    else if (dy < -1e-5) tMax = Math.min(tMax, (0 - oy) / dy);
+    return Math.max(40 * SHATTER_SCALE, tMax);
+  }
+
+  function generateCurvedShatterScene() {
+    const S = SHATTER_SCALE;
+    const ox = SHATTER_W * shatterRand(0.30, 0.38);
+    const oy = SHATTER_H * shatterRand(0.56, 0.65);
+
+    const rayCount = 10;
+    const rawWeights = [0.65, 0.72, 1.35, 1.42, 1.15, 0.88, 0.82, 0.76, 1.05, 1.2];
+    const sumW = rawWeights.reduce((a, b) => a + b, 0);
+    const baseAngles = [];
+    let accAngle = shatterRand(-2.55, -2.35);
+    for (let i = 0; i < rayCount; i++) {
+      baseAngles.push(accAngle);
+      accAngle += (rawWeights[i] / sumW) * Math.PI * 2 * shatterRand(0.92, 1.08);
+    }
+    const sortedAngles = baseAngles.map(a => ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)).sort((a, b) => a - b);
+
+    const maxR = 760 * S;
+    const sampleCount = 28;
+    const primaryRays = [];
+
+    for (let i = 0; i < rayCount; i++) {
+      const base = sortedAngles[i];
+      const prev = sortedAngles[(i - 1 + rayCount) % rayCount];
+      const next = sortedAngles[(i + 1) % rayCount];
+      const prevGap = ((base - prev + Math.PI * 2) % (Math.PI * 2)) || 0.35;
+      const nextGap = ((next - base + Math.PI * 2) % (Math.PI * 2)) || 0.35;
+      const maxDev = Math.min(prevGap, nextGap) * 0.32;
+
+      const drift1 = shatterRand(-maxDev * 0.65, maxDev * 0.65);
+      const drift2 = shatterRand(-maxDev * 0.85, maxDev * 0.85);
+      const wave1 = shatterRand(95, 220) * S;
+      const phase1 = shatterRand(0, Math.PI * 2);
+
+      const pts = [];
+      for (let s = 0; s <= sampleCount; s++) {
+        const r = (s / sampleCount) * maxR;
+        const dev = shatterClamp(drift1 * Math.sin(r / wave1 + phase1) + drift2 * Math.pow(r / maxR, 1.35), -maxDev, maxDev);
+        const a = base + dev;
+        pts.push({ r, x: ox + Math.cos(a) * r, y: oy + Math.sin(a) * r });
+      }
+      primaryRays.push({ baseAngle: base, pts });
+    }
+
+    function sampleRay(ray, rTarget) {
+      const pts = ray.pts;
+      if (rTarget <= 0) return { x: ox, y: oy };
+      if (rTarget >= maxR) return { x: pts[pts.length - 1].x, y: pts[pts.length - 1].y };
+      const exact = (rTarget / maxR) * sampleCount;
+      const idx = Math.floor(exact);
+      const frac = exact - idx;
+      const a = pts[idx];
+      const b = pts[Math.min(idx + 1, pts.length - 1)];
+      return { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
+    }
+
+    function raySlice(ray, rLo, rHi) {
+      const out = [sampleRay(ray, rLo)];
+      for (let i = 0; i < ray.pts.length; i++) {
+        const p = ray.pts[i];
+        if (p.r > rLo + 1e-3 && p.r < rHi - 1e-3) out.push({ x: p.x, y: p.y });
+      }
+      out.push(sampleRay(ray, rHi));
+      return out;
+    }
+
+    function buildCurvedArc(rayA, rayB, rA, rB, bowAmt, steps) {
+      const pA = sampleRay(rayA, rA);
+      const pB = sampleRay(rayB, rB);
+      const midX = (pA.x + pB.x) * 0.5;
+      const midY = (pA.y + pB.y) * 0.5;
+      const dx = midX - ox, dy = midY - oy;
+      const len = Math.hypot(dx, dy) || 1;
+      const ctrlX = midX + (dx / len) * bowAmt;
+      const ctrlY = midY + (dy / len) * bowAmt;
+      const pts = [];
+      for (let s = 0; s <= steps; s++) {
+        const t = s / steps, omt = 1 - t;
+        pts.push({
+          x: omt * omt * pA.x + 2 * omt * t * ctrlX + t * t * pB.x,
+          y: omt * omt * pA.y + 2 * omt * t * ctrlY + t * t * pB.y
+        });
+      }
+      return pts;
+    }
+
+    const panes = [];
+    const crackCurves = [];
+    const junctionDots = [];
+
+    primaryRays.forEach(ray => {
+      crackCurves.push({
+        pts: ray.pts.map(p => ({ x: p.x, y: p.y })),
+        startMs: shatterRand(0, 60),
+        durMs: shatterRand(380, 640),
+        width: 1.35
+      });
+    });
+
+    for (let i = 0; i < rayCount; i++) {
+      const rayA = primaryRays[i];
+      const rayB = primaryRays[(i + 1) % rayCount];
+      const gap = ((rayB.baseAngle - rayA.baseAngle + Math.PI * 2) % (Math.PI * 2)) || 0.4;
+      const exitR = shatterRayExitDist(ox, oy, rayA.baseAngle + gap * 0.5);
+
+      const r1 = shatterRand(22, 30) * S;
+      const r2 = shatterRand(66, 94) * S;
+      const stations = [
+        { rA: 0, rB: 0, arc: null },
+        { rA: r1, rB: r1 * shatterRand(0.92, 1.08), arc: null },
+        { rA: r2, rB: r2 * shatterRand(0.9, 1.1), arc: null }
+      ];
+      if (exitR > 260 * S) {
+        const r3 = shatterRand(exitR * 0.42, exitR * 0.62);
+        stations.push({ rA: r3, rB: r3 * shatterRand(0.88, 1.12), arc: null });
+      }
+      if (exitR > 430 * S) {
+        const r4 = shatterRand(exitR * 0.72, exitR * 0.86);
+        stations.push({ rA: r4, rB: r4 * shatterRand(0.9, 1.1), arc: null });
+      }
+      stations.push({ rA: maxR, rB: maxR, arc: null });
+
+      for (let s = 1; s < stations.length - 1; s++) {
+        const st = stations[s];
+        const avgR = (st.rA + st.rB) * 0.5;
+        const bow = (avgR < 110 * S ? shatterRand(6, 16) : shatterRand(-24, 34)) * S;
+        st.arc = buildCurvedArc(rayA, rayB, st.rA, st.rB, bow, 8);
+        const normDist = shatterClamp(avgR / (440 * S), 0, 1);
+        crackCurves.push({
+          pts: st.arc,
+          startMs: normDist * 460 + 180,
+          durMs: shatterRand(180, 300),
+          width: avgR < 110 * S ? 0.95 : 1.15
+        });
+        junctionDots.push({ x: st.arc[0].x, y: st.arc[0].y, appearMs: normDist * 460 + 210 });
+        junctionDots.push({ x: st.arc[st.arc.length - 1].x, y: st.arc[st.arc.length - 1].y, appearMs: normDist * 460 + 260 });
+      }
+
+      for (let s = 0; s < stations.length - 1; s++) {
+        const lo = stations[s], hi = stations[s + 1];
+        const rawPoly = [];
+        raySlice(rayA, lo.rA, hi.rA).forEach(p => rawPoly.push(p));
+        if (hi.arc) for (let k = 1; k < hi.arc.length; k++) rawPoly.push(hi.arc[k]);
+        const sliceB = raySlice(rayB, lo.rB, hi.rB);
+        for (let k = sliceB.length - 2; k >= 0; k--) rawPoly.push(sliceB[k]);
+        if (lo.arc) for (let k = lo.arc.length - 2; k >= 1; k--) rawPoly.push(lo.arc[k]);
+
+        const clipped = shatterClipToRect(rawPoly);
+        if (clipped.length < 3) continue;
+        const { area, cx, cy } = shatterPolyStats(clipped);
+        if (area < 25 * S * S) continue;
+
+        panes.push({
+          area, cx, cy,
+          worldVerts: clipped,
+          localVerts: clipped.map(p => ({ x: p.x - cx, y: p.y - cy })),
+          hairlines: [],
+          dust: [],
+          wiggleStartMs: 0, dropStartMs: 0,
+          vx: 0, vy0: 0, gravity: 0,
+          vRot: 0, vTumble: 0, vPitch: 0,
+          tumblePhase: shatterRand(0, Math.PI * 2),
+          pitchPhase: shatterRand(0, Math.PI * 2),
+          glareAlpha: shatterRand(0.035, 0.085),
+          dustSpawned: false
+        });
+      }
+    }
+
+    const microHairlines = [];
+    for (let i = 0; i < 22; i++) {
+      const a = i < 10 ? shatterRand(-2.95, -1.75) : shatterRand(0, Math.PI * 2);
+      const len = shatterRand(65, 220) * S;
+      const curve = shatterRand(-0.22, 0.22);
+      const pts = [];
+      for (let s = 0; s <= 6; s++) {
+        const r = (s / 6) * len;
+        const ang = a + curve * (s / 6);
+        pts.push({ x: ox + Math.cos(ang) * r, y: oy + Math.sin(ang) * r });
+      }
+      microHairlines.push(pts);
+    }
+    [14 * S, 42 * S].forEach(ringR => {
+      for (let seg = 0; seg < 6; seg++) {
+        if (Math.random() < 0.28) continue;
+        const a0 = (seg / 6) * Math.PI * 2 + shatterRand(-0.15, 0.15);
+        const a1 = a0 + shatterRand(0.45, 0.82);
+        const pts = [];
+        for (let k = 0; k <= 4; k++) {
+          const aa = a0 + ((a1 - a0) * k) / 4;
+          const rr = ringR * shatterRand(0.92, 1.08);
+          pts.push({ x: ox + Math.cos(aa) * rr, y: oy + Math.sin(aa) * rr });
+        }
+        microHairlines.push(pts);
+      }
+    });
+
+    microHairlines.forEach(pts => {
+      for (let k = 0; k < pts.length - 1; k++) {
+        const p0 = pts[k], p1 = pts[k + 1];
+        const mx = (p0.x + p1.x) * 0.5, my = (p0.y + p1.y) * 0.5;
+        for (let pi = 0; pi < panes.length; pi++) {
+          const pane = panes[pi];
+          if (shatterPointInPoly(mx, my, pane.worldVerts)) {
+            pane.hairlines.push({ x0: p0.x - pane.cx, y0: p0.y - pane.cy, x1: p1.x - pane.cx, y1: p1.y - pane.cy });
+            break;
+          }
+        }
+      }
+    });
+
+    for (let i = 0; i < 110; i++) {
+      const a = shatterRand(0, Math.PI * 2);
+      const r = (i < 75 ? shatterRand(6, 190) : shatterRand(40, 420)) * S;
+      const dx = ox + Math.cos(a) * r, dy = oy + Math.sin(a) * r;
+      if (dx < 2 || dx > SHATTER_W - 2 || dy < 2 || dy > SHATTER_H - 2) continue;
+      for (let pi = 0; pi < panes.length; pi++) {
+        const pane = panes[pi];
+        if (shatterPointInPoly(dx, dy, pane.worldVerts)) {
+          pane.dust.push({ x: dx - pane.cx, y: dy - pane.cy, r: shatterRand(0.75, 1.65), a: shatterRand(0.35, 0.85) });
+          break;
+        }
+      }
+    }
+
+    let firstIdx = -1, bestArea = -1;
+    panes.forEach((p, idx) => {
+      if (p.cx > ox + 20 * S && p.cy < SHATTER_H * 0.62 && p.area >= 6000 * S * S && p.area > bestArea) {
+        bestArea = p.area;
+        firstIdx = idx;
+      }
+    });
+    if (firstIdx === -1) {
+      panes.forEach((p, idx) => {
+        if (p.cy < SHATTER_H * 0.65 && p.area > bestArea) {
+          bestArea = p.area;
+          firstIdx = idx;
+        }
+      });
+    }
+    if (firstIdx === -1) firstIdx = 0;
+
+    const triggerPane = panes[firstIdx];
+    let maxTriggerDist = 1;
+    panes.forEach((p, idx) => {
+      if (idx === firstIdx) return;
+      const d = Math.hypot(p.cx - triggerPane.cx, p.cy - triggerPane.cy);
+      if (d > maxTriggerDist) maxTriggerDist = d;
+    });
+
+    panes.forEach((p, idx) => {
+      if (idx === firstIdx) {
+        p.wiggleStartMs = 1150;
+        p.dropStartMs = 1400;
+        p.vx = shatterRand(-16, 22) * S;
+        p.vy0 = 18 * S;
+        p.gravity = 620 * S;
+        p.vRot = shatterRand(-1.25, 1.25);
+        p.vTumble = shatterRand(2.0, 3.0);
+        p.vPitch = shatterRand(1.4, 2.2);
+      } else {
+        const distFromFirst = Math.hypot(p.cx - triggerPane.cx, p.cy - triggerPane.cy);
+        const normDist = shatterClamp(distFromFirst / maxTriggerDist, 0, 1);
+        const wiggleBase = 1920 + normDist * 760 + shatterRand(0, 110);
+        p.wiggleStartMs = wiggleBase;
+        p.dropStartMs = wiggleBase + shatterRand(85, 155);
+        p.vx = shatterClamp((p.cx - triggerPane.cx) * 0.22 + shatterRand(-26, 26) * S, -90 * S, 90 * S);
+        p.vy0 = shatterRand(15, 55) * S;
+        p.gravity = shatterRand(650, 860) * S;
+        p.vRot = (Math.random() < 0.5 ? -1 : 1) * shatterRand(1.2, 2.9);
+        p.vTumble = shatterRand(2.2, 4.2);
+        p.vPitch = shatterRand(1.5, 3.1);
+      }
+    });
+
+    return { ox, oy, panes, firstIdx, crackCurves, junctionDots };
+  }
+
+  function resetCrtShatter() {
+    shatterRunId++;
+    if (shatterRafId) { cancelAnimationFrame(shatterRafId); shatterRafId = null; }
+    const frameEl = document.getElementById('gameplayFrame');
+    const flashEl = document.getElementById('crtShatterFlash');
+    const canvas = document.getElementById('crtShatterCanvas');
+    if (frameEl) frameEl.classList.remove('crt-shaking');
+    if (flashEl) flashEl.classList.remove('crt-flash-active');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      if (ctx) ctx.clearRect(0, 0, SHATTER_W, SHATTER_H);
+    }
+  }
+
+  async function triggerCrtShatter() {
+    if (!shatterEnabled) return;
+    resetCrtShatter();
+    const runId = shatterRunId;
+    const frameEl = document.getElementById('gameplayFrame');
+    const flashEl = document.getElementById('crtShatterFlash');
+    const canvas = document.getElementById('crtShatterCanvas');
+    if (!frameEl || !flashEl || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const scene = generateCurvedShatterScene();
+    const { ox, oy, panes, firstIdx, crackCurves, junctionDots } = scene;
+    const splinters = [];
+    const S = SHATTER_SCALE;
+
+    const clips = await ensureDecodedShatterClips();
+    if (runId !== shatterRunId) return;
+
+    const fxPct = ((ox / SHATTER_W) * 100).toFixed(1);
+    const fyPct = ((oy / SHATTER_H) * 100).toFixed(1);
+    flashEl.style.background = `radial-gradient(circle at ${fxPct}% ${fyPct}%, rgba(242,250,255,0.92) 0%, rgba(190,225,245,0.32) 32%, transparent 68%)`;
+
+    if (clips) playCrtShatterSound(panes, firstIdx, clips);
+
+    void frameEl.offsetWidth;
+    frameEl.classList.add('crt-shaking');
+    flashEl.classList.add('crt-flash-active');
+
+    const startTs = performance.now();
+
+    function spawnSeamDust(pane, count) {
+      for (let i = 0; i < count; i++) {
+        const v = pane.localVerts[Math.floor(shatterRand(0, pane.localVerts.length))];
+        splinters.push({
+          x: pane.cx + v.x * shatterRand(0.75, 1.0),
+          y: pane.cy + v.y * shatterRand(0.75, 1.0),
+          vx: shatterRand(-50, 50) * S,
+          vy: shatterRand(-30, 35) * S,
+          size: shatterRand(1.4, 3.0),
+          rot: shatterRand(0, Math.PI * 2),
+          vRot: shatterRand(-4, 4),
+          spawnMs: performance.now() - startTs,
+          lifeMs: shatterRand(850, 1450)
+        });
+      }
+    }
+
+    function tracePartialCurve(pts, progress) {
+      if (progress <= 0 || pts.length < 2) return;
+      const totalSegs = pts.length - 1;
+      const exact = shatterClamp(progress, 0, 1) * totalSegs;
+      const fullSegs = Math.floor(exact);
+      const frac = exact - fullSegs;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i <= fullSegs; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      if (fullSegs < totalSegs && frac > 0) {
+        const a = pts[fullSegs], b = pts[fullSegs + 1];
+        ctx.lineTo(a.x + (b.x - a.x) * frac, a.y + (b.y - a.y) * frac);
+      }
+    }
+
+    function drawPhotoCrackCurve(pts, progress, width) {
+      if (progress <= 0) return;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      tracePartialCurve(pts, progress);
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.lineWidth = width + 1.3;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(1.4, 1.1);
+      tracePartialCurve(pts, progress);
+      ctx.strokeStyle = 'rgba(205, 225, 240, 0.38)';
+      ctx.lineWidth = width * 0.85;
+      ctx.stroke();
+      ctx.restore();
+
+      tracePartialCurve(pts, progress);
+      ctx.strokeStyle = 'rgba(248, 252, 255, 0.94)';
+      ctx.lineWidth = width * 0.8;
+      ctx.stroke();
+    }
+
+    function drawPaneDetails(pane, alpha) {
+      if (pane.hairlines.length) {
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = `rgba(240, 248, 255, ${(0.58 * alpha).toFixed(3)})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        pane.hairlines.forEach(h => { ctx.moveTo(h.x0, h.y0); ctx.lineTo(h.x1, h.y1); });
+        ctx.stroke();
+      }
+      if (pane.dust.length) {
+        pane.dust.forEach(d => {
+          ctx.fillStyle = `rgba(248, 252, 255, ${(d.a * alpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    function drawMovingPane(pane, px, py, rot, scaleX, scaleY, glareBoost) {
+      const verts = pane.localVerts;
+      if (verts.length < 3) return;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(rot);
+      ctx.scale(scaleX, scaleY);
+
+      ctx.save();
+      ctx.translate(2.8, 3.8);
+      ctx.beginPath();
+      ctx.moveTo(verts[0].x, verts[0].y);
+      for (let i = 1; i < verts.length; i++) ctx.lineTo(verts[i].x, verts[i].y);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(10, 16, 24, 0.68)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(215, 232, 245, 0.55)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.beginPath();
+      ctx.moveTo(verts[0].x, verts[0].y);
+      for (let i = 1; i < verts.length; i++) ctx.lineTo(verts[i].x, verts[i].y);
+      ctx.closePath();
+
+      const spec = Math.pow(Math.abs(scaleX * scaleY), 2.4);
+      const faceAlpha = shatterClamp(pane.glareAlpha + spec * 0.22 + glareBoost, 0.04, 0.36);
+      ctx.fillStyle = `rgba(225, 238, 250, ${faceAlpha.toFixed(3)})`;
+      ctx.fill();
+
+      drawPaneDetails(pane, 0.9);
+
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.75)';
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(248, 252, 255, 0.92)';
+      ctx.lineWidth = 1.05;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function renderFrame(nowTs) {
+      if (runId !== shatterRunId) return;
+      const elapsed = nowTs - startTs;
+      ctx.clearRect(0, 0, SHATTER_W, SHATTER_H);
+
+      const intactPanes = [];
+      const wigglingPanes = [];
+      const fallingPanes = [];
+      let anyVisible = false;
+
+      panes.forEach((p, idx) => {
+        if (elapsed < p.wiggleStartMs) {
+          anyVisible = true;
+          intactPanes.push(p);
+        } else if (elapsed < p.dropStartMs) {
+          anyVisible = true;
+          wigglingPanes.push({ pane: p, wt: (elapsed - p.wiggleStartMs) / Math.max(1, p.dropStartMs - p.wiggleStartMs) });
+        } else {
+          if (!p.dustSpawned) {
+            p.dustSpawned = true;
+            spawnSeamDust(p, idx === firstIdx ? 12 : 3);
+          }
+          const dt = (elapsed - p.dropStartMs) / 1000;
+          const px = p.cx + p.vx * dt;
+          const py = p.cy + 8 + p.vy0 * dt + 0.5 * p.gravity * dt * dt;
+          if (py < SHATTER_H + 220) {
+            anyVisible = true;
+            fallingPanes.push({
+              pane: p, px, py, rot: p.vRot * dt,
+              scaleX: Math.cos(p.tumblePhase + p.vTumble * dt),
+              scaleY: Math.cos(p.pitchPhase + p.vPitch * dt * 0.6)
+            });
+          }
+        }
+      });
+
+      if (intactPanes.length) {
+        intactPanes.forEach(p => {
+          const verts = p.localVerts;
+          if (verts.length >= 3) {
+            ctx.save();
+            ctx.translate(p.cx, p.cy);
+            ctx.beginPath();
+            ctx.moveTo(verts[0].x, verts[0].y);
+            for (let i = 1; i < verts.length; i++) ctx.lineTo(verts[i].x, verts[i].y);
+            ctx.closePath();
+            ctx.clip();
+            ctx.translate(-p.cx, -p.cy);
+            const grad = ctx.createLinearGradient(0, 0, SHATTER_W * 0.82, SHATTER_H * 0.82);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.11)');
+            grad.addColorStop(0.38, 'rgba(215, 232, 245, 0.04)');
+            grad.addColorStop(0.7, 'rgba(180, 200, 215, 0.02)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, SHATTER_W, SHATTER_H);
+            ctx.restore();
+          }
+          ctx.save();
+          ctx.translate(p.cx, p.cy);
+          drawPaneDetails(p, shatterEaseOut(elapsed / 260));
+          ctx.restore();
+        });
+
+        ctx.save();
+        ctx.beginPath();
+        intactPanes.forEach(p => {
+          const v = p.worldVerts;
+          ctx.moveTo(v[0].x, v[0].y);
+          for (let i = 1; i < v.length; i++) ctx.lineTo(v[i].x, v[i].y);
+          ctx.closePath();
+        });
+        ctx.clip();
+
+        crackCurves.forEach(c => {
+          const prog = shatterEaseOut((elapsed - c.startMs) / c.durMs);
+          if (prog > 0) drawPhotoCrackCurve(c.pts, prog, c.width);
+        });
+
+        junctionDots.forEach(jd => {
+          if (elapsed >= jd.appearMs) {
+            const a = shatterEaseOut((elapsed - jd.appearMs) / 120);
+            ctx.fillStyle = `rgba(255, 255, 255, ${(0.85 * a).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(jd.x, jd.y, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        const craterProg = shatterEaseOut(elapsed / 180);
+        if (craterProg > 0) {
+          const cr = 22 * craterProg;
+          const grad = ctx.createRadialGradient(ox, oy, 0.5, ox, oy, cr);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+          grad.addColorStop(0.28, 'rgba(242, 250, 255, 0.78)');
+          grad.addColorStop(0.62, 'rgba(195, 218, 236, 0.24)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(ox, oy, cr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      wigglingPanes.forEach(({ pane, wt }) => {
+        drawMovingPane(pane, pane.cx, pane.cy + wt * 8, Math.sin(wt * Math.PI * 3) * 0.04, 1, 1, wt * 0.14);
+      });
+
+      fallingPanes.forEach(fp => {
+        const sx = Math.abs(fp.scaleX) < 0.16 ? 0.16 * Math.sign(fp.scaleX || 1) : fp.scaleX;
+        const sy = Math.abs(fp.scaleY) < 0.2 ? 0.2 * Math.sign(fp.scaleY || 1) : fp.scaleY;
+        drawMovingPane(fp.pane, fp.px, fp.py, fp.rot, sx, sy, 0.06);
+      });
+
+      splinters.forEach(sp => {
+        const age = elapsed - sp.spawnMs;
+        if (age < 0 || age > sp.lifeMs) return;
+        anyVisible = true;
+        const dt = age / 1000;
+        const sx = sp.x + sp.vx * dt;
+        const sy = sp.y + sp.vy * dt + 0.5 * 340 * S * dt * dt;
+        const alpha = shatterClamp(1 - age / sp.lifeMs, 0, 1) * 0.85;
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(sp.rot + sp.vRot * dt);
+        ctx.fillStyle = `rgba(245, 250, 255, ${alpha.toFixed(3)})`;
+        ctx.fillRect(-sp.size * 0.5, -sp.size * 0.35, sp.size, sp.size * 0.7);
+        ctx.restore();
+      });
+
+      if (anyVisible && elapsed < 5200) {
+        shatterRafId = requestAnimationFrame(renderFrame);
+      } else {
+        shatterRafId = null;
+        ctx.clearRect(0, 0, SHATTER_W, SHATTER_H);
+      }
+    }
+
+    shatterRafId = requestAnimationFrame(renderFrame);
+  }
+
+  window.triggerCrtShatter = triggerCrtShatter;
+  window.resetCrtShatter = resetCrtShatter;
 
   function updateBackdropCutouts(camH, midCutY, midCutH) {
     const bg = document.getElementById('maskedFrameBg');
@@ -641,7 +1544,14 @@
 
     const themeId = forcedTheme || st.theme || 'evo_broadcast';
     document.body.classList.toggle('theme-cyber', themeId === 'arcade_cyber');
-    document.body.classList.toggle('theme-evo', themeId !== 'arcade_cyber');
+    document.body.classList.toggle('theme-crt', themeId === 'retro_crt');
+    document.body.classList.toggle('theme-evo', themeId !== 'arcade_cyber' && themeId !== 'retro_crt');
+
+    if (themeId === 'retro_crt' && shatterEnabled && shatterSoundEnabled) {
+      preloadShatterSfx();
+    } else if (themeId !== 'retro_crt') {
+      resetCrtShatter();
+    }
 
     const s1 = Number(st.p1.score) || 0;
     const s2 = Number(st.p2.score) || 0;
@@ -652,8 +1562,8 @@
     document.getElementById('nickP2').textContent = st.p2.name || 'P2';
     setFlag(document.getElementById('flagP1'), st.p1.flag);
     setFlag(document.getElementById('flagP2'), st.p2.flag);
-    setVideoRank(document.getElementById('videoP1'), st.p1.rank, themeId);
-    setVideoRank(document.getElementById('videoP2'), st.p2.rank, themeId);
+    setVideoRank(document.getElementById('videoP1'), document.getElementById('rankImgP1'), st.p1.rank, themeId);
+    setVideoRank(document.getElementById('videoP2'), document.getElementById('rankImgP2'), st.p2.rank, themeId);
 
     const s1El = document.getElementById('scoreP1');
     const s2El = document.getElementById('scoreP2');
@@ -734,7 +1644,13 @@
       cContent.style.display = 'none';
       midBox.classList.add('is-cutout');
       midTitle.textContent = labels.chatTitle || 'CHAT DA LIVE';
-      midPill.textContent = `520×${midH - 40} OBS`;
+      if (document.body.classList.contains('show-measures')) {
+        midPill.textContent = `520×${midH - 40} OBS`;
+        midPill.style.display = 'inline-block';
+      } else {
+        midPill.textContent = '';
+        midPill.style.display = 'none';
+      }
       midCutY = midTop + 40;
       midCutH = midH - 40;
     } else if (midMode === 'custom') {
@@ -855,6 +1771,13 @@
     const footerTxt = String(frame.footerText || '').trim();
     footerEl.textContent = footerTxt;
     footerEl.style.display = footerTxt ? 'block' : 'none';
+
+    const nextWinnerSide = st.winnerSide || null;
+    if (hasAppliedInitialState && !prevWinnerSide && nextWinnerSide && themeId === 'retro_crt' && shatterEnabled) {
+      triggerCrtShatter();
+    }
+    prevWinnerSide = nextWinnerSide;
+    hasAppliedInitialState = true;
   }
 
   let es = null;
@@ -890,6 +1813,11 @@
   updateBackdropCutouts(params.get('cam') === '4:3' ? 390 : 292, 0, 0);
   fetchInitialState();
   connectSSE();
+  if (params.get('test_shatter') === '1' && (forcedTheme === 'retro_crt' || !forcedTheme)) {
+    setTimeout(() => {
+      if (document.body.classList.contains('theme-crt') && shatterEnabled) triggerCrtShatter();
+    }, 800);
+  }
 </script>
 </body>
 </html>

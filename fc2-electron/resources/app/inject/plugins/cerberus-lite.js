@@ -33,7 +33,7 @@ const CONFIG = {
     language: 'auto'            // 'auto', 'pt', 'en', or 'es'
 };
 
-const CURRENT_VERSION = '3.1.2';
+const CURRENT_VERSION = '3.2.0';
 const UPDATE_CHECK_URL = 'https://cerberus-br.github.io/FightcadePlus/version.json';
 const UPDATE_HOME_URL = 'https://cerberus-br.github.io/FightcadePlus';
 const UPDATE_CHECK_TTL_MS = 86400000;

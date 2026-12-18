@@ -5,7 +5,7 @@
 <h1 align="center">FightcadePlus (Plugin)</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-3.1.2-blue?style=for-the-badge" alt="Plugin Version" />
+  <img src="https://img.shields.io/badge/Version-3.2.0-blue?style=for-the-badge" alt="Plugin Version" />
   <img src="https://img.shields.io/badge/Plugin-Fightcade_Plus-red?style=for-the-badge" alt="Fightcade Inject" />
   <img src="https://img.shields.io/badge/Languages-EN%20%7C%20PT%20%7C%20ES-green?style=for-the-badge" alt="Languages" />
 </p>
@@ -63,7 +63,7 @@ A powerful, high-performance plugin injected directly into your Fightcade client
   - **P2P Guard Handshake & Lobby Badges:** Verifies if both players have Guard active (`Match Protected • Anti-Cheat Active`), warns when an opponent plays without Guard, and syncs via `guard_events.jsonl` to show the cyan **Guard** ring + shield or amber **Runahead** (`»`) badge on avatars.
   - **Runahead Rejection & Anti-Cheat (Code 104):** Optional **Reject Runahead** in FBNeo's menu closes matches against `ra1`/`ra2` in 10s (hold **SHIFT** to cancel), monitors against unauthorized memory tools (such as Cheat Engine), and supports optional protection in unranked matches (**Enable guard in unranked matches**).
 - **How to Use:**
-  1. **Install:** Included and checked by default in `Setup-FightcadePlus-3.1.2.exe` (**Install/update FBNeo Guard Anti-Cheat**) and pre-bundled in the portable `.zip` at `emulator/fbneo/d3d9.dll`.
+  1. **Install:** Included and checked by default in `Setup-FightcadePlus-3.2.0.exe` (**Install/update FBNeo Guard Anti-Cheat**) and pre-bundled in the portable `.zip` at `emulator/fbneo/d3d9.dll`.
   2. **Play:** Launch ranked matches normally — Guard activates automatically in EN, PT, or ES (does not interfere with offline play or spectators).
   3. **Configure in FBNeo:** Optionally enable **Reject Runahead** or **Enable guard in unranked matches** in the emulator menu. If Windows SmartScreen blocks `emulator/fbneo/d3d9.dll`, right-click it > **Properties** > check **Unblock** (or allow in Windows Security).
 
@@ -181,12 +181,12 @@ Replace the default Fightcade challenge bell with one of **20 custom high-qualit
 
 The recommended method is downloading the pre-configured **Fightcade Plus** installer, featuring **automatic ROM installation** when entering game channels!
 
-- 📥 **[Download Installer (Setup-FightcadePlus-3.1.2.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.1.2/FightcadePlus-3.1.2.zip)**
-- 📦 **[Download Portable Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.1.2/FightcadePlus-3.1.2-Lite.zip)**
+- 📥 **[Download Installer (Setup-FightcadePlus-3.2.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Download Portable (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.2.0/FightcadePlus-3.2.0.zip)**
+- 📦 **[Download Portable Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.2.0/FightcadePlus-3.2.0-Lite.zip)**
 
 #### Setup Steps:
-1. Download and run `Setup-FightcadePlus-3.1.2.exe` with Fightcade closed (or extract `FightcadePlus-3.1.2.zip` / `FightcadePlus-3.1.2-Lite.zip` to any folder).
+1. Download and run `Setup-FightcadePlus-3.2.0.exe` with Fightcade closed (or extract `FightcadePlus-3.2.0.zip` / `FightcadePlus-3.2.0-Lite.zip` to any folder).
 2. Launch Fightcade.
 3. Click the gear icon (**⚙️**) in the user list header to open Cerberus Settings.
 
@@ -201,7 +201,7 @@ The recommended method is downloading the pre-configured **Fightcade Plus** inst
 If Windows Defender SmartScreen shows a blue warning window, this is normal for open-source community installers without costly commercial certificates:
 
 - **Quick Run (10 seconds - Recommended):** Click **"More info"** on the blue SmartScreen prompt, then click **"Run anyway"**.
-- **Unblock via File Properties:** Right-click `Setup-FightcadePlus-3.1.2.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
+- **Unblock via File Properties:** Right-click `Setup-FightcadePlus-3.2.0.exe` > **Properties** > check **"Unblock"** at the bottom > click **Apply** > **OK**.
 - **FBNeo Guard DLL (`emulator/fbneo/d3d9.dll`):** SmartScreen or Windows Defender may also warn or block the Guard DLL. Right-click `emulator/fbneo/d3d9.dll` > **Properties** > check **"Unblock"** > **Apply** > **OK** (or allow it in Windows Security).
 - **Disable SmartScreen in Windows Settings (Optional):** Start Menu > search **Windows Security** > **App & browser control** > **Reputation-based protection settings** > toggle off **"Check apps and files"**.
 
@@ -315,7 +315,7 @@ O **Fightcade Plus** eleva sua experiência no Fightcade adicionando melhorias d
   - **Handshake P2P & Selos no Lobby:** Verifica automaticamente se ambos usam o Guard (`Partida Protegida • Anti-Cheat Ativo`), avisa quando o oponente está sem Guard e sincroniza via `guard_events.jsonl` para exibir o anel ciano + escudo do **Guard** ou o selo âmbar **Runahead** (`»`) nos avatares.
   - **Rejeição de Runahead & Anti-Cheat (Código 104):** A opção **Rejeitar Runahead** no menu do FBNeo fecha partidas contra `ra1`/`ra2` em 10s (segure **SHIFT** para cancelar), monitora ferramentas de memória não autorizadas (como Cheat Engine) e oferece proteção opcional em casuais (**Ativar Guard em partidas unranked**).
 - **Como Usar:**
-  1. **Instalar:** Já vem incluído e marcado por padrão no `Setup-FightcadePlus-3.1.2.exe` (**Instalar/atualizar FBNeo Guard Anti-Cheat**) e pronto nos pacotes portáteis `.zip` em `emulator/fbneo/d3d9.dll`.
+  1. **Instalar:** Já vem incluído e marcado por padrão no `Setup-FightcadePlus-3.2.0.exe` (**Instalar/atualizar FBNeo Guard Anti-Cheat**) e pronto nos pacotes portáteis `.zip` em `emulator/fbneo/d3d9.dll`.
   2. **Jogar:** Entre em partidas ranqueadas normalmente — o Guard ativa sozinho em PT, EN ou ES (não interfere em jogo offline nem no modo espectador).
   3. **Configurar no FBNeo:** Opcionalmente ative **Rejeitar Runahead** ou **Ativar Guard em partidas unranked** no menu do emulador. Se o Windows SmartScreen bloquear `emulator/fbneo/d3d9.dll`, clique com o botão direito > **Propriedades** > marque **Desbloquear** (ou permita na Segurança do Windows).
 
@@ -433,12 +433,12 @@ Substitua o som de sino padrão por **20 falas e efeitos sonoros exclusivos de a
 
 A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, que já inclui **instalador automático de ROMs** ao entrar nas salas!
 
-- 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-3.1.2.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.1.2/FightcadePlus-3.1.2.zip)**
-- 📦 **[Baixar Versão Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.1.2/FightcadePlus-3.1.2-Lite.zip)**
+- 📥 **[Baixar Instalador Oficial (Setup-FightcadePlus-3.2.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Baixar Versão Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.2.0/FightcadePlus-3.2.0.zip)**
+- 📦 **[Baixar Versão Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.2.0/FightcadePlus-3.2.0-Lite.zip)**
 
 #### Passo a Passo:
-1. Baixe e execute o `Setup-FightcadePlus-3.1.2.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.1.2.zip` / `FightcadePlus-3.1.2-Lite.zip` em qualquer pasta).
+1. Baixe e execute o `Setup-FightcadePlus-3.2.0.exe` com o Fightcade fechado (ou descompacte o arquivo `FightcadePlus-3.2.0.zip` / `FightcadePlus-3.2.0-Lite.zip` em qualquer pasta).
 2. Inicie o Fightcade normalmente.
 3. Clique no ícone de engrenagem (**⚙️**) no topo da lista de usuários para abrir o Cerberus Settings!
 
@@ -453,7 +453,7 @@ A maneira recomendada é baixando o instalador integrado do **Fightcade Plus**, 
 Se o Windows Defender SmartScreen exibir um aviso azul, isso é normal para executáveis independentes de código aberto que não possuem certificados comerciais pagos:
 
 - **Executar na Hora (10 segundos - Recomendado):** Na tela azul do SmartScreen, clique no link **"Mais informações"** e depois no botão **"Executar assim mesmo"**.
-- **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-3.1.2.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
+- **Desbloquear pelas Propriedades:** Clique com o botão direito no `Setup-FightcadePlus-3.2.0.exe` > **Propriedades** > marque a caixa **"Desbloquear"** no rodapé > clique em **Aplicar** > **OK**.
 - **DLL do FBNeo Guard (`emulator/fbneo/d3d9.dll`):** O SmartScreen ou Windows Defender também pode exibir aviso ou bloquear a DLL do Guard. Clique com o botão direito em `emulator/fbneo/d3d9.dll` > **Propriedades** > marque **"Desbloquear"** > **Aplicar** > **OK** (ou permita na Segurança do Windows).
 - **Desativar nas Configurações do Windows (Opcional):** Iniciar > busque por **Segurança do Windows** > **Controle de aplicativos e navegador** > **Configurações de proteção baseada em reputação** > desative **"Verificar aplicativos e arquivos"**.
 
@@ -567,7 +567,7 @@ Os parâmetros ficam salvos em `cerberus_config.json` no diretório de plugins:
   - **Handshake P2P e Insignias en el Lobby:** Verifica automáticamente si ambos tienen Guard activo (`Partida Protegida • Anti-Cheat Activo`), avisa si el rival juega sin Guard y sincroniza mediante `guard_events.jsonl` el anillo cian + escudo de **Guard** o el sello ámbar **Runahead** (`»`) en los avatares.
   - **Rechazo de Runahead y Anti-Cheat (Código 104):** La opción **Rechazar Runahead** en el menú de FBNeo cierra partidas contra `ra1`/`ra2` en 10s (mantén **SHIFT** para cancelar), supervisa herramientas de memoria no autorizadas (como Cheat Engine) y ofrece protección opcional en casuales (**Activar Guard en partidas unranked**).
 - **Cómo Usarlo:**
-  1. **Instalar:** Incluido y marcado por defecto en `Setup-FightcadePlus-3.1.2.exe` (**Instalar/actualizar FBNeo Guard Anti-Cheat**) y preincluido en los paquetes portátiles `.zip` en `emulator/fbneo/d3d9.dll`.
+  1. **Instalar:** Incluido y marcado por defecto en `Setup-FightcadePlus-3.2.0.exe` (**Instalar/actualizar FBNeo Guard Anti-Cheat**) y preincluido en los paquetes portátiles `.zip` en `emulator/fbneo/d3d9.dll`.
   2. **Jugar:** Inicia partidas clasificatorias normalmente — Guard se activa solo en ES, PT o EN (no interfiere con juego offline ni espectadores).
   3. **Configurar en FBNeo:** Opcionalmente activa **Rechazar Runahead** o **Activar Guard en partidas unranked** en el menú del emulador. Si Windows SmartScreen bloquea `emulator/fbneo/d3d9.dll`, haz clic derecho > **Propiedades** > marca **Desbloquear** (o permítela en Seguridad de Windows).
 
@@ -685,12 +685,12 @@ Remplaza el timbre predeterminado por **20 voces y efectos exclusivos de alta ca
 
 El método recomendado es descargar el instalador integrado de **Fightcade Plus**, ¡el cual incluye **instalación automática de ROMs** al unirte a cualquier sala de juego!
 
-- 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-3.1.2.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
-- 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.1.2/FightcadePlus-3.1.2.zip)**
-- 📦 **[Descargar Versión Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.1.2/FightcadePlus-3.1.2-Lite.zip)**
+- 📥 **[Descargar Instalador Oficial (Setup-FightcadePlus-3.2.0.exe)](https://github.com/Cerberus-BR/FightcadePlus/releases/latest)**
+- 📦 **[Descargar Versión Portátil (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.2.0/FightcadePlus-3.2.0.zip)**
+- 📦 **[Descargar Versión Portátil Lite (.zip)](https://github.com/Cerberus-BR/FightcadePlus/releases/download/3.2.0/FightcadePlus-3.2.0-Lite.zip)**
 
 #### Pasos para la Configuración:
-1. Descarga y ejecuta `Setup-FightcadePlus-3.1.2.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.1.2.zip` / `FightcadePlus-3.1.2-Lite.zip` en cualquier carpeta).
+1. Descarga y ejecuta `Setup-FightcadePlus-3.2.0.exe` con Fightcade cerrado (o descomprime el archivo `FightcadePlus-3.2.0.zip` / `FightcadePlus-3.2.0-Lite.zip` en cualquier carpeta).
 2. Abre Fightcade con normalidad.
 3. Pulsa el icono de engranaje (**⚙️**) en la cabecera de la lista para configurar tus preferencias en Cerberus Settings.
 
@@ -705,7 +705,7 @@ El método recomendado es descargar el instalador integrado de **Fightcade Plus*
 Si Windows Defender SmartScreen muestra un aviso azul, esto es habitual en instaladores independientes de código abierto sin certificados comerciales de pago:
 
 - **Ejecución Rápida (10 segundos - Recomendado):** En la pantalla azul de SmartScreen, haz clic en **"Más información"** y luego en el botón **"Ejecutar de todas formas"**.
-- **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-3.1.2.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
+- **Desbloquear en Propiedades:** Clic derecho sobre `Setup-FightcadePlus-3.2.0.exe` > **Propiedades** > marca la casilla **"Desbloquear"** en la parte inferior > pulsa **Aplicar** > **Aceptar**.
 - **DLL de FBNeo Guard (`emulator/fbneo/d3d9.dll`):** SmartScreen o Windows Defender también puede mostrar un aviso o bloquear la DLL de Guard. Haz clic derecho en `emulator/fbneo/d3d9.dll` > **Propiedades** > marca **"Desbloquear"** > **Aplicar** > **Aceptar** (o permítela en Seguridad de Windows).
 - **Desactivar en Ajustes de Windows (Opcional):** Menú Inicio > busca **Seguridad de Windows** > **Control de aplicaciones y navegador** > **Configuración de protección basada en reputación** > desactiva **"Comprobar aplicaciones y archivos"**.
 
